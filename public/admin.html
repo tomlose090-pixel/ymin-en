@@ -1436,7 +1436,7 @@
       switcher.setAttribute('role','group');switcher.setAttribute('aria-label','统计数据版本');
       switcher.innerHTML='<button type="button" data-lang="cn">中文版</button><button type="button" data-lang="en">英文版</button>';
       heading.after(switcher);
-      const buttons=[...switcher.querySelectorAll('button')], modes=['cn','cn','cn','cn'];
+      const buttons=[...switcher.querySelectorAll('button')], modes=['cn','cn','cn','cn','cn'];
       const words={
         '关键词排名第一页':'Keywords on page one','Google收录页面数':'Google indexed pages','可查询外链数':'Discoverable backlinks','外链引荐域名':'Referring domains','关键词排名详情':'Keyword rankings','实时数据':'Live data','第一名':'Position 1','第一页':'Page one','前三页':'Top three pages','前三名':'Top three','统计范围：全部关键词':'Scope: all keywords','更新于 10 分钟前':'Updated 10 minutes ago','关键词过滤':'Keyword filter','关键词排名明细':'Keyword ranking details','排名历史记录':'Ranking history','关键词':'Keyword','排名网址':'Ranking URL','主域名: ymin.cn':'Main domain: ymin.com','内容访问排行':'Content traffic ranking','全部内容':'All content','产品':'Products','文章':'Articles','排名':'Rank','内容名称':'Content name','内容类型':'Content type','浏览量':'Page views','访客量':'Visitors','平均停留':'Avg. duration','趋势':'Trend','产品页面':'Product page','应用文章':'Application article','技术文章':'Technical article','铝电解电容器产品中心':'Aluminum electrolytic capacitors','新能源汽车电容解决方案':'EV capacitor solutions','VHT系列高温电容器':'VHT high-temperature capacitors','AI服务器电源应用方案':'AI server power solutions','超级电容器选型指南':'Supercapacitor selection guide','机器人关节模组电容方案':'Robot joint capacitor solutions',
         '访客量（IP）':'Visitors (IP)','今日访客量（IP）':'Visitors (IP)','浏览量（PV）':'Page views (PV)','今日浏览量（PV）':'Page views (PV)','平均访问时长':'Avg. visit duration','新访客邮箱注册':'New email registrations','新访客占比':'New visitor share','访客来源分析':'Traffic sources','统计不同渠道带来的访客占比':'Visitor share by channel','访问设备分布':'Device distribution','访客使用设备类型':'Visitor device types','自然搜索':'Organic search','直接访问':'Direct','外部链接':'Referrals','社交媒体':'Social media','桌面端':'Desktop','移动端':'Mobile','平板设备':'Tablet','访客地域前十':'Top visitor countries','最近30天访客地域分布':'Visitor distribution over 30 days','地区':'Country','访客数':'Visitors','占比':'Share','访客活跃时段':'Visitor activity','24小时访问趋势':'24-hour traffic trend','人':'people','次':'views','分钟':'min','个':'','条':'','篇':''
@@ -1450,14 +1450,15 @@
           if(words[trim]!==undefined)n.nodeValue=english?original.replace(trim,words[trim]):original;
         }
       }
-      const groups=[[],['rankMetrics','rankBacklinks','rankTableSection'],['visitorAnalysisPage'],['contentRankingPage']];
+      const groups=[[],['rankMetrics','rankBacklinks','rankTableSection'],['visitorAnalysisPage'],['contentRankingPage'],[]];
       const cnVisitor=['上海','广东','江苏','浙江','北京','山东','四川','安徽','福建','湖北'];
       const enVisitor=['美国','印度','德国','日本','韩国','加拿大','英国','法国','意大利','澳大利亚'];
       let previousVisitorRows=null;
       function refresh(){
-        const visible=activeModule===0&&activePage>=0&&activePage<4;
+        const visible=activeModule===0&&activePage>=0&&activePage<5;
         switcher.hidden=!visible;if(!visible)return;
         const english=modes[activePage]==='en';
+        if(activePage===4)window.dispatchEvent(new CustomEvent('behavior-language-change',{detail:{english}}));
         buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===modes[activePage])));
         groups[activePage].forEach(id=>{const root=document.getElementById(id);if(root)translate(root,activePage===1||activePage===2||activePage===3?false:english)});
         if(activePage===0){
@@ -1572,16 +1573,17 @@
     #behaviorPage .behavior-notice{padding:12px;background:#e7eff9;color:#405674;border:1px solid #d5e2f3;border-radius:7px;font-size:12px;margin-bottom:16px}
     #behaviorPage .stat-table :is(td,th):not(:first-child){text-align:right}
     #behaviorPage [hidden]{display:none!important}
+    #behaviorPage .behavior-notice{display:none}
     @media(max-width:950px){#behaviorPage .behavior-grid{grid-template-columns:1fr}}
   </style>
   <script>
     (() => {
       const page=document.createElement('section');page.id='behaviorPage';page.className='stat-subpage';page.style.display='none';
       document.querySelector('.panel').appendChild(page);
-      page.innerHTML='<section class="overview-range"><strong class="overview-range-title">时间范围</strong><div class="overview-range-options">'+[['today','今天'],['yesterday','昨天'],['week','近 7 天'],['halfYear','近半年'],['year','近一年'],['all','所有'],['custom','自选日期']].map(([k,t])=>'<button type="button" data-range="'+k+'" aria-pressed="'+(k==='all')+'">'+t+'</button>').join('')+'</div><output class="overview-range-status"></output><span class="overview-range-note">演示数据 · 北京时间</span><form class="overview-custom-range" hidden><label>开始日期 <input type="date" required></label><label>结束日期 <input type="date" required></label><button>应用</button><span role="status"></span></form></section><div class="behavior-tabs"><button data-tab="overview" aria-pressed="true">行为概览</button><button data-tab="detail" aria-pressed="false">行为明细</button></div><p class="behavior-notice">咨询成功和注册成功由服务端确认；资源请求成功不代表文件已完整下载。</p><div class="behavior-grid"><article class="stat-block"><h3 id="behaviorEventTitle">业务事件</h3><p>按事件类型统计次数与匿名标识数</p><div class="stat-table-wrap"><table class="stat-table"><thead><tr><th>事件</th><th>次数</th><th>匿名标识数</th></tr></thead><tbody class="behavior-events"></tbody></table></div></article><article class="stat-block"><h3>站内产品搜索</h3><p>不代表搜索引擎关键词</p><div class="stat-table-wrap"><table class="stat-table"><thead><tr><th>搜索词</th><th>结果页访问</th><th>零结果</th></tr></thead><tbody class="behavior-search"></tbody></table></div></article></div>';
+      page.innerHTML='<section class="overview-range"><strong class="overview-range-title">时间范围</strong><div class="overview-range-options">'+[['today','今天'],['yesterday','昨天'],['week','近 7 天'],['halfYear','近半年'],['year','近一年'],['all','所有'],['custom','自选日期']].map(([k,t])=>'<button type="button" data-range="'+k+'" aria-pressed="'+(k==='all')+'">'+t+'</button>').join('')+'</div><output class="overview-range-status"></output><span class="overview-range-note">演示数据 · 北京时间</span><form class="overview-custom-range" hidden><label>开始日期 <input type="date" required></label><label>结束日期 <input type="date" required></label><button>应用</button><span role="status"></span></form></section><div class="behavior-tabs"><button data-tab="overview" aria-pressed="true">行为概览</button><button data-tab="detail" aria-pressed="false">行为明细</button></div><div class="behavior-grid"><article class="stat-block"><h3 id="behaviorEventTitle">业务事件</h3><p>按事件类型统计次数与匿名标识数</p><div class="stat-table-wrap"><table class="stat-table"><thead><tr><th>事件</th><th>次数</th><th>匿名标识数</th></tr></thead><tbody class="behavior-events"></tbody></table></div></article><article class="stat-block"><h3>站内产品搜索</h3><p>不代表搜索引擎关键词</p><div class="stat-table-wrap"><table class="stat-table"><thead><tr><th>搜索词</th><th>结果页访问</th><th>零结果</th></tr></thead><tbody class="behavior-search"></tbody></table></div></article></div>';
       const events=[['资源请求成功',22737,22476],['页面浏览',21307,16577],['下载点击',4394,4186],['筛选调整',934,181],['主动提交搜索',486,204],['搜索结果访问',385,146],['外链点击',259,76],['在线查看',29,11],['导出文件',24,11],['注册成功',12,12],['咨询成功',7,7],['产品对比',3,3]];
       const searches=['LKL(R)','SLA3R8030616','KCG','VMME0841V271MV','LKGJ2501H152MF','VMM','VMMC0771A221MVTM','KCM','SM5R5M1551924','TQB','VHML1701J331MVKZ','VHTB0581E220MVCG','SDM5R5M4741614'];
-      let factor=1,tab='overview';
+      let factor=1,rangeFactor=1,tab='overview';
       const buttons=[...page.querySelectorAll('[data-range]')],form=page.querySelector('form'),inputs=form.querySelectorAll('input'),status=page.querySelector('output');
       function renderData(){
         page.querySelector('.behavior-events').innerHTML=events.map(([name,n,u])=>'<tr><td>'+name+'</td><td>'+Math.round(n*factor).toLocaleString()+'</td><td>'+Math.round(u*factor).toLocaleString()+'</td></tr>').join('');
@@ -1592,7 +1594,7 @@
         buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.range===key)));
         status.textContent=(key==='all'?'全部可用记录：':'')+(start===end?start:start+' 至 '+end);
         const days=Math.max(1,Math.round((parseDateKey(end)-parseDateKey(start))/86400000)+1);
-        factor=key==='all'?1:Math.max(.04,days/26);renderData();
+        rangeFactor=key==='all'?1:Math.max(.04,days/26);factor=rangeFactor*(page.dataset.english==='true'?.68:1);renderData();
       }
       buttons.forEach(b=>b.addEventListener('click',()=>{
         const key=b.dataset.range;
@@ -1601,6 +1603,7 @@
       }));
       form.addEventListener('submit',e=>{e.preventDefault();if(inputs[0].value>inputs[1].value){form.querySelector('span').textContent='结束日期不能早于开始日期';return}apply('custom',inputs[0].value,inputs[1].value);form.hidden=true});
       page.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;page.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderData()}));
+      window.addEventListener('behavior-language-change',e=>{page.dataset.english=String(e.detail.english);factor=rangeFactor*(e.detail.english?.68:1);renderData()});
       const previous=render;render=function(){previous();page.style.display=activeModule===0&&activePage===4?'block':'none'};
       apply('all',overviewSampleStart,overviewSampleEnd);render();
     })();
@@ -1632,7 +1635,7 @@
       let filter={},range='';
       function draw(){
         const dates=range.match(/\d{4}-\d{2}-\d{2}/g)||[];
-        const rows=records.filter(r=>(!dates.length||(r.time.slice(0,10)>=dates[0]&&r.time.slice(0,10)<=(dates[1]||dates[0])))&&(!filter.path||r.path===filter.path)&&(!filter.prefix||r.path.startsWith(filter.prefix))&&(!filter.text||[r.path,r.name,r.keyword].join(' ').toLowerCase().includes(filter.text.toLowerCase()))&&(!filter.resource||r.resource.includes(filter.resource))&&(!filter.event||r.event===filter.event)&&(!filter.lang||r.lang===filter.lang));
+        const rows=records.filter((r,i)=>(page.dataset.english!=='true'||i%3!==0)&&(!dates.length||(r.time.slice(0,10)>=dates[0]&&r.time.slice(0,10)<=(dates[1]||dates[0])))&&(!filter.path||r.path===filter.path)&&(!filter.prefix||r.path.startsWith(filter.prefix))&&(!filter.text||[r.path,r.name,r.keyword].join(' ').toLowerCase().includes(filter.text.toLowerCase()))&&(!filter.resource||r.resource.includes(filter.resource))&&(!filter.event||r.event===filter.event)&&(!filter.lang||r.lang===filter.lang));
         detail.querySelector('[data-count]').textContent=rows.length;
         detail.querySelector('[data-users]').textContent=new Set(rows.map((r,i)=>i%31)).size;
         const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1642,6 +1645,7 @@
       form.addEventListener('submit',e=>{e.preventDefault();filter=Object.fromEntries(new FormData(form));draw()});
       form.addEventListener('reset',()=>{filter={};draw()});
       page.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{detail.hidden=b.dataset.tab!=='detail';overview.hidden=!detail.hidden;if(!detail.hidden)draw()}));
+      window.addEventListener('behavior-language-change',draw);
       const status=page.querySelector('.overview-range-status');
       if(status){range=status.textContent;new MutationObserver(()=>{range=status.textContent;draw()}).observe(status,{childList:true,subtree:true,characterData:true})}
       draw();
