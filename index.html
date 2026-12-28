@@ -143,6 +143,30 @@
     .admin-role-option small{display:block;margin-top:3px;color:#98a4b5;font-size:10px}
     .admin-role-option em{font-style:normal;color:#3569e8;opacity:0}
     .admin-role-option.active em{opacity:1}
+    .overview-range{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px;padding:12px 16px;background:#fff;border:1px solid #dce6f1;border-radius:9px;font-size:.875rem}
+    .overview-range[hidden],.overview-custom-range[hidden],.overview-trend-empty[hidden]{display:none}
+    .overview-range-title{color:#203652;font-weight:600;white-space:nowrap}
+    .overview-range-options,.overview-custom-range{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+    .overview-range button,.overview-range input{font:inherit;color:#405674;border:1px solid transparent;border-radius:6px;background:#fff;padding:6px 9px}
+    .overview-range button{cursor:pointer}
+    .overview-range button:hover,.overview-range button[aria-pressed="true"]{background:#edf3ff;color:#2458ca;border-color:#cdddfb}
+    .overview-range :is(button,input):focus-visible{outline:2px solid #2458ca;outline-offset:2px}
+    .overview-custom-range{flex-basis:100%;gap:8px 12px}
+    .overview-custom-range label{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+    .overview-custom-range input,.overview-custom-range button{background:#f8fafd;border-color:#d6e1ee}
+    .overview-range-status{margin-left:auto;color:#405674;font-variant-numeric:tabular-nums}
+    .overview-range-note{color:#586d85;font-size:.8125rem}
+    .overview-range-error{color:#9b2534}
+    .overview-trend-empty{display:grid;place-items:center;position:absolute;inset:0;padding:12px;text-align:center;color:#586d85;font-size:.875rem}
+    .overview-region-switch{display:inline-flex;gap:2px;padding:3px;border:1px solid #d5e2f4;border-radius:7px;background:#f2f6fc}
+    .overview-region-switch button{border:1px solid transparent;background:transparent;border-radius:5px;padding:5px 9px;color:#536780;cursor:pointer;font-size:12px}
+    .overview-region-switch button[aria-pressed="true"]{background:#fff;border-color:#c8d9f5;color:#2458ca}
+    .analytics-card.countries .country-chart{width:100%;height:340px;min-width:0;margin-top:18px}
+    .analytics-card.countries .country-chart canvas{display:block;width:100%;height:100%}
+    @media(max-width:700px){.analytics-card.countries .country-chart{height:300px}}
+    .country-chart{position:relative}
+    .country-tooltip{position:absolute;z-index:5;pointer-events:none;background:#20344c;color:#fff;border-radius:7px;padding:9px 12px;font-size:12px;line-height:1.6;box-shadow:0 4px 12px #20344c33;white-space:nowrap}
+    .country-tooltip[hidden]{display:none}
   </style>
 </head>
 <body>
@@ -159,6 +183,26 @@
       <header class="topbar"><div>官网后台　/　<b id="crumbModule"></b>　/　<span id="crumbPage"></span></div><div class="user"><span>消息</span><span class="avatar">YM</span><div class="admin-role-switch" id="adminRoleSwitch"><button class="admin-role-toggle" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleAdminRoleDropdown(event)"><strong id="adminRoleText">中文管理员</strong><i></i></button><div class="admin-role-dropdown" id="adminRoleDropdown"><button class="admin-role-option" type="button" data-role="中文管理员" onclick="selectAdminRole('中文管理员',event)"><span>中</span><div><b>中文管理员</b><small>管理中文站点内容</small></div><em>✓</em></button><button class="admin-role-option" type="button" data-role="英文管理员" onclick="selectAdminRole('英文管理员',event)"><span>EN</span><div><b>英文管理员</b><small>Manage English site content</small></div><em>✓</em></button></div></div></div></header>
       <section class="content">
         <div class="heading"><div><h1 id="pageTitle"></h1><p id="pageDesc"></p></div><span class="date">2026年8月11日 · 星期二</span></div>
+        <section id="overviewRange" class="overview-range" aria-labelledby="overviewRangeTitle" hidden>
+          <strong id="overviewRangeTitle" class="overview-range-title">时间范围</strong>
+          <div id="overviewRangeOptions" class="overview-range-options" role="group" aria-label="时间范围选项">
+            <button type="button" data-range="today" aria-pressed="false">今天</button>
+            <button type="button" data-range="yesterday" aria-pressed="false">昨天</button>
+            <button type="button" data-range="week" aria-pressed="false">近 7 天</button>
+            <button type="button" data-range="halfYear" aria-pressed="false">近半年</button>
+            <button type="button" data-range="year" aria-pressed="false">近一年</button>
+            <button type="button" data-range="all" aria-pressed="true">所有</button>
+            <button type="button" data-range="custom" aria-pressed="false" aria-controls="overviewCustomRange" aria-expanded="false">自选日期</button>
+          </div>
+          <output id="overviewRangeStatus" class="overview-range-status" aria-live="polite"></output>
+          <span class="overview-range-note">演示数据 · 北京时间</span>
+          <form id="overviewCustomRange" class="overview-custom-range" hidden>
+            <label>开始日期 <input id="overviewRangeStart" type="date" required></label>
+            <label>结束日期 <input id="overviewRangeEnd" type="date" aria-describedby="overviewRangeError" required></label>
+            <button type="submit">应用</button>
+            <span id="overviewRangeError" class="overview-range-error" role="status"></span>
+          </form>
+        </section>
         <div class="panel">
           <section class="workbench-manager" id="workbenchManager">
             <div class="workbench-shell">
@@ -229,8 +273,11 @@
           </section>
           <section class="analytics-grid" id="overviewAnalytics">
             <article class="analytics-card">
-              <h3>30天访问量统计</h3><span class="subtext">近30天浏览次数与独立访客趋势</span>
-              <div class="chart-box"><canvas id="trendChart" aria-label="30天访问量趋势图"></canvas></div>
+              <h3>访问量趋势</h3><span class="subtext" id="overviewTrendSubtitle"></span>
+              <div class="chart-box">
+                <canvas id="trendChart" role="img" aria-label="访问量趋势图"></canvas>
+                <div class="overview-trend-empty" id="overviewTrendEmpty" role="status" hidden>所选日期范围内暂无访问趋势数据</div>
+              </div>
               <div class="chart-key"><span><i class="gray"></i>访客次数（PV）</span><span><i></i>独立访客（IP）</span></div>
             </article>
             <article class="analytics-card wide-card">
@@ -395,7 +442,7 @@
   <script src="application-data.js"></script>
   <script>
     const modules=[
-      {name:'统计',icon:'◔',pages:['数据概览','排名数据','访客分析','内容排行']},
+      {name:'统计',icon:'◔',pages:['数据概览','排名数据','访客分析','内容排行','行为与转化']},
       {name:'首页',icon:'⌂',pages:['Banner管理','企业数据展示','产品模块','应用模块','底部栏模块']},
       {name:'产品中心',icon:'◇',pages:['产品维护','产品资料','推荐应用场景','产品推荐应用','商城匹配','交叉参考','AI关键词']},
       {name:'应用中心',icon:'▦',pages:['应用中心概览','概览热门应用','应用详情','选型指南','申请记录（英文）']},
@@ -574,9 +621,203 @@
     function readRoute(){let route='';try{route=decodeURIComponent(location.hash.replace(/^#\/?/,''))}catch(e){}if(!route){try{route=localStorage.getItem('yminAdminRoute')||''}catch(e){}}if(!route)return;const parts=route.split('/');if(parts[0]==='产品中心'&&parts[1]==='产品详情')parts[1]='推荐应用场景';if(parts[0]==='产品中心'&&parts[1]==='产品发布')parts[1]='产品资料';if(parts[0]==='页面'&&parts[1]==='页面')parts[1]='导航栏';if(parts[0]==='关于永铭'&&parts[1]==='采购申请记录')parts[1]='供应商准入申请';if(parts[0]==='关于永铭'&&parts[1]==='采购记录申请')parts[1]='供应商准入申请';if(parts[0]==='关于永铭'&&parts[1]==='原材料采购')parts[1]='原材料采购发布';const moduleIndex=modules.findIndex(item=>item.name===parts[0]);if(moduleIndex<0)return;const pageIndex=modules[moduleIndex].pages.findIndex(item=>item===parts[1]);activeModule=moduleIndex;activePage=pageIndex>=0?pageIndex:0}
     function rememberRoute(replace=false){const route=routeKey(activeModule,activePage);try{localStorage.setItem('yminAdminRoute',decodeURIComponent(route))}catch(e){}const next=`#/${route}`;if(location.hash!==next){if(replace)history.replaceState(null,'',next);else history.pushState(null,'',next)}}
     function fitCanvas(canvas){const dpr=window.devicePixelRatio||1,rect=canvas.getBoundingClientRect();canvas.width=Math.max(1,rect.width*dpr);canvas.height=Math.max(1,rect.height*dpr);const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);return{ctx,w:rect.width,h:rect.height}}
-    function drawTrend(){const c=$('trendChart'),{ctx,w,h}=fitCanvas(c),pv=[210,380,440,520,550,390,230,250,400,360,490,550,370,240,280,770,230,180,350,400,1300,470,410,310,230,320],ip=[110,190,260,270,330,200,110,120,150,160,205,200,150,115,130,610,90,80,170,150,1070,220,180,130,105,160],pad={l:40,r:14,t:12,b:28},max=1500,x=i=>pad.l+i*(w-pad.l-pad.r)/(pv.length-1),y=v=>pad.t+(h-pad.t-pad.b)*(1-v/max);ctx.clearRect(0,0,w,h);ctx.font='10px Arial';ctx.fillStyle='#8390a3';ctx.strokeStyle='#e8edf3';ctx.lineWidth=1;[0,500,1000,1500].forEach(v=>{const yy=y(v);ctx.beginPath();ctx.moveTo(pad.l,yy);ctx.lineTo(w-pad.r,yy);ctx.stroke();ctx.fillText(v,4,yy+3)});function series(data,color,fill){ctx.beginPath();data.forEach((v,i)=>i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v)));if(fill){ctx.lineTo(x(data.length-1),y(0));ctx.lineTo(x(0),y(0));ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.beginPath();data.forEach((v,i)=>i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v)))}ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.stroke();data.forEach((v,i)=>{ctx.beginPath();ctx.arc(x(i),y(v),2.8,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#fff';ctx.stroke()})}series(pv,'#b8bdc5','rgba(190,195,202,.16)');series(ip,'#2c91d9','rgba(44,145,217,.28)');ctx.fillStyle='#8390a3';['07-12','07-16','07-20','07-24','07-28','08-01','08-05','08-09'].forEach((d,i)=>ctx.fillText(d,pad.l+i*(w-pad.l-pad.r)/7-14,h-6))}
+    const trendViews = [210,380,440,520,550,390,230,250,400,360,490,550,370,240,280,770,230,180,350,400,1300,470,410,310,230,320];
+    const trendVisitors = [110,190,260,270,330,200,110,120,150,160,205,200,150,115,130,610,90,80,170,150,1070,220,180,130,105,160];
+    const toDateKey = date => date.toISOString().slice(0, 10);
+    const parseDateKey = key => new Date(key + 'T00:00:00Z');
+    function offsetOverviewDays(key, days) {
+      const date = parseDateKey(key);
+      date.setUTCDate(date.getUTCDate() + days);
+      return toDateKey(date);
+    }
+    function offsetOverviewMonths(key, months) {
+      const date = parseDateKey(key);
+      const day = date.getUTCDate();
+      date.setUTCDate(1);
+      date.setUTCMonth(date.getUTCMonth() + months);
+      const lastDay = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 0)).getUTCDate();
+      date.setUTCDate(Math.min(day, lastDay));
+      return toDateKey(date);
+    }
+    const overviewTrendSamples = trendViews.map((views, index) => ({
+      date: offsetOverviewDays('2026-08-09', index - trendViews.length + 1),
+      views,
+      visitors: trendVisitors[index]
+    }));
+    const overviewSampleStart = overviewTrendSamples[0].date;
+    const overviewSampleEnd = overviewTrendSamples[overviewTrendSamples.length - 1].date;
+    let overviewRange = { preset: 'all', start: overviewSampleStart, end: overviewSampleEnd };
+
+    function getOverviewPreset(preset, today = new Intl.DateTimeFormat('sv-SE', {
+      timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).format(new Date())) {
+      if (preset === 'all') return { start: overviewSampleStart, end: overviewSampleEnd };
+      if (preset === 'yesterday') {
+        const yesterday = offsetOverviewDays(today, -1);
+        return { start: yesterday, end: yesterday };
+      }
+      const start = {
+        today: () => today,
+        week: () => offsetOverviewDays(today, -6),
+        halfYear: () => offsetOverviewMonths(today, -6),
+        year: () => offsetOverviewMonths(today, -12)
+      }[preset]();
+      return { start, end: today };
+    }
+
+    function applyOverviewRange(preset, start, end) {
+      overviewRange = { preset, start, end };
+      for (const button of $('overviewRangeOptions').querySelectorAll('button')) {
+        button.setAttribute('aria-pressed', String(button.dataset.range === preset));
+      }
+      const period = start === end ? start : start + ' 至 ' + end;
+      $('overviewRangeStatus').textContent = preset === 'all' ? '全部可用记录：' + period : period;
+      updateOverviewDemoMetrics();
+      drawTrend();
+    }
+
+    function updateOverviewDemoMetrics() {
+      const days = Math.max(1, Math.round((parseDateKey(overviewRange.end) - parseDateKey(overviewRange.start)) / 86400000) + 1);
+      const seed = Math.abs(Math.floor(parseDateKey(overviewRange.end).getTime() / 86400000));
+      const views = days * (260 + seed % 120);
+      const visitors = Math.round(views * .55);
+      const inquiries = Math.max(1, Math.round(visitors * .0041));
+      const values = [views, visitors, inquiries, Math.round(views * .39), Math.round(views * .16)];
+      const units = ['PV', 'IP', '条', 'PV', 'PV'];
+      document.querySelectorAll('#overviewMetrics .metric-item').forEach((item, index) => {
+        item.querySelector('.metric-value').innerHTML = values[index].toLocaleString('zh-CN') + '<small>' + units[index] + '</small>';
+        item.querySelector('.metric-name').textContent = ['浏览量', '访客量', '询盘数量', '浏览最多的产品', '浏览最多的文章页面'][index];
+      });
+      const stats = document.querySelectorAll('#overviewCards .overview-card:first-child .overview-stat strong');
+      if (stats.length >= 3) {
+        stats[0].innerHTML = views.toLocaleString('zh-CN') + '<small>PV</small>';
+        stats[1].innerHTML = visitors.toLocaleString('zh-CN') + '<small>IP</small>';
+        stats[2].innerHTML = '0.41<small>%</small>';
+        document.querySelector('#overviewCards .overview-card:first-child .overview-card-head span').textContent = '所选范围';
+      }
+    }
+
+    $('overviewRangeOptions').addEventListener('click', event => {
+      const button = event.target.closest('button[data-range]');
+      if (!button) return;
+      const preset = button.dataset.range;
+      const form = $('overviewCustomRange');
+      const customButton = $('overviewRangeOptions').querySelector('[data-range="custom"]');
+      const open = preset === 'custom' && form.hidden;
+      form.hidden = !open;
+      customButton.setAttribute('aria-expanded', String(open));
+      $('overviewRangeError').textContent = '';
+      if (preset === 'custom') {
+        if (open) {
+          $('overviewRangeStart').value = overviewRange.start;
+          $('overviewRangeEnd').value = overviewRange.end;
+          $('overviewRangeStart').focus();
+        }
+        return;
+      }
+      const { start, end } = getOverviewPreset(preset);
+      applyOverviewRange(preset, start, end);
+    });
+
+    $('overviewCustomRange').addEventListener('input', () => {
+      $('overviewRangeError').textContent = '';
+    });
+    $('overviewCustomRange').addEventListener('submit', event => {
+      event.preventDefault();
+      const start = $('overviewRangeStart').value;
+      const endInput = $('overviewRangeEnd');
+      if (!start || !endInput.value) return;
+      if ($('overviewRangeStart').valueAsNumber > endInput.valueAsNumber) {
+        $('overviewRangeError').textContent = '结束日期不能早于开始日期。';
+        endInput.focus();
+        return;
+      }
+      applyOverviewRange('custom', start, endInput.value);
+    });
+
+    function drawTrend() {
+      const { preset, start, end } = overviewRange;
+      const startTime = parseDateKey(start).getTime();
+      const endTime = parseDateKey(end).getTime();
+      const days = Math.max(1, Math.round((endTime - startTime) / 86400000) + 1);
+      const count = days === 1 ? 12 : Math.min(days, 26);
+      const samples = Array.from({ length: count }, (_, index) => {
+        const offset = days === 1 ? 0 : Math.round(index * (days - 1) / (count - 1));
+        const date = offsetOverviewDays(start, offset);
+        const seed = Math.abs(Math.floor(parseDateKey(date).getTime() / 86400000) + index * 17);
+        const views = 210 + (seed * 47 % 410);
+        return { date, views, visitors: Math.round(views * .55), label: days === 1 ? String(index * 2).padStart(2, '0') + ':00' : date.slice(5) };
+      });
+      const canvas = $('trendChart');
+      const { ctx, w, h } = fitCanvas(canvas);
+      ctx.clearRect(0, 0, w, h);
+      $('overviewTrendEmpty').hidden = samples.length > 0;
+      canvas.setAttribute('aria-label', samples.length ? '访问量趋势图，' + samples.length + ' 天有记录' : '所选日期范围内暂无访问趋势数据');
+      const subtitle = samples.length
+        ? '演示数据：' + (start === end ? start : start + ' 至 ' + end)
+        : '示例数据覆盖 ' + overviewSampleStart + ' 至 ' + overviewSampleEnd;
+      $('overviewTrendSubtitle').textContent = subtitle;
+      if (!$('overviewRangeStatus').textContent && preset === 'all') {
+        $('overviewRangeStatus').textContent = '全部可用记录：' + start + ' 至 ' + end;
+      }
+      if (!samples.length || w < 80 || h < 65) return;
+
+      const padding = { left: 40, right: 18, top: 12, bottom: 28 };
+      const plotWidth = w - padding.left - padding.right;
+      const plotHeight = h - padding.top - padding.bottom;
+      const peak = Math.max(...samples.map(sample => Math.max(sample.views, sample.visitors)));
+      const step = Math.max(100, Math.ceil(peak / 300) * 100);
+      const x = index => padding.left + (samples.length === 1 ? plotWidth / 2 : index * plotWidth / (samples.length - 1));
+      const y = value => padding.top + plotHeight * (1 - value / (step * 3));
+      ctx.font = '10px Arial';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#677991';
+      ctx.strokeStyle = '#e8edf3';
+      for (let tick = 0; tick <= 3; tick++) {
+        const value = tick * step;
+        ctx.beginPath();
+        ctx.moveTo(padding.left, y(value));
+        ctx.lineTo(w - padding.right, y(value));
+        ctx.stroke();
+        ctx.fillText(value, 4, y(value) + 3);
+      }
+
+      function drawSeries(key, color, fill) {
+        ctx.beginPath();
+        samples.forEach((sample, index) => {
+          if (index === 0) ctx.moveTo(x(index), y(sample[key]));
+          else ctx.lineTo(x(index), y(sample[key]));
+        });
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.lineTo(x(samples.length - 1), y(0));
+        ctx.lineTo(x(0), y(0));
+        ctx.closePath();
+        ctx.fillStyle = fill;
+        ctx.fill();
+        samples.forEach((sample, index) => {
+          ctx.beginPath();
+          ctx.arc(x(index), y(sample[key]), 2.8, 0, Math.PI * 2);
+          ctx.fillStyle = color;
+          ctx.fill();
+          ctx.strokeStyle = '#fff';
+          ctx.stroke();
+        });
+      }
+
+      drawSeries('views', '#b8bdc5', 'rgba(190,195,202,.16)');
+      drawSeries('visitors', '#2c91d9', 'rgba(44,145,217,.28)');
+      ctx.fillStyle = '#677991';
+      ctx.textAlign = 'center';
+      const labelCount = Math.min(samples.length, Math.max(2, Math.floor(plotWidth / 54)), 8);
+      for (let label = 0; label < labelCount; label++) {
+        const index = labelCount === 1 ? 0 : Math.round(label * (samples.length - 1) / (labelCount - 1));
+        ctx.fillText(samples[index].label, x(index), h - 6);
+      }
+    }
     function drawPie(){const c=$('pieChart'),{ctx,w,h}=fitCanvas(c),global=[['美国',24.5],['印度',19.6],['阿富汗',8],['埃及',7.4],['韩国',6.6],['其他',33.9]],china=[['江苏',26.8],['广东',21.4],['浙江',15.6],['上海',12.3],['山东',8.7],['其他',15.2]],data=regionMode?china:global,vals=data.map(x=>x[1]),colors=['#14b58b','#2698ed','#11b9c8','#ffa453','#fa5d58','#7161db'],cx=w/2,cy=h/2,r=Math.min(w,h)*.35;let a=-Math.PI/2;ctx.clearRect(0,0,w,h);vals.forEach((v,i)=>{const e=a+Math.PI*2*v/100;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,a,e);ctx.closePath();ctx.fillStyle=colors[i];ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();a=e});ctx.beginPath();ctx.arc(cx,cy,r*.52,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.textAlign='center';ctx.fillStyle='#33445a';ctx.font='600 18px Arial';ctx.fillText(regionMode?'31':'126',cx,cy-2);ctx.fillStyle='#96a2b3';ctx.font='10px Microsoft YaHei';ctx.fillText(regionMode?'省份/地区':'国家/地区',cx,cy+15);ctx.textAlign='start';$('pieLegend').innerHTML=data.map((x,i)=>`<li><i style="background:${colors[i]}"></i>${x[0]}<b>${x[1].toFixed(1)}%</b></li>`).join('')}
-    function drawCountries(){const c=$('countryChart'),{ctx,w,h}=fitCanvas(c),names=regionMode?['江苏','广东','浙江','上海','山东','北京','安徽','福建','四川','湖北']:['美国','俄罗斯','印度','日本','德国','韩国','加拿大','荷兰','越南','墨西哥'],ip=regionMode?[42,34,28,22,17,14,11,9,8,7]:[36,5,5,3,2,2,1,1,1,1],pv=regionMode?[88,72,60,48,37,30,24,20,18,16]:[70,14,14,10,8,8,5,4,3,3],pad={l:36,r:10,t:14,b:42},max=100,g=(w-pad.l-pad.r)/names.length;ctx.clearRect(0,0,w,h);ctx.font='10px Microsoft YaHei';ctx.fillStyle='#8390a3';ctx.strokeStyle='#edf1f5';[0,25,50,75,100].forEach(v=>{const y=pad.t+(h-pad.t-pad.b)*(1-v/max);ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText(v?`${v}k`:'0',2,y+3)});names.forEach((n,i)=>{const x=pad.l+i*g+g*.22,bh=ip[i]/max*(h-pad.t-pad.b),bh2=pv[i]/max*(h-pad.t-pad.b);ctx.fillStyle='#3193d8';ctx.fillRect(x,h-pad.b-bh,g*.24,bh);ctx.fillStyle='#d2d4d8';ctx.fillRect(x+g*.27,h-pad.b-bh2,g*.24,bh2);ctx.fillStyle='#6f7d90';ctx.textAlign='center';ctx.fillText(n,x+g*.25,h-17)});ctx.textAlign='start'}
+    function drawCountries(){const c=$('countryChart'),{ctx,w,h}=fitCanvas(c),names=regionMode?['华东','华南','华北','华中','西南','西北','东北']:['美国','俄罗斯','印度','日本','德国','韩国','加拿大','荷兰','越南','墨西哥'],ip=regionMode?[72,51,43,32,25,18,14]:[36,5,5,3,2,2,1,1,1,1],pv=regionMode?[96,75,63,49,38,27,21]:[70,14,14,10,8,8,5,4,3,3],pad={l:36,r:10,t:14,b:42},max=100,g=(w-pad.l-pad.r)/names.length;ctx.clearRect(0,0,w,h);ctx.font='10px Microsoft YaHei';ctx.fillStyle='#8390a3';ctx.strokeStyle='#edf1f5';[0,25,50,75,100].forEach(v=>{const y=pad.t+(h-pad.t-pad.b)*(1-v/max);ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText(v?`${v}k`:'0',2,y+3)});names.forEach((n,i)=>{const x=pad.l+i*g+g*.22,bh=ip[i]/max*(h-pad.t-pad.b),bh2=pv[i]/max*(h-pad.t-pad.b);ctx.fillStyle='#3193d8';ctx.fillRect(x,h-pad.b-bh,g*.24,bh);ctx.fillStyle='#d2d4d8';ctx.fillRect(x+g*.27,h-pad.b-bh2,g*.24,bh2);ctx.fillStyle='#6f7d90';ctx.textAlign='center';ctx.fillText(n,x+g*.25,h-17)});ctx.textAlign='start'}
     function drawCharts(){drawTrend();drawPie();drawCountries()}
     function toggleRegion(){regionMode=!regionMode;$('pieTitle').textContent=regionMode?'询盘地区统计':'询盘国家统计';$('pieSubtitle').textContent=regionMode?'近30天国内询盘地区分布':'近30天询盘国家分布';$('countryTitle').textContent=regionMode?'访客地区前十':'访客国家前十';document.querySelectorAll('.mode-switch').forEach(btn=>btn.textContent=regionMode?'国际版':'中文版');drawPie();drawCountries()}
     function filterRankRows(value){const query=value.trim().toLowerCase(),rows=[...$('rankingRows').querySelectorAll('tr')];let visible=0;rows.forEach(row=>{const latest=parseInt(row.cells[row.cells.length-1].textContent)||999,levelOk=rankMode==='all'||rankMode==='first'&&latest===1||rankMode==='top3'&&latest<=3||rankMode==='page1'&&latest<=10,show=levelOk&&row.dataset.keyword.toLowerCase().includes(query);row.style.display=show?'table-row':'none';if(show)visible++});$('rankingEmpty').style.display=visible?'none':'block'}
@@ -864,9 +1105,11 @@
       $('secondaryNav').innerHTML=current.pages.map((p,i)=>({p,i})).filter(item=>!(current.name==='应用中心'&&item.p===englishOnlyApplicationPage&&getAdminRole()!=='英文管理员')).filter(item=>!(current.name==='关于永铭'&&chineseOnlyAboutPages.includes(item.p)&&getAdminRole()!=='中文管理员')).map(({p,i})=>`<button class="${i===activePage?'active':''}" onclick="switchPage(${i})"><i></i>${p}<em>›</em></button>`).join('');
       $('moduleIcon').textContent=current.icon;$('moduleName').textContent=current.name;$('crumbModule').textContent=current.name;$('crumbPage').textContent=page;$('pageTitle').textContent=page;$('pageDesc').textContent=`${current.name} / ${page}`;
       if($('workbenchManager'))$('workbenchManager').style.display=current.name==='工作台'?'block':'none';
-      $('overviewMetrics').style.display=activeModule===0&&activePage===0?'grid':'none';
-      $('overviewCards').style.display=activeModule===0&&activePage===0?'grid':'none';
-      $('overviewAnalytics').style.display=activeModule===0&&activePage===0?'grid':'none';
+      const showOverview = activeModule === 0 && activePage === 0;
+      $('overviewRange').hidden = !showOverview;
+      $('overviewMetrics').style.display = showOverview ? 'grid' : 'none';
+      $('overviewCards').style.display = showOverview ? 'grid' : 'none';
+      $('overviewAnalytics').style.display = showOverview ? 'grid' : 'none';
       $('rankMetrics').style.display=activeModule===0&&activePage===1?'grid':'none';
       $('rankBacklinks').style.display=activeModule===0&&activePage===1?'grid':'none';
       $('rankTableSection').style.display=activeModule===0&&activePage===1?'block':'none';
@@ -1525,6 +1768,459 @@
     loadApplicationDetailNavigation();
     const articleSummaryLabel=$('articleSummary')?.previousElementSibling,articleKeywordsLabel=$('articleKeywords')?.previousElementSibling;if(articleSummaryLabel)articleSummaryLabel.textContent='文章描述（SEO专用，不在前台展示）';if(articleKeywordsLabel)articleKeywordsLabel.textContent='关键词（SEO专用，不在前台展示）';configureDownloadSelects();configureComplianceProductLine();restoreNewsSubmodule();restoreFaqSubmodule();renderFaqItems();renderDownloadItems();renderComplianceItems();
     const articleContentField=$('articleEditor')?.closest('.article-field');if(articleContentField&&!$('articleContentType'))articleContentField.insertAdjacentHTML('beforebegin','<div class="article-field"><label>内容类型</label><select id="articleContentType" class="article-select"><option value="技术文章">技术文章</option><option value="产品动态">产品动态</option></select></div><div class="article-field"><label>应用领域</label><select id="articleApplication" class="article-select"><option value="全部应用">全部应用</option><option>汽车电子</option><option>AI服务器与数据中心</option><option>仪器仪表</option><option>新型电机驱动</option><option>第三代半导体电源（GaN&amp;SiC）</option><option>机器人</option><option>无人机</option><option>光储充（光伏储能充电）</option><option>消费类电子</option></select></div><div class="article-field"><label>产品系列</label><input id="articleProductSeries" maxlength="120" placeholder="请输入产品系列，例如：VHT、VHU、VHR"></div><div class="article-field" style="display:none"><label>关联文章标题</label><input id="faqRelatedArticleTitle" maxlength="150" placeholder="请输入关联文章标题"></div><div class="article-field" style="display:none"><label>关联文章链接</label><input id="faqRelatedArticleLink" type="url" maxlength="500" placeholder="请输入关联文章链接，例如：https://www.example.com/article"></div><div class="article-field"><label>封面图</label><label class="article-cover-upload"><img id="articleCoverPreview" alt="封面图" style="display:none"><span id="articleCoverText">点击上传 JPG / PNG 封面图</span><input id="articleCoverInput" type="file" accept="image/jpeg,image/png" onchange="setArticleCover(this)"></label></div>');
+  </script>
+  <script>
+    document.querySelectorAll('.analytics-title-row .mode-switch').forEach(oldButton => {
+      const group = document.createElement('div');
+      group.className = 'overview-region-switch';
+      group.setAttribute('role', 'group');
+      group.setAttribute('aria-label', '统计范围');
+      ['中文版', '英文版'].forEach((label, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = label;
+        button.dataset.china = String(index === 0);
+        button.setAttribute('aria-pressed', String(index === 1));
+        button.addEventListener('click', () => {
+          const china = index === 0;
+          if (regionMode !== china) toggleRegion();
+          document.querySelectorAll('.overview-region-switch button').forEach(option => {
+            option.setAttribute('aria-pressed', String(option.dataset.china === String(china)));
+          });
+        });
+        group.appendChild(button);
+      });
+      oldButton.remove();
+    });
+  </script>
+  <script>
+    (() => {
+      const canvas = document.getElementById('countryChart');
+      if (!canvas) return;
+      const container = canvas.parentElement;
+      const tooltip = document.createElement('div');
+      tooltip.className = 'country-tooltip';
+      tooltip.hidden = true;
+      container.appendChild(tooltip);
+      canvas.addEventListener('pointermove', event => {
+        const rect = canvas.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        const names = regionMode
+          ? ['华东','华南','华北','华中','西南','西北','东北']
+          : ['美国','俄罗斯','印度','日本','德国','韩国','加拿大','荷兰','越南','墨西哥'];
+        const ips = regionMode ? [72,51,43,32,25,18,14] : [36,5,5,3,2,2,1,1,1,1];
+        const views = regionMode ? [96,75,63,49,38,27,21] : [70,14,14,10,8,8,5,4,3,3];
+        const width = (rect.width - 46) / names.length;
+        const index = Math.floor((x - 36) / width);
+        if (index < 0 || index >= names.length || y < 14 || y > rect.height - 42) {
+          tooltip.hidden = true;
+          return;
+        }
+        const base = 36 + index * width;
+        const plotHeight = rect.height - 56;
+        const ipBar = x >= base + width * .22 && x <= base + width * .46 && y >= rect.height - 42 - ips[index] / 100 * plotHeight;
+        const pvBar = x >= base + width * .49 && x <= base + width * .73 && y >= rect.height - 42 - views[index] / 100 * plotHeight;
+        if (!ipBar && !pvBar) {
+          tooltip.hidden = true;
+          return;
+        }
+        tooltip.textContent = names[index] + ' · ' + (ipBar ? 'IP ' + (ips[index] * 1000).toLocaleString() : 'PV ' + (views[index] * 1000).toLocaleString());
+        tooltip.hidden = false;
+        tooltip.style.left = Math.max(0, Math.min(x + 10, rect.width - tooltip.offsetWidth)) + 'px';
+        tooltip.style.top = Math.max(0, y - tooltip.offsetHeight - 8) + 'px';
+      });
+      canvas.addEventListener('pointerleave', () => { tooltip.hidden = true; });
+    })();
+  </script>
+  <script>
+    // Demo inquiry distribution: province counts roll up into regional totals.
+    const inquiryRegions = [
+      ['华东',[['江苏',128],['浙江',96],['上海',72],['山东',58],['安徽',42],['福建',36],['江西',18]]],
+      ['华南',[['广东',142],['广西',24],['海南',12]]],
+      ['华北',[['北京',65],['河北',38],['天津',26],['山西',18],['内蒙古',12]]],
+      ['华中',[['湖北',45],['湖南',32],['河南',41]]],
+      ['西南',[['四川',39],['重庆',28],['云南',16],['贵州',12],['西藏',3]]],
+      ['西北',[['陕西',31],['甘肃',12],['宁夏',7],['青海',5],['新疆',11]]],
+      ['东北',[['辽宁',23],['吉林',13],['黑龙江',15]]]
+    ];
+    const inquiryColors = ['#14b58b','#2698ed','#11b9c8','#ffa453','#fa5d58','#7161db','#91a2b9'];
+    const inquiryCities = {
+      江苏:['南京','苏州','无锡','常州','南通'],浙江:['杭州','宁波','温州','嘉兴'],上海:['浦东新区','闵行区','嘉定区'],山东:['济南','青岛','烟台','潍坊'],安徽:['合肥','芜湖','滁州'],福建:['福州','厦门','泉州'],江西:['南昌','赣州','九江'],
+      广东:['广州','深圳','佛山','东莞','惠州'],广西:['南宁','柳州','桂林'],海南:['海口','三亚'],
+      北京:['海淀区','朝阳区','大兴区','亦庄'],河北:['石家庄','唐山','保定','廊坊'],天津:['滨海新区','南开区','西青区'],山西:['太原','大同','长治'],内蒙古:['呼和浩特','包头','鄂尔多斯'],
+      湖北:['武汉','宜昌','襄阳'],湖南:['长沙','株洲','岳阳'],河南:['郑州','洛阳','新乡'],四川:['成都','绵阳','德阳'],重庆:['渝北区','九龙坡区','江北区'],云南:['昆明','曲靖','大理'],贵州:['贵阳','遵义','安顺'],西藏:['拉萨','日喀则'],
+      陕西:['西安','咸阳','宝鸡'],甘肃:['兰州','天水'],宁夏:['银川','吴忠'],青海:['西宁','海东'],新疆:['乌鲁木齐','昌吉','库尔勒'],辽宁:['沈阳','大连','鞍山'],吉林:['长春','吉林市'],黑龙江:['哈尔滨','大庆','齐齐哈尔']
+    };
+    function getInquiryCityBreakdown(province,count) {
+      const cities=inquiryCities[province]||[];
+      let remaining=count;
+      const weight=cities.reduce((sum,_,i)=>sum+cities.length-i,0);
+      return cities.map((city,i)=>{const n=i===cities.length-1?remaining:Math.floor(count*(cities.length-i)/weight);remaining-=n;return `<span>${city} <b>${n}</b> 条</span>`}).join('');
+    }
+    const originalDrawPie = drawPie;
+    drawPie = function() {
+      let details = document.getElementById('inquiryRegionDetails');
+      const canvas = document.getElementById('pieChart');
+      if (!canvas) return;
+      if (!details) {
+        details = document.createElement('details');
+        details.id = 'inquiryRegionDetails';
+        canvas.parentElement.insertAdjacentElement('afterend', details);
+      }
+      details.hidden = !regionMode;
+      if (!regionMode) { originalDrawPie(); return; }
+      const totals = inquiryRegions.map(([name, provinces]) => [name, provinces.reduce((sum, p) => sum + p[1], 0)]);
+      const total = totals.reduce((sum, p) => sum + p[1], 0);
+      const {ctx,w,h} = fitCanvas(canvas), cx=w/2, cy=h/2, r=Math.min(w,h)*.35;
+      ctx.clearRect(0,0,w,h);
+      let angle=-Math.PI/2;
+      totals.forEach(([name,count],i) => {
+        const end=angle+Math.PI*2*count/total;
+        ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,angle,end);ctx.closePath();
+        ctx.fillStyle=inquiryColors[i];ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();angle=end;
+      });
+      ctx.beginPath();ctx.arc(cx,cy,r*.52,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();
+      ctx.textAlign='center';ctx.fillStyle='#33445a';ctx.font='600 18px Arial';ctx.fillText(String(total),cx,cy-2);
+      ctx.fillStyle='#96a2b3';ctx.font='10px Microsoft YaHei';ctx.fillText('询盘数',cx,cy+15);ctx.textAlign='start';
+      canvas.setAttribute('aria-label','国内询盘七大区域占比图');
+      document.getElementById('pieLegend').innerHTML=totals.map(([name,count],i)=>`<li><i style="background:${inquiryColors[i]}"></i>${name}<b>${(count/total*100).toFixed(1)}%</b></li>`).join('');
+      details.innerHTML='<summary>查看各区域城市明细（示例数据）</summary><div class="inquiry-region-grid">'+inquiryRegions.map(([name,provinces],i)=>`<section><details><summary><strong style="color:${inquiryColors[i]}">${name} · ${totals[i][1]} 条</strong></summary>${provinces.map(([p,n])=>`<div class="inquiry-city-row"><b>${p} · ${n} 条</b><div>${getInquiryCityBreakdown(p,n)}</div></div>`).join('')}</details></section>`).join('')+'</div>';
+    };
+    drawPie();
+  </script>
+  <style>
+    #inquiryRegionDetails{border-top:1px solid #e5ebf3;padding-top:10px;color:#60738b;font-size:12px}
+    #inquiryRegionDetails[hidden]{display:none}
+    #inquiryRegionDetails summary{cursor:pointer;color:#3566b0}
+    .inquiry-region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin-top:10px}
+    .inquiry-region-grid section{background:#f4f7fb;border-radius:6px;padding:9px}
+    .inquiry-region-grid p{margin:5px 0 0;line-height:1.6}
+    .inquiry-city-row{padding:8px 0;border-top:1px solid #dce5ef;font-size:12px}
+    .inquiry-city-row div{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+    .inquiry-city-row span{background:#e6eef9;border-radius:4px;padding:3px 6px}
+  </style>
+  <style>
+    .content-rank-head{flex-wrap:wrap;gap:12px}
+    .content-rank-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .content-rank-period{border:1px solid #d2deed;border-radius:6px;padding:7px 10px;background:#fff;color:#36506f;font:inherit;font-size:12px}
+    .content-rank-dates{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .content-rank-dates[hidden]{display:none}
+    .content-rank-dates input,.content-rank-dates button{border:1px solid #d2deed;border-radius:5px;padding:6px;background:white;color:#36506f;font-size:12px}
+    .content-rank-note{font-size:11px;color:#8291a5;margin:0 0 10px}
+  </style>
+  <script>
+    (() => {
+      const card=document.querySelector('#contentRankingPage .content-rank-card');
+      if(!card)return;
+      const tabs=card.querySelector('.content-tabs'), head=card.querySelector('.content-rank-head');
+      const body=card.querySelector('tbody'), original=[...body.rows].map(row=>row.cloneNode(true));
+      const tools=document.createElement('div');tools.className='content-rank-tools';
+      tabs.replaceWith(tools);
+      tools.innerHTML='<select class="content-rank-period" aria-label="内容排行时间范围"><option value="7">近7天</option><option value="30" selected>近30天</option><option value="180">近半年</option><option value="365">近一年</option><option value="all">全部时间</option><option value="custom">自选日期</option></select><div class="content-rank-dates" hidden><input type="date" aria-label="开始日期"><span>至</span><input type="date" aria-label="结束日期"><button type="button">应用</button></div>';
+      tools.appendChild(tabs);
+      const note=document.createElement('p');note.className='content-rank-note';head.after(note);
+      const select=tools.querySelector('select'), dates=tools.querySelector('.content-rank-dates'), inputs=dates.querySelectorAll('input');
+      let type=0, days=30, label='近30天';
+      function localDate(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+      inputs[1].value=localDate(new Date());const start=new Date();start.setDate(start.getDate()-29);inputs[0].value=localDate(start);
+      function render(){
+        const factor=days===30?1:days===7?.27:days===180?4.6:days===365?8.2:days===730?13:Math.max(.04,days/30*.8);
+        const rows=original.map(r=>r.cloneNode(true)).filter(r=>type===0||(type===1?r.cells[2].textContent.includes('产品'):r.cells[2].textContent.includes('文章')));
+        body.replaceChildren();
+        rows.forEach((row,i)=>{
+          row.cells[0].firstElementChild.textContent=i+1;
+          row.cells[0].firstElementChild.classList.toggle('top',i===0);
+          for(const col of [3,4]){const n=Number(row.cells[col].textContent.replace(/,/g,''));row.cells[col].textContent=Math.round(n*factor).toLocaleString()}
+          body.appendChild(row);
+        });
+        if(!rows.length){const row=body.insertRow();const cell=row.insertCell();cell.colSpan=7;cell.textContent='暂无符合条件的数据'}
+        note.textContent='统计范围：'+label+' · 示例数据';
+        tabs.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('active',i===type);b.setAttribute('aria-pressed',String(i===type))});
+      }
+      tabs.querySelectorAll('button').forEach((b,i)=>{b.type='button';b.addEventListener('click',()=>{type=i;render()})});
+      select.addEventListener('change',()=>{dates.hidden=select.value!=='custom';if(select.value==='custom')return;days=select.value==='all'?730:Number(select.value);label=select.selectedOptions[0].textContent;render()});
+      dates.querySelector('button').addEventListener('click',()=>{
+        const a=Date.parse(inputs[0].value),b=Date.parse(inputs[1].value);
+        if(!Number.isFinite(a)||!Number.isFinite(b)||a>b){inputs[1].setCustomValidity('请选择有效且结束日期不早于开始日期的范围');inputs[1].reportValidity();return}
+        inputs[1].setCustomValidity('');days=Math.floor((b-a)/86400000)+1;label=inputs[0].value+' 至 '+inputs[1].value;render();
+      });
+      inputs.forEach(i=>i.addEventListener('input',()=>inputs[1].setCustomValidity('')));
+      render();
+    })();
+  </script>
+  <script>
+    (() => {
+      const page=document.getElementById('visitorAnalysisPage');
+      if(!page)return;
+      const bar=document.createElement('section');bar.className='overview-range';bar.setAttribute('aria-label','访客分析时间范围');
+      bar.innerHTML='<strong class="overview-range-title">时间范围</strong><div class="overview-range-options" role="group" aria-label="时间范围选项">'+[['today','今天'],['yesterday','昨天'],['week','近 7 天'],['halfYear','近半年'],['year','近一年'],['all','所有'],['custom','自选日期']].map(([key,label])=>'<button type="button" data-range="'+key+'" aria-pressed="'+(key==='all')+'">'+label+'</button>').join('')+'</div><output class="overview-range-status" aria-live="polite"></output><span class="overview-range-note">演示数据 · 北京时间</span><form class="overview-custom-range" hidden><label>开始日期 <input type="date" required></label><label>结束日期 <input type="date" required></label><button type="submit">应用</button><span class="overview-range-error" role="status"></span></form>';
+      page.prepend(bar);
+      const buttons=[...bar.querySelectorAll('[data-range]')],form=bar.querySelector('form'),inputs=form.querySelectorAll('input'),status=bar.querySelector('output'),error=form.querySelector('span');
+      const sourceRows=page.querySelector('.ratio-row');
+      if(sourceRows){
+        const sourceCard=sourceRows.parentElement;
+        const sourceValues=[39.6,29.4,16.2,8.8];
+        sourceCard.querySelectorAll('.ratio-row').forEach((row,i)=>{row.querySelector('b').textContent=sourceValues[i].toFixed(1)+'%';row.querySelector('i').style.width=sourceValues[i]+'%'});
+        const ai=sourceRows.cloneNode(true);ai.querySelector('span').textContent='AI平台';ai.querySelector('b').textContent='6.0%';ai.querySelector('i').style.width='6%';sourceCard.appendChild(ai);
+      }
+      const kpis=[...page.querySelectorAll('.stat-kpi')], ratios=[...page.querySelectorAll('.ratio-row')], table=page.querySelector('.stat-table tbody'),hours=[...page.querySelectorAll('.visitor-hours i')];
+      const baseRatios=ratios.map(r=>parseFloat(r.querySelector('b').textContent)),baseHours=hours.map(h=>parseFloat(h.style.getPropertyValue('--h')));
+      const places=['上海','广东','江苏','浙江','北京','山东','四川','安徽','福建','湖北'];
+      const weights=[24.8,20.4,13.1,10.5,7.2,6.8,5.4,4.6,3.9,3.3];
+      let current={preset:'all',start:overviewSampleStart,end:overviewSampleEnd};
+      function apply(preset,start,end){
+        current={preset,start,end};
+        buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.range===preset)));
+        status.textContent=(preset==='all'?'全部可用记录：':'')+(start===end?start:start+' 至 '+end);
+        const days=Math.max(1,Math.round((parseDateKey(end)-parseDateKey(start))/86400000)+1);
+        const seed=Math.abs(Math.floor(parseDateKey(end).getTime()/86400000))%17;
+        const factor=days===1?1:days===24?24:days;
+        const visitors=Math.round(1286*factor*(.92+seed*.01)),views=Math.round(visitors*3.066);
+        const values=[visitors.toLocaleString(),views.toLocaleString(), '04:'+String(20+seed).padStart(2,'0'),(visitors*.049).toFixed(0)];
+        const labels=[preset==='today'?'今日访客量（IP）':'访客量（IP）',preset==='today'?'今日浏览量（PV）':'浏览量（PV）','平均访问时长','新访客邮箱注册'];
+        kpis.forEach((k,i)=>{k.querySelector('span').textContent=labels[i];k.querySelector('strong').firstChild.textContent=values[i]});
+        ratios.forEach((r,i)=>{const v=baseRatios[i];r.querySelector('b').textContent=v.toFixed(1)+'%';r.querySelector('i').style.width=v+'%'});
+        table.innerHTML=places.map((p,i)=>'<tr><td><span class="rank-index '+(i===0?'top':'')+'">'+(i+1)+'</span></td><td><strong>'+p+'</strong></td><td>'+Math.round(visitors*weights[i]/100).toLocaleString()+'</td><td>'+weights[i].toFixed(1)+'%</td></tr>').join('');
+        hours.forEach((h,i)=>{h.style.setProperty('--h',Math.min(100,baseHours[i]*(.88+((seed+i*3)%13)/100))+'%')});
+      }
+      buttons.forEach(b=>b.addEventListener('click',()=>{
+        const p=b.dataset.range;error.textContent='';
+        if(p==='custom'){form.hidden=!form.hidden;b.setAttribute('aria-expanded',String(!form.hidden));if(!form.hidden){inputs[0].value=current.start;inputs[1].value=current.end;inputs[0].focus()}return}
+        form.hidden=true;buttons.at(-1).setAttribute('aria-expanded','false');
+        const {start,end}=getOverviewPreset(p);apply(p,start,end);
+      }));
+      buttons.at(-1).setAttribute('aria-expanded','false');
+      form.addEventListener('submit',e=>{e.preventDefault();if(!inputs[0].value||!inputs[1].value||inputs[0].value>inputs[1].value){error.textContent='结束日期不能早于开始日期。';return}apply('custom',inputs[0].value,inputs[1].value);form.hidden=true;buttons.at(-1).setAttribute('aria-expanded','false')});
+      form.addEventListener('input',()=>error.textContent='');
+      apply('all',current.start,current.end);
+    })();
+  </script>
+  <style>
+    .heading #pageTitle:has(+ .stats-language-switch:not([hidden])){display:inline-block;vertical-align:middle}
+    .stats-language-switch{display:inline-flex;gap:3px;align-items:center;background:#edf2f8;border:1px solid #cfdded;border-radius:8px;padding:3px;margin-left:14px;vertical-align:middle}
+    .stats-language-switch[hidden]{display:none}
+    .stats-language-switch button{border:1px solid transparent;background:transparent;color:#526781;border-radius:5px;padding:5px 10px;font-size:12px;cursor:pointer}
+    .stats-language-switch button[aria-pressed="true"]{background:#fff;color:#2458ca;border-color:#c8d9f6}
+  </style>
+  <script>
+    (() => {
+      const heading=document.getElementById('pageTitle');
+      if(!heading)return;
+      const switcher=document.createElement('span');switcher.className='stats-language-switch';switcher.hidden=true;
+      switcher.setAttribute('role','group');switcher.setAttribute('aria-label','统计数据版本');
+      switcher.innerHTML='<button type="button" data-lang="cn">中文版</button><button type="button" data-lang="en">英文版</button>';
+      heading.after(switcher);
+      const buttons=[...switcher.querySelectorAll('button')], modes=['cn','cn','cn','cn'];
+      const words={
+        '关键词排名第一页':'Keywords on page one','Google收录页面数':'Google indexed pages','可查询外链数':'Discoverable backlinks','外链引荐域名':'Referring domains','关键词排名详情':'Keyword rankings','实时数据':'Live data','第一名':'Position 1','第一页':'Page one','前三页':'Top three pages','前三名':'Top three','统计范围：全部关键词':'Scope: all keywords','更新于 10 分钟前':'Updated 10 minutes ago','关键词过滤':'Keyword filter','关键词排名明细':'Keyword ranking details','排名历史记录':'Ranking history','关键词':'Keyword','排名网址':'Ranking URL','主域名: ymin.cn':'Main domain: ymin.com','内容访问排行':'Content traffic ranking','全部内容':'All content','产品':'Products','文章':'Articles','排名':'Rank','内容名称':'Content name','内容类型':'Content type','浏览量':'Page views','访客量':'Visitors','平均停留':'Avg. duration','趋势':'Trend','产品页面':'Product page','应用文章':'Application article','技术文章':'Technical article','铝电解电容器产品中心':'Aluminum electrolytic capacitors','新能源汽车电容解决方案':'EV capacitor solutions','VHT系列高温电容器':'VHT high-temperature capacitors','AI服务器电源应用方案':'AI server power solutions','超级电容器选型指南':'Supercapacitor selection guide','机器人关节模组电容方案':'Robot joint capacitor solutions',
+        '访客量（IP）':'Visitors (IP)','今日访客量（IP）':'Visitors (IP)','浏览量（PV）':'Page views (PV)','今日浏览量（PV）':'Page views (PV)','平均访问时长':'Avg. visit duration','新访客邮箱注册':'New email registrations','新访客占比':'New visitor share','访客来源分析':'Traffic sources','统计不同渠道带来的访客占比':'Visitor share by channel','访问设备分布':'Device distribution','访客使用设备类型':'Visitor device types','自然搜索':'Organic search','直接访问':'Direct','外部链接':'Referrals','社交媒体':'Social media','桌面端':'Desktop','移动端':'Mobile','平板设备':'Tablet','访客地域前十':'Top visitor countries','最近30天访客地域分布':'Visitor distribution over 30 days','地区':'Country','访客数':'Visitors','占比':'Share','访客活跃时段':'Visitor activity','24小时访问趋势':'24-hour traffic trend','人':'people','次':'views','分钟':'min','个':'','条':'','篇':''
+      };
+      const originals=new WeakMap();
+      function translate(root,english){
+        const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+        let n;while(n=walker.nextNode()){
+          if(!originals.has(n))originals.set(n,n.nodeValue);
+          const original=originals.get(n),trim=original.trim();
+          if(words[trim]!==undefined)n.nodeValue=english?original.replace(trim,words[trim]):original;
+        }
+      }
+      const groups=[[],['rankMetrics','rankBacklinks','rankTableSection'],['visitorAnalysisPage'],['contentRankingPage']];
+      const cnVisitor=['上海','广东','江苏','浙江','北京','山东','四川','安徽','福建','湖北'];
+      const enVisitor=['美国','印度','德国','日本','韩国','加拿大','英国','法国','意大利','澳大利亚'];
+      let previousVisitorRows=null;
+      function refresh(){
+        const visible=activeModule===0&&activePage>=0&&activePage<4;
+        switcher.hidden=!visible;if(!visible)return;
+        const english=modes[activePage]==='en';
+        buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===modes[activePage])));
+        groups[activePage].forEach(id=>{const root=document.getElementById(id);if(root)translate(root,activePage===1||activePage===2||activePage===3?false:english)});
+        if(activePage===0){
+          const china=!english;
+          if(regionMode!==china)toggleRegion();
+          document.querySelectorAll('.overview-region-switch button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.china===String(china))));
+        }
+        if(activePage===1){
+          const metrics=[147,11900,3993],en=[83,8450,2716];
+          document.querySelectorAll('#rankMetrics .rank-card strong').forEach((el,i)=>{const unit=el.querySelector('small');el.firstChild.nodeValue=(english?en[i]:metrics[i]).toLocaleString()+(unit?'':'')});
+          const values=english?[28,83,96]:[45,147,158];
+          document.querySelectorAll('#rankBacklinks .keyword-rank-item').forEach((el,i)=>{el.querySelector('strong').textContent=values[i]+'个';el.querySelector('i').style.setProperty('--progress',values[i]/(english?110:190)*100+'%')});
+          document.querySelectorAll('#rankBacklinks .backlink-count').forEach((el,i)=>{const cn=[236,180,123,108,80,78,63,60,52,40],en=[198,154,110,93,72,61,52,45,39,31];el.textContent=(english?en:cn)[i];el.parentElement.querySelector('.bar-fill').style.setProperty('--bar',(english?en:cn)[i]/250*100+'%')});
+          document.querySelectorAll('#rankingRows tr').forEach((row,i)=>{row.querySelectorAll('.rank-number').forEach((el,j)=>{if(!el.dataset.cnRank)el.dataset.cnRank=el.textContent;el.textContent=english?String(Number(el.dataset.cnRank)+((i+j)%3)):el.dataset.cnRank})});
+        }
+        if(activePage===2){
+          const rows=[...document.querySelectorAll('#visitorAnalysisPage .stat-table:not(.session-source-table) tbody tr')];
+          rows.forEach((row,i)=>{if(row.cells[1])row.cells[1].textContent=(english?enVisitor:cnVisitor)[i]||''});
+          const ratios=[...document.querySelectorAll('#visitorAnalysisPage .ratio-row')];
+          const en=[35.2,27.5,19.4,10.9,7.0,61.2,34.4,4.4],cn=[39.6,29.4,16.2,8.8,6.0,68.3,28.1,3.6];
+          ratios.forEach((r,i)=>{const v=(english?en:cn)[i];r.querySelector('b').textContent=v.toFixed(1)+'%';r.querySelector('i').style.width=v+'%'});
+        }
+        if(activePage===3){
+          document.querySelectorAll('#contentRankingPage tbody tr').forEach(r=>{
+            if(r.cells.length<5)return;
+            for(const col of [3,4]){
+              const cell=r.cells[col];
+              if(!cell.dataset.baseValue)cell.dataset.baseValue=cell.textContent;
+              const base=Number(cell.dataset.baseValue.replace(/,/g,''));
+              if(Number.isFinite(base))cell.textContent=Math.round(base*(english?(col===3?.74:.71):1)).toLocaleString();
+            }
+          });
+        }
+      }
+      buttons.forEach(b=>b.addEventListener('click',()=>{modes[activePage]=b.dataset.lang;refresh()}));
+      const originalRender=render;
+      render=function(){originalRender();refresh()};
+      refresh();
+    })();
+  </script>
+  <style>
+    .content-time-bar{margin-bottom:14px}
+    .content-rank-tools .content-rank-period,.content-rank-tools .content-rank-dates{display:none}
+  </style>
+  <script>
+    (() => {
+      const page=document.getElementById('contentRankingPage'),select=page?.querySelector('.content-rank-period');
+      if(!select)return;
+      const tools=select.parentElement,dates=tools.querySelector('.content-rank-dates'),inputs=dates.querySelectorAll('input');
+      select.innerHTML='<option value="1">今天</option><option value="2">昨天</option><option value="7">近 7 天</option><option value="180">近半年</option><option value="365">近一年</option><option value="all" selected>所有</option><option value="custom">自选日期</option>';
+      const bar=document.createElement('section');bar.className='overview-range content-time-bar';bar.setAttribute('aria-label','内容排行时间范围');
+      bar.innerHTML='<strong class="overview-range-title">时间范围</strong><div class="overview-range-options" role="group" aria-label="时间范围选项">'+[...select.options].map(o=>'<button type="button" data-value="'+o.value+'" aria-pressed="'+(o.value==='all')+'">'+o.textContent+'</button>').join('')+'</div><output class="overview-range-status" aria-live="polite"></output><span class="overview-range-note">演示数据 · 北京时间</span><form class="overview-custom-range" hidden><label>开始日期 <input type="date" required></label><label>结束日期 <input type="date" required></label><button type="submit">应用</button><span class="overview-range-error" role="status"></span></form>';
+      page.prepend(bar);
+      const buttons=[...bar.querySelectorAll('[data-value]')],form=bar.querySelector('form'),fields=form.querySelectorAll('input'),status=bar.querySelector('output'),error=form.querySelector('span');
+      let selected='all';
+      function mark(value){selected=value;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===value)))}
+      function update(value){select.value=value;select.dispatchEvent(new Event('change'));mark(value);status.textContent=value==='all'?'全部可用记录：2026-07-15 至 2026-08-09':buttons.find(b=>b.dataset.value===value).textContent}
+      buttons.forEach(b=>b.addEventListener('click',()=>{
+        const value=b.dataset.value;error.textContent='';
+        if(value==='custom'){form.hidden=!form.hidden;if(!form.hidden){fields[0].value=inputs[0].value;fields[1].value=inputs[1].value;fields[0].focus()}return}
+        form.hidden=true;update(value);
+      }));
+      form.addEventListener('submit',e=>{
+        e.preventDefault();if(!fields[0].value||!fields[1].value||fields[0].value>fields[1].value){error.textContent='结束日期不能早于开始日期。';return}
+        select.value='custom';select.dispatchEvent(new Event('change'));inputs[0].value=fields[0].value;inputs[1].value=fields[1].value;dates.querySelector('button').click();
+        mark('custom');status.textContent=fields[0].value+' 至 '+fields[1].value;form.hidden=true;
+      });
+      update('all');
+    })();
+  </script>
+  <style>
+    #visitorAnalysisPage .stat-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+    #visitorAnalysisPage .visitor-source-column,#visitorAnalysisPage .visitor-device-column{grid-column:auto;grid-row:auto;display:flex;flex-direction:column;gap:16px;min-width:0}
+    #visitorAnalysisPage .visitor-source-column .stat-block{width:100%;min-width:0}
+    #visitorAnalysisPage .session-source-table td:last-child,#visitorAnalysisPage .session-source-table th:last-child{text-align:right}
+    @media(max-width:900px){#visitorAnalysisPage .stat-grid{grid-template-columns:1fr}#visitorAnalysisPage .visitor-source-column{grid-column:auto;grid-row:auto}}
+  </style>
+  <script>
+    (() => {
+      const page=document.getElementById('visitorAnalysisPage');
+      if(!page)return;
+      const grid=page.querySelector('.stat-grid'),source=grid.querySelector('.stat-block');
+      if(!source)return;
+      const column=document.createElement('div');column.className='visitor-source-column';
+      const regionCard=[...grid.querySelectorAll('.stat-block')].find(block=>block.querySelector('.stat-table'));
+      grid.appendChild(column);column.appendChild(source);
+      const card=document.createElement('article');card.className='stat-block';
+      const records=[
+        ['无来源信息','未提供来源',15514],['搜索引擎','www.google.com',835],['搜索引擎','cn.bing.com',264],['搜索引擎','www.baidu.com',89],
+        ['站内来源（非获客）','www.ymin.com',72],['搜索引擎','www.bing.com',31],['外部网站','yminec.com',18],['搜索引擎','m.baidu.com',16],
+        ['外部网站','www.ymin.cn',13],['AI平台','chatgpt.com',8],['搜索引擎','www.sogou.com',7],['AI平台','perplexity.ai',7],
+        ['社交媒体','linkedin.com',6],['AI平台','gemini.google.com',6],['外部网站','electronics.example',5],['社交媒体','youtube.com',5],
+        ['搜索引擎','duckduckgo.com',4],['AI平台','claude.ai',4],['外部网站','industry.example',4],['社交媒体','weixin.qq.com',3],
+        ['推广渠道','utm_campaign=summer',3],['AI平台','copilot.microsoft.com',3],['外部网站','partner.example',3],['搜索引擎','www.yahoo.com',2],
+        ['社交媒体','x.com',2],['推广渠道','utm_source=mail',2],['外部网站','catalog.example',2],['AI平台','deepseek.com',2],
+        ['搜索引擎','www.yandex.com',1],['推广渠道','utm_source=event',1]
+      ];
+      const total=records.reduce((sum,r)=>sum+r[2],0);
+      card.innerHTML='<h3>会话来源明细</h3><p>按每个会话的首个页面归类 · 演示数据</p><p>共 '+total.toLocaleString()+' 次会话</p><div class="stat-table-wrap"><table class="stat-table session-source-table"><thead><tr><th>渠道</th><th>来源域名 / UTM</th><th>会话</th></tr></thead><tbody>'+records.map(([channel,domain,count])=>'<tr><td>'+channel+'</td><td>'+domain+'</td><td>'+count.toLocaleString()+'</td></tr>').join('')+'</tbody></table></div>';
+      column.appendChild(card);
+      if(regionCard)column.appendChild(regionCard);
+      const right=document.createElement('div');right.className='visitor-device-column';
+      [...grid.children].filter(el=>el!==column&&el.classList.contains('stat-block')).forEach(el=>right.appendChild(el));
+      grid.appendChild(right);
+    })();
+  </script>
+  <style>
+    #behaviorPage .behavior-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
+    #behaviorPage .behavior-tabs{display:flex;gap:6px;margin:12px 0}
+    #behaviorPage .behavior-tabs button{border:1px solid #d2deed;background:white;color:#405674;border-radius:6px;padding:8px 14px;cursor:pointer}
+    #behaviorPage .behavior-tabs button[aria-pressed="true"]{background:#edf3ff;color:#2458ca}
+    #behaviorPage .behavior-notice{padding:12px;background:#e7eff9;color:#405674;border:1px solid #d5e2f3;border-radius:7px;font-size:12px;margin-bottom:16px}
+    #behaviorPage .stat-table :is(td,th):not(:first-child){text-align:right}
+    #behaviorPage [hidden]{display:none!important}
+    @media(max-width:950px){#behaviorPage .behavior-grid{grid-template-columns:1fr}}
+  </style>
+  <script>
+    (() => {
+      const page=document.createElement('section');page.id='behaviorPage';page.className='stat-subpage';page.style.display='none';
+      document.querySelector('.panel').appendChild(page);
+      page.innerHTML='<section class="overview-range"><strong class="overview-range-title">时间范围</strong><div class="overview-range-options">'+[['today','今天'],['yesterday','昨天'],['week','近 7 天'],['halfYear','近半年'],['year','近一年'],['all','所有'],['custom','自选日期']].map(([k,t])=>'<button type="button" data-range="'+k+'" aria-pressed="'+(k==='all')+'">'+t+'</button>').join('')+'</div><output class="overview-range-status"></output><span class="overview-range-note">演示数据 · 北京时间</span><form class="overview-custom-range" hidden><label>开始日期 <input type="date" required></label><label>结束日期 <input type="date" required></label><button>应用</button><span role="status"></span></form></section><div class="behavior-tabs"><button data-tab="overview" aria-pressed="true">行为概览</button><button data-tab="detail" aria-pressed="false">行为明细</button></div><p class="behavior-notice">咨询成功和注册成功由服务端确认；资源请求成功不代表文件已完整下载。</p><div class="behavior-grid"><article class="stat-block"><h3 id="behaviorEventTitle">业务事件</h3><p>按事件类型统计次数与匿名标识数</p><div class="stat-table-wrap"><table class="stat-table"><thead><tr><th>事件</th><th>次数</th><th>匿名标识数</th></tr></thead><tbody class="behavior-events"></tbody></table></div></article><article class="stat-block"><h3>站内产品搜索</h3><p>不代表搜索引擎关键词</p><div class="stat-table-wrap"><table class="stat-table"><thead><tr><th>搜索词</th><th>结果页访问</th><th>零结果</th></tr></thead><tbody class="behavior-search"></tbody></table></div></article></div>';
+      const events=[['资源请求成功',22737,22476],['页面浏览',21307,16577],['下载点击',4394,4186],['筛选调整',934,181],['主动提交搜索',486,204],['搜索结果访问',385,146],['外链点击',259,76],['在线查看',29,11],['导出文件',24,11],['注册成功',12,12],['咨询成功',7,7],['产品对比',3,3]];
+      const searches=['LKL(R)','SLA3R8030616','KCG','VMME0841V271MV','LKGJ2501H152MF','VMM','VMMC0771A221MVTM','KCM','SM5R5M1551924','TQB','VHML1701J331MVKZ','VHTB0581E220MVCG','SDM5R5M4741614'];
+      let factor=1,tab='overview';
+      const buttons=[...page.querySelectorAll('[data-range]')],form=page.querySelector('form'),inputs=form.querySelectorAll('input'),status=page.querySelector('output');
+      function renderData(){
+        page.querySelector('.behavior-events').innerHTML=events.map(([name,n,u])=>'<tr><td>'+name+'</td><td>'+Math.round(n*factor).toLocaleString()+'</td><td>'+Math.round(u*factor).toLocaleString()+'</td></tr>').join('');
+        page.querySelector('.behavior-search').innerHTML=searches.map((s,i)=>'<tr><td>'+s+'</td><td>'+Math.max(1,Math.round((i===0?9:i<3?5:i<8?4:3)*factor))+'</td><td>'+Math.round((i===1||i===9||i===10?1:0)*factor)+'</td></tr>').join('');
+        page.querySelector('#behaviorEventTitle').textContent=tab==='overview'?'业务事件':'业务事件明细';
+      }
+      function apply(key,start,end){
+        buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.range===key)));
+        status.textContent=(key==='all'?'全部可用记录：':'')+(start===end?start:start+' 至 '+end);
+        const days=Math.max(1,Math.round((parseDateKey(end)-parseDateKey(start))/86400000)+1);
+        factor=key==='all'?1:Math.max(.04,days/26);renderData();
+      }
+      buttons.forEach(b=>b.addEventListener('click',()=>{
+        const key=b.dataset.range;
+        if(key==='custom'){form.hidden=!form.hidden;if(!form.hidden){inputs[0].value=overviewSampleStart;inputs[1].value=overviewSampleEnd;inputs[0].focus()}return}
+        form.hidden=true;const {start,end}=getOverviewPreset(key);apply(key,start,end);
+      }));
+      form.addEventListener('submit',e=>{e.preventDefault();if(inputs[0].value>inputs[1].value){form.querySelector('span').textContent='结束日期不能早于开始日期';return}apply('custom',inputs[0].value,inputs[1].value);form.hidden=true});
+      page.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;page.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderData()}));
+      const previous=render;render=function(){previous();page.style.display=activeModule===0&&activePage===4?'block':'none'};
+      apply('all',overviewSampleStart,overviewSampleEnd);render();
+    })();
+  </script>
+  <style>
+    #behaviorPage .behavior-detail{display:grid;gap:16px}
+    #behaviorPage .behavior-detail [hidden],#behaviorPage .behavior-grid[hidden]{display:none!important}
+    .behavior-filter{display:flex;flex-wrap:wrap;align-items:end;gap:10px}
+    .behavior-filter label{display:flex;flex:1 1 130px;flex-direction:column;gap:5px;color:#526781;font-size:12px}
+    .behavior-filter :is(input,select,button){border:1px solid #d2deed;border-radius:6px;background:white;color:#405674;padding:8px;font:inherit;min-width:0}
+    .behavior-filter button{cursor:pointer}
+    .behavior-filter button[type=submit]{background:#3569e8;color:white}
+    .behavior-detail .stat-table :is(th,td){text-align:left!important}
+    .behavior-detail details summary{cursor:pointer;color:#3569b5}
+  </style>
+  <script>
+    (() => {
+      const page=document.getElementById('behaviorPage');if(!page)return;
+      const overview=page.querySelector('.behavior-grid'),detail=document.createElement('div');
+      detail.className='behavior-detail';detail.hidden=true;
+      detail.innerHTML='<article class="stat-block"><h3>行为筛选</h3><p>查找具体页面、搜索词和资源</p><form class="behavior-filter"><label>完整页面路径<input name="path" placeholder="例如 /downloads"></label><label>目录前缀<input name="prefix" placeholder="例如 /en"></label><label>包含文字<input name="text" placeholder="路径、搜索词、资源名称"></label><label>资源 ID<input name="resource"></label><label>事件<select name="event"></select></label><label>语言<select name="lang"><option value="">全部语言</option><option>中文</option><option>英文</option></select></label><button type="submit">查询</button><button type="reset">重置</button></form></article><div class="stat-kpis"><article class="stat-kpi"><span>事件总数</span><strong data-count></strong></article><article class="stat-kpi"><span>匿名访客</span><strong data-users></strong></article></div><article class="stat-block"><h3>资源排行</h3><p>按资源 ID 汇总 · 演示数据</p><div class="stat-table-wrap"><table class="stat-table"><thead><tr><th>资源 / ID</th><th>类型</th><th>单件下载</th><th>批量中的点击</th><th>资源请求成功</th></tr></thead><tbody class="behavior-resources"></tbody></table></div></article><article class="stat-block"><h3>逐条行为</h3><p>展开查看记录的采集字段</p><div class="stat-table-wrap"><table class="stat-table"><thead><tr><th>发生时间</th><th>页面路径</th><th>事件</th><th>设备 / 语言</th><th>渠道</th><th>明细</th></tr></thead><tbody class="behavior-records"></tbody></table></div></article>';
+      overview.after(detail);
+      const names=['页面浏览','主动提交搜索','关键词结果页访问','筛选调整','产品对比','资源预览','下载点击','批量下载','导出资源','资源请求成功','外链点击','咨询成功','注册成功'];
+      const form=detail.querySelector('form'),event=form.elements.event;
+      ['全部事件',...names].forEach((n,i)=>event.add(new Option(n,i?n:'')));
+      const resources=['综合目录册20260615','液态铝电解电容器目录册20260815','LKM','叠层高分子固态铝电解电容器','NPX','VKM','VKL'];
+      const paths=['/product-replacement','/product/LKMJ2002G820MF','/products','/downloads','/en/products'];
+      const records=Array.from({length:80},(_,i)=>({time:'2026-08-09 13:'+String(59-Math.floor(i/2)).padStart(2,'0')+':'+String(59-i%60).padStart(2,'0'),path:paths[i%paths.length],event:names[i%names.length],lang:i%5===4?'英文':'中文',device:i%3===0?'手机':'桌面',channel:i%4===0?'无来源信息':'站内来源',resource:'file:demo-'+String(i%resources.length+1).padStart(3,'0'),name:resources[i%resources.length],keyword:'LKM'}));
+      let filter={},range='';
+      function draw(){
+        const dates=range.match(/\d{4}-\d{2}-\d{2}/g)||[];
+        const rows=records.filter(r=>(!dates.length||(r.time.slice(0,10)>=dates[0]&&r.time.slice(0,10)<=(dates[1]||dates[0])))&&(!filter.path||r.path===filter.path)&&(!filter.prefix||r.path.startsWith(filter.prefix))&&(!filter.text||[r.path,r.name,r.keyword].join(' ').toLowerCase().includes(filter.text.toLowerCase()))&&(!filter.resource||r.resource.includes(filter.resource))&&(!filter.event||r.event===filter.event)&&(!filter.lang||r.lang===filter.lang));
+        detail.querySelector('[data-count]').textContent=rows.length;
+        detail.querySelector('[data-users]').textContent=new Set(rows.map((r,i)=>i%31)).size;
+        const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        detail.querySelector('.behavior-records').innerHTML=rows.map(r=>'<tr><td>'+r.time+'</td><td>'+r.path+'</td><td>'+r.event+'</td><td>'+r.device+' / '+r.lang+'</td><td>'+r.channel+'</td><td><details><summary>资源 ID</summary>'+r.resource+'</details></td></tr>').join('')||'<tr><td colspan="6">暂无匹配记录</td></tr>';
+        detail.querySelector('.behavior-resources').innerHTML=resources.filter(n=>rows.some(r=>r.name===n)).map(n=>'<tr><td>'+n+'</td><td>datasheet</td><td>'+rows.filter(r=>r.name===n&&r.event==='下载点击').length+'</td><td>'+rows.filter(r=>r.name===n&&r.event==='批量下载').length+'</td><td>'+rows.filter(r=>r.name===n&&r.event==='资源请求成功').length+'</td></tr>').join('')||'<tr><td colspan="5">暂无匹配资源</td></tr>';
+      }
+      form.addEventListener('submit',e=>{e.preventDefault();filter=Object.fromEntries(new FormData(form));draw()});
+      form.addEventListener('reset',()=>{filter={};draw()});
+      page.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{detail.hidden=b.dataset.tab!=='detail';overview.hidden=!detail.hidden;if(!detail.hidden)draw()}));
+      const status=page.querySelector('.overview-range-status');
+      if(status){range=status.textContent;new MutationObserver(()=>{range=status.textContent;draw()}).observe(status,{childList:true,subtree:true,characterData:true})}
+      draw();
+    })();
   </script>
 </body>
 </html>
