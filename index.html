@@ -984,11 +984,11 @@
     function downloadAllPublishedProducts(){const headers=['审核状态','产品线','系列','全生命周期状态','产品料号','封装形式','工作温度 (℃)','额定电压','标称容量','直径 D (MM)','高度 L (MM)','漏电流','额定纹波电流 (MARMS)','ESR / 阻抗','寿命 (HRS)','AEC-Q200','PDF','3D-CAD'],keys=['audit','line','series','life','model','package','temperature','voltage','capacity','diameter','height','leakage','ripple','esr','hours','aec','pdf','cad'],cell=value=>`"${String(value??'').replace(/"/g,'""')}"`,rows=publishedProducts.map(item=>keys.map(key=>cell(key==='pdf'?(item.pdf?'有':'无'):key==='cad'?(item.cad?'有':'无'):item[key])).join(',')),csv='\uFEFF'+[headers.map(cell).join(','),...rows].join('\r\n'),blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),link=document.createElement('a'),date=new Date().toISOString().slice(0,10);link.href=URL.createObjectURL(blob);link.download=`产品资料全部数据_${date}.csv`;document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(link.href);showPublishMessage(`已下载全部 ${publishedProducts.length} 条产品数据。`,'success')}
     function showPublishMessage(text,type){const box=$('publishMessage');box.textContent=text;box.className=`publish-message show ${type}`;clearTimeout(showPublishMessage.timer);showPublishMessage.timer=setTimeout(()=>box.className='publish-message',3000)}
     function submitSelectedProducts(){if(!selectedPublishedProducts.size){showPublishMessage('请先勾选至少一个产品。','error');return}selectedPublishedProducts.forEach(index=>publishedProducts[index].audit='待审核');const count=selectedPublishedProducts.size;selectedPublishedProducts.clear();renderPublishedProducts();enhancePublishedSelection();showPublishMessage(`已提交${count}个产品进入审核。`,'success')}
-    function enhanceRecommendedApplicationCells(){[...$('detailRows').rows].forEach((row,index)=>{const item=productDetails[index],cell=row.cells[4];if(!item||!cell)return;if(!Array.isArray(item.recommendedApplications))item.recommendedApplications=[];const selected=new Set(item.recommendedApplications),options=productRecommendations.filter(app=>!selected.has(app.id)).map(app=>`<option value="${app.id}">${escapeHtml(app.text)}</option>`).join('');cell.innerHTML=`<div class="recommended-app-box"><div class="recommended-app-picker"><select id="recommendSelect${item.id}"><option value="">${productRecommendations.length?'请选择推荐应用':'请先在产品推荐应用中新增模块'}</option>${options}</select><button onclick="addRecommendedApplication(${item.id})" ${productRecommendations.length?'':'disabled'}>新增</button></div><div class="recommended-app-tags">${item.recommendedApplications.length?item.recommendedApplications.map(appId=>{const app=productRecommendations.find(entry=>entry.id===appId);return app?`<div class="recommended-app-tag">${app.image?`<img src="${app.image}" alt="${escapeHtml(app.text)}">`:''}<span>${escapeHtml(app.text)}</span><button onclick="removeRecommendedApplication(${item.id},${appId})">×</button></div>`:''}).join(''):`<div class="recommended-app-empty">尚未添加推荐应用场景</div>`}</div></div>`})}
+    function enhanceRecommendedApplicationCells(){[...$('detailRows').rows].forEach((row,index)=>{const item=productDetails[index],cell=row.cells[4];if(!item||!cell)return;if(!Array.isArray(item.recommendedApplications))item.recommendedApplications=[];const selected=new Set(item.recommendedApplications),options=productRecommendations.filter(app=>!selected.has(app.id)).map(app=>`<option value="${app.id}">${escapeHtml(app.text)}</option>`).join('');cell.innerHTML=`<div class="recommended-app-box"><div class="recommended-app-picker"><select id="recommendSelect${item.id}"><option value="">${productRecommendations.length?'请选择推荐应用':'请新增关联模块'}</option>${options}</select><button onclick="addRecommendedApplication(${item.id})" ${productRecommendations.length?'':'disabled'}>新增</button></div><div class="recommended-app-tags">${item.recommendedApplications.length?item.recommendedApplications.map(appId=>{const app=productRecommendations.find(entry=>entry.id===appId);return app?`<div class="recommended-app-tag">${app.image?`<img src="${app.image}" alt="${escapeHtml(app.text)}">`:''}<span>${escapeHtml(app.text)}</span><button onclick="removeRecommendedApplication(${item.id},${appId})">×</button></div>`:''}).join(''):`<div class="recommended-app-empty">尚未添加推荐应用场景</div>`}</div></div>`})}
     function addRecommendedApplication(productId){const select=$(`recommendSelect${productId}`),appId=Number(select.value);if(!appId){showDetailMessage('请先从下拉框选择推荐应用。','error');return}const item=productDetails.find(entry=>entry.id===productId);if(!Array.isArray(item.recommendedApplications))item.recommendedApplications=[];if(!item.recommendedApplications.includes(appId))item.recommendedApplications.push(appId);enhanceRecommendedApplicationCells();showDetailMessage('推荐应用场景已添加到当前产品系列。','success')}
     function removeRecommendedApplication(productId,appId){const item=productDetails.find(entry=>entry.id===productId);if(item&&Array.isArray(item.recommendedApplications)){item.recommendedApplications=item.recommendedApplications.filter(id=>id!==appId);enhanceRecommendedApplicationCells()}}
-    function enhanceRecommendedApplicationCells(){const tbody=$('detailRows');tbody.querySelectorAll('.recommend-scene-row').forEach(row=>row.remove());const productRows=[...tbody.rows];productRows.forEach((row,index)=>{const item=productDetails[index];if(!item)return;if(row.cells.length>4)row.deleteCell(4);if(!Array.isArray(item.recommendedApplications))item.recommendedApplications=[];const selected=new Set(item.recommendedApplications),options=productRecommendations.filter(app=>!selected.has(app.id)).map(app=>`<option value="${app.id}">${escapeHtml(app.text)}</option>`).join(''),sceneRow=document.createElement('tr');sceneRow.className='recommend-scene-row';sceneRow.innerHTML=`<td colspan="4"><div class="recommend-scene-line"><strong>推荐应用场景</strong><div class="recommended-app-box"><div class="recommended-app-picker"><select id="recommendSelect${item.id}"><option value="">${productRecommendations.length?'请选择推荐应用':'请先在产品推荐应用中新增模块'}</option>${options}</select><button onclick="addRecommendedApplication(${item.id})" ${productRecommendations.length?'':'disabled'}>新增</button></div><div class="recommended-app-tags">${item.recommendedApplications.length?item.recommendedApplications.map(appId=>{const app=productRecommendations.find(entry=>entry.id===appId);return app?`<div class="recommended-app-tag">${app.image?`<img src="${app.image}" alt="${escapeHtml(app.text)}">`:''}<span>${escapeHtml(app.text)}</span><button onclick="removeRecommendedApplication(${item.id},${appId})">×</button></div>`:''}).join(''):`<div class="recommended-app-empty">尚未添加推荐应用场景</div>`}</div></div></div></td>`;row.after(sceneRow)})}
-    function enhanceRecommendedApplicationCells(){[...$('detailRows').rows].forEach((row,index)=>{const item=productDetails[index],cell=row.cells[1];if(!item||!cell)return;if(!Array.isArray(item.recommendedApplications))item.recommendedApplications=[];const selected=new Set(item.recommendedApplications),options=productRecommendations.filter(app=>!selected.has(app.id)).map(app=>`<option value="${app.id}">${escapeHtml(app.text)}</option>`).join('');cell.innerHTML=`<div class="recommended-app-box"><div class="recommended-app-picker"><select id="recommendSelect${item.id}"><option value="">${productRecommendations.length?'请选择推荐应用':'请先在产品推荐应用中新增模块'}</option>${options}</select><button onclick="addRecommendedApplication(${item.id})" ${productRecommendations.length?'':'disabled'}>新增</button></div><div class="recommended-app-tags">${item.recommendedApplications.length?item.recommendedApplications.map(appId=>{const app=productRecommendations.find(entry=>entry.id===appId);return app?`<div class="recommended-app-tag">${app.image?`<img src="${app.image}" alt="${escapeHtml(app.text)}">`:''}<span>${escapeHtml(app.text)}</span><button onclick="removeRecommendedApplication(${item.id},${appId})">×</button></div>`:''}).join(''):`<div class="recommended-app-empty">尚未添加推荐应用场景</div>`}</div></div>`})}
+    function enhanceRecommendedApplicationCells(){const tbody=$('detailRows');tbody.querySelectorAll('.recommend-scene-row').forEach(row=>row.remove());const productRows=[...tbody.rows];productRows.forEach((row,index)=>{const item=productDetails[index];if(!item)return;if(row.cells.length>4)row.deleteCell(4);if(!Array.isArray(item.recommendedApplications))item.recommendedApplications=[];const selected=new Set(item.recommendedApplications),options=productRecommendations.filter(app=>!selected.has(app.id)).map(app=>`<option value="${app.id}">${escapeHtml(app.text)}</option>`).join(''),sceneRow=document.createElement('tr');sceneRow.className='recommend-scene-row';sceneRow.innerHTML=`<td colspan="4"><div class="recommend-scene-line"><strong>推荐应用场景</strong><div class="recommended-app-box"><div class="recommended-app-picker"><select id="recommendSelect${item.id}"><option value="">${productRecommendations.length?'请选择推荐应用':'请新增关联模块'}</option>${options}</select><button onclick="addRecommendedApplication(${item.id})" ${productRecommendations.length?'':'disabled'}>新增</button></div><div class="recommended-app-tags">${item.recommendedApplications.length?item.recommendedApplications.map(appId=>{const app=productRecommendations.find(entry=>entry.id===appId);return app?`<div class="recommended-app-tag">${app.image?`<img src="${app.image}" alt="${escapeHtml(app.text)}">`:''}<span>${escapeHtml(app.text)}</span><button onclick="removeRecommendedApplication(${item.id},${appId})">×</button></div>`:''}).join(''):`<div class="recommended-app-empty">尚未添加推荐应用场景</div>`}</div></div></div></td>`;row.after(sceneRow)})}
+    function enhanceRecommendedApplicationCells(){[...$('detailRows').rows].forEach((row,index)=>{const item=productDetails[index],cell=row.cells[1];if(!item||!cell)return;if(!Array.isArray(item.recommendedApplications))item.recommendedApplications=[];const selected=new Set(item.recommendedApplications),options=productRecommendations.filter(app=>!selected.has(app.id)).map(app=>`<option value="${app.id}">${escapeHtml(app.text)}</option>`).join('');cell.innerHTML=`<div class="recommended-app-box"><div class="recommended-app-picker"><select id="recommendSelect${item.id}"><option value="">${productRecommendations.length?'请选择推荐应用':'请新增关联模块'}</option>${options}</select><button onclick="addRecommendedApplication(${item.id})" ${productRecommendations.length?'':'disabled'}>新增</button></div><div class="recommended-app-tags">${item.recommendedApplications.length?item.recommendedApplications.map(appId=>{const app=productRecommendations.find(entry=>entry.id===appId);return app?`<div class="recommended-app-tag">${app.image?`<img src="${app.image}" alt="${escapeHtml(app.text)}">`:''}<span>${escapeHtml(app.text)}</span><button onclick="removeRecommendedApplication(${item.id},${appId})">×</button></div>`:''}).join(''):`<div class="recommended-app-empty">尚未添加推荐应用场景</div>`}</div></div>`})}
     function renderAppOverview(){$('appOverviewDescription').value=appOverview.description;$('appOverviewCount').textContent=appOverview.description.length;$('overviewDomainGrid').innerHTML=(appOverview.domains||[]).map((item,index)=>`<article class="overview-domain-card"><div class="overview-domain-top"><div class="overview-domain-icon">${item.icon?`<img src="${item.icon}" alt="${escapeHtml(item.title)}图标">`:`<span>${escapeHtml(item.symbol||'◇')}</span>`}<label>${item.icon?'更换图标':'上传图标'}<input type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" onchange="uploadOverviewDomainIcon(event,${item.id})"></label></div><div class="overview-domain-fields"><label>主标题<input maxlength="50" value="${escapeHtml(item.title)}" placeholder="请输入主标题" oninput="updateOverviewDomain(${item.id},'title',this.value)"></label><label>描述<textarea maxlength="240" placeholder="请输入应用领域描述" oninput="updateOverviewDomain(${item.id},'description',this.value)">${escapeHtml(item.description)}</textarea></label></div><div class="overview-domain-fields overview-domain-wide"><label>标签<input maxlength="120" value="${escapeHtml(item.tags)}" placeholder="多个标签可用顿号或逗号分隔" oninput="updateOverviewDomain(${item.id},'tags',this.value)"></label><label>系列推荐<input maxlength="160" value="${escapeHtml(item.series)}" placeholder="请输入推荐产品系列" oninput="updateOverviewDomain(${item.id},'series',this.value)"></label></div></div><div class="overview-domain-number">应用领域 ${String(index+1).padStart(2,'0')}</div></article>`).join('');const terminals=appOverview.hotTerminals||[];$('hotTerminalCount').textContent=terminals.length;$('hotTerminalGrid').innerHTML=terminals.length?terminals.map((item,index)=>`<article class="hot-terminal-card" data-hot-terminal-id="${item.id}"><div class="overview-domain-top"><div class="overview-domain-icon">${item.icon?`<img src="${item.icon}" alt="${escapeHtml(item.title)}图标">`:`<span>${escapeHtml(item.symbol||'◇')}</span>`}<label>${item.icon?'更换图标':'上传图标'}<input type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" onchange="uploadHotTerminalIcon(event,${item.id})"></label></div><div class="overview-domain-fields"><label>主标题<input maxlength="50" value="${escapeHtml(item.title)}" placeholder="请输入主标题" oninput="updateHotTerminal(${item.id},'title',this.value)"></label><label>次标题<input maxlength="100" value="${escapeHtml(item.subtitle)}" placeholder="请输入次标题" oninput="updateHotTerminal(${item.id},'subtitle',this.value)"></label></div><div class="overview-domain-fields hot-terminal-link"><label>跳转链接<input maxlength="300" value="${escapeHtml(item.link)}" placeholder="例如：https://www.example.com/application" oninput="updateHotTerminal(${item.id},'link',this.value)"></label></div></div><div class="hot-terminal-card-actions"><span class="hot-terminal-number">热门终端 ${String(index+1).padStart(2,'0')}</span><button class="hot-terminal-edit-btn" type="button" onclick="editHotTerminal(${item.id})">编辑</button><button class="hot-terminal-delete-btn" type="button" onclick="openHotTerminalDeleteModal(${item.id})">删除</button></div></article>`).join(''):'<div class="hot-terminal-empty"><i>＋</i><strong>暂无热门终端应用</strong><span>点击“新增模块”开始添加</span></div>'}
     function updateOverviewDomain(id,key,value){const item=(appOverview.domains||[]).find(entry=>entry.id===id);if(item)item[key]=value}
     function uploadOverviewDomainIcon(e,id){const file=e.target.files[0];if(!file)return;if(!['image/jpeg','image/png'].includes(file.type)){showAppOverviewMessage('图标仅支持 JPG、JPEG、PNG 格式。','error');e.target.value='';return}const reader=new FileReader();reader.onload=()=>{const item=appOverview.domains.find(entry=>entry.id===id);if(item){appOverview.description=$('appOverviewDescription').value;item.icon=reader.result;renderAppOverview();showAppOverviewMessage(`${file.name} 上传成功，请点击保存设置。`,'success')}};reader.readAsDataURL(file)}
@@ -2224,6 +2224,244 @@
       const status=page.querySelector('.overview-range-status');
       if(status){range=status.textContent;new MutationObserver(()=>{range=status.textContent;draw()}).observe(status,{childList:true,subtree:true,characterData:true})}
       draw();
+    })();
+  </script>
+  <style>
+    .application-detail-content-editor{width:50%;box-sizing:border-box}
+    @media(max-width:900px){.application-detail-content-editor{width:100%}}
+  </style>
+  <style>
+    .application-detail-edit-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+    .application-detail-edit-pair .application-detail-content-editor{width:100%;box-sizing:border-box}
+    .application-detail-topology-upload{display:grid;gap:10px}
+    .application-detail-topology-preview{height:220px;display:grid;place-items:center;border:1px dashed #b8c7da;border-radius:7px;background:#edf3f9;color:#8796aa;font-size:12px;overflow:hidden}
+    .application-detail-topology-preview img{width:100%;height:100%;object-fit:contain}
+    .application-detail-topology-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .application-detail-topology-actions :is(button,label){padding:8px 12px;border:1px solid #cbd9eb;border-radius:6px;background:white;color:#3569e8;font-size:11px;cursor:pointer}
+    .application-detail-topology-actions button{background:#3569e8;color:white}
+    @media(max-width:900px){.application-detail-edit-pair{grid-template-columns:1fr}}
+  </style>
+  <script>
+    (() => {
+      const editor=document.querySelector('.application-detail-content-editor'),topology=document.querySelector('.application-detail-topology');
+      if(!editor||!topology)return;
+      const pair=document.createElement('div');pair.className='application-detail-edit-pair';
+      editor.before(pair);pair.append(editor,topology);
+      topology.innerHTML='<h4>拓扑图</h4><div class="application-detail-topology-upload"><div class="application-detail-topology-preview">暂未上传图片</div><div class="application-detail-topology-actions"><label>选择 JPG / PNG<input type="file" accept="image/jpeg,image/png" hidden></label><button type="button">保存图片</button></div><small role="status"></small></div>';
+      const preview=topology.querySelector('.application-detail-topology-preview'),input=topology.querySelector('input'),message=topology.querySelector('small');
+      const storageKey=()=> 'applicationTopology:'+applicationDetailContentKey();
+      let pending='',loadedKey='';
+      function load(){
+        const key=storageKey();if(key===loadedKey)return;
+        loadedKey=key;pending='';input.value='';message.textContent='';
+        let image='';try{image=localStorage.getItem(key)||''}catch(e){}
+        show(image);
+      }
+      function show(image){preview.replaceChildren();if(image){const img=new Image();img.alt='拓扑图';img.src=image;preview.append(img)}else preview.textContent='暂未上传图片'}
+      input.addEventListener('change',()=>{
+        const file=input.files[0];if(!file)return;
+        if(!['image/jpeg','image/png'].includes(file.type)||file.size>2*1024*1024){message.textContent='请选择不超过 2MB 的 JPG / PNG 图片。';return}
+        const key=storageKey(),reader=new FileReader();
+        reader.onload=()=>{if(key!==storageKey())return;pending=String(reader.result);show(pending);message.textContent='图片已选择，请保存。'};reader.readAsDataURL(file);
+      });
+      topology.querySelector('button').addEventListener('click',()=>{
+        if(!pending){message.textContent='请先选择图片。';return}
+        try{localStorage.setItem(storageKey(),pending);pending='';message.textContent='拓扑图已保存。'}catch(e){message.textContent='保存失败，浏览器存储空间不足。'}
+      });
+      const previous=renderApplicationDetails;
+      renderApplicationDetails=function(){previous();load()};
+      load();
+    })();
+  </script>
+  <style>
+    .scene-picker-overlay{position:fixed;inset:0;z-index:10000;background:#1c304c66;display:grid;place-items:center;padding:18px}
+    .scene-picker-dialog{width:min(860px,100%);max-height:90vh;overflow:auto;background:white;border-radius:12px;padding:22px;box-shadow:0 16px 48px #18304b33;color:#354862}
+    .scene-picker-head,.scene-picker-footer{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .scene-picker-head h3{margin:0}.scene-picker-head button,.scene-picker-footer button{border:1px solid #cfdaea;background:white;color:#405674;border-radius:6px;padding:8px 14px;cursor:pointer}
+    .scene-picker-footer button:last-child{background:#3569e8;color:white;border-color:#3569e8}
+    .scene-picker-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+    .scene-picker-level{border:1px solid #dbe4ef;border-radius:8px;overflow:hidden}
+    .scene-picker-level h4{margin:0;padding:10px;background:#edf3fa;font-size:13px}
+    .scene-picker-list{height:270px;overflow:auto;padding:8px}
+    .scene-picker-list label{display:flex;align-items:center;gap:7px;padding:7px 4px;font-size:12px;cursor:pointer}
+    .scene-picker-list label.active{background:#edf3ff;border-radius:5px}
+    .scene-picker-summary{font-size:12px;color:#60738b;margin-bottom:12px;overflow-wrap:anywhere}
+    .recommended-app-picker select.scene-picker-trigger{cursor:pointer}
+    @media(max-width:600px){.scene-picker-levels{grid-template-columns:1fr}.scene-picker-list{height:120px}}
+  </style>
+  <script>
+    (() => {
+      let modal=null,productId=null,selected=new Set(),first=0,second='';
+      const key=(a,b,c)=>JSON.stringify([a,b,c]);
+      const unpack=k=>JSON.parse(k);
+      function ensure(){
+        if(modal)return;
+        modal=document.createElement('div');modal.className='scene-picker-overlay';modal.hidden=true;modal.style.display='none';
+        modal.innerHTML='<section class="scene-picker-dialog" role="dialog" aria-modal="true" aria-label="新增关联模块"><div class="scene-picker-head"><h3>新增关联模块</h3><button type="button" data-close>关闭</button></div><div class="scene-picker-levels">'+['一级应用','二级应用','三级应用'].map((n,i)=>'<section class="scene-picker-level"><h4>'+n+'</h4><div class="scene-picker-list" data-level="'+i+'"></div></section>').join('')+'</div><div class="scene-picker-summary"></div><div class="scene-picker-footer"><button type="button" data-close>取消</button><button type="button" data-confirm>确认添加</button></div></section>';
+        document.body.appendChild(modal);
+        modal.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);
+        modal.addEventListener('click',e=>{if(e.target===modal)close()});
+        modal.querySelector('[data-confirm]').onclick=confirm;
+        document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.style.display!=='none')close()});
+      }
+      function close(){modal.style.display='none';modal.hidden=true;document.body.style.overflow=''}
+      function list(level,values){
+        const box=modal.querySelector('[data-level="'+level+'"]');box.replaceChildren();
+        if(!values.length){box.textContent='暂无子级，请先在应用详情维护。';return}
+        values.forEach((name,i)=>{
+          const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';
+          const a=applicationDetailModules[first],b=second;
+          check.checked=level===0?first===i:level===1?second===name:selected.has(key(a,b,name));
+          label.classList.toggle('active',check.checked);label.append(check,document.createTextNode(name));box.append(label);
+          check.onchange=()=>{
+            if(level===0){first=i;second='';}
+            if(level===1){second=name;}
+            if(level===2){const k=key(a,b,name);check.checked?selected.add(k):selected.delete(k)}
+            draw();
+          };
+        });
+      }
+      function draw(){
+        const a=applicationDetailModules[first],subs=applicationDetailSecondaryModules[first]||[];
+        list(0,applicationDetailModules);list(1,subs);
+        list(2,second?(applicationDetailTertiaryModules[first]?.[second]||[]):[]);
+        modal.querySelector('.scene-picker-summary').textContent='已选择 '+selected.size+' 个三级场景'+(selected.size?'：'+[...selected].map(k=>unpack(k).join(' / ')).join('；'):'');
+      }
+      function open(id){
+        ensure();productId=id;selected=new Set();first=0;second='';draw();modal.hidden=false;modal.style.display='grid';document.body.style.overflow='hidden';
+      }
+      function confirm(){
+        if(!selected.size)return;
+        const item=productDetails.find(x=>x.id===productId);if(!item){close();return}
+        if(!Array.isArray(item.recommendedApplications))item.recommendedApplications=[];
+        selected.forEach(k=>{
+          const path=unpack(k).join(' / ');
+          let app=productRecommendations.find(x=>x.sceneKey===k||x.text===path);
+          if(!app){app={id:Math.max(0,...productRecommendations.map(x=>Number(x.id)||0))+1,text:path,sceneKey:k,image:'',link:''};productRecommendations.push(app)}
+          if(!item.recommendedApplications.includes(app.id))item.recommendedApplications.push(app.id);
+        });
+        close();enhanceRecommendedApplicationCells();showDetailMessage('已添加关联场景，请保存设置。','success');
+      }
+      window.addRecommendedApplication=open;
+      const previous=enhanceRecommendedApplicationCells;
+      enhanceRecommendedApplicationCells=function(){
+        previous();
+        document.querySelectorAll('#detailRows .recommended-app-picker').forEach(p=>{
+          const select=p.querySelector('select'),button=p.querySelector('button');if(select)select.style.display='none';
+          if(button){button.disabled=false;button.textContent='新增关联模块'}
+        });
+      };
+      enhanceRecommendedApplicationCells();
+    })();
+  </script>
+  <style>
+    .recommended-app-tag .scene-tag-icon{display:inline-grid;place-items:center;flex:0 0 20px;width:20px;height:20px;border-radius:4px;background:#dce8fa;color:#2859a6}
+    .recommended-app-tag .scene-tag-icon svg{width:14px;height:14px}
+    .scene-delete-overlay{position:fixed;inset:0;z-index:10001;display:grid;place-items:center;background:#1c304c66}
+    .scene-delete-overlay[hidden]{display:none}
+    .scene-delete-dialog{width:min(380px,90vw);background:white;border-radius:10px;padding:20px;box-shadow:0 12px 36px #1c304c33;color:#354862}
+    .scene-delete-dialog h3{margin:0 0 10px}.scene-delete-dialog p{font-size:13px;overflow-wrap:anywhere}
+    .scene-delete-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+    .scene-delete-actions button{border:1px solid #d2deed;background:white;border-radius:6px;padding:8px 14px;cursor:pointer}
+    .scene-delete-actions button:last-child{background:#d94d58;border-color:#d94d58;color:white}
+  </style>
+  <script>
+    (() => {
+      const icons=[
+        '<path d="M12 2l3 3 4 1 1 4 2 3-3 3-1 4-4 1-3 1-3-3-4-1-1-4-1-3 3-3 1-4 4-1z"/><circle cx="12" cy="12" r="3"/>',
+        '<path d="M13 2L5 14h6l-1 8 9-13h-7z"/>',
+        '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 14h8"/>',
+        '<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4m6-4v4M9 19v4m6-4v4M1 9h4m-4 6h4m14-6h4m-4 6h4"/>'
+      ];
+      function decorate(){
+        document.querySelectorAll('#detailRows .recommended-app-tag').forEach((tag,i)=>{
+          if(tag.querySelector('.scene-tag-icon')||tag.querySelector('img'))return;
+          const icon=document.createElement('span');icon.className='scene-tag-icon';icon.setAttribute('aria-hidden','true');
+          icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+icons[i%icons.length]+'</svg>';
+          tag.prepend(icon);
+        });
+      }
+      const tbody=document.getElementById('detailRows');
+      if(tbody)new MutationObserver(decorate).observe(tbody,{childList:true,subtree:true});
+      decorate();
+      let modal=null,pending=null;
+      const remove=removeRecommendedApplication;
+      function close(){if(modal)modal.hidden=true;pending=null}
+      window.removeRecommendedApplication=function(productId,appId){
+        if(!modal){
+          modal=document.createElement('div');modal.className='scene-delete-overlay';modal.hidden=true;
+          modal.innerHTML='<section class="scene-delete-dialog" role="alertdialog" aria-modal="true" aria-label="确认删除"><h3>确认删除关联模块？</h3><p></p><div class="scene-delete-actions"><button type="button">取消</button><button type="button">确认删除</button></div></section>';
+          document.body.appendChild(modal);
+          const buttons=modal.querySelectorAll('button');buttons[0].onclick=close;
+          buttons[1].onclick=()=>{const action=pending;close();if(action)remove(...action)};
+          modal.onclick=e=>{if(e.target===modal)close()};
+          document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close()});
+        }
+        pending=[productId,appId];
+        modal.querySelector('p').textContent='确定删除当前产品的「'+(productRecommendations.find(x=>x.id===appId)?.text||'关联模块')+'」关联吗？';
+        modal.hidden=false;modal.querySelector('button').focus();
+      };
+    })();
+  </script>
+  <style>
+    .article-scene-picker{border:1px solid #d8e3ef;background:#f7f9fc;border-radius:7px;padding:10px}
+    .article-scene-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+    .article-scene-column{min-width:0;border:1px solid #dbe4ef;border-radius:5px;background:#fff}
+    .article-scene-column b{display:block;padding:6px;background:#edf3fa;font-size:10px}
+    .article-scene-list{max-height:150px;overflow:auto;padding:4px}
+    .article-scene-list label{display:flex;gap:5px;align-items:center;padding:4px 2px;font-size:10px;cursor:pointer}
+    .article-scene-list label.active{background:#edf3ff}
+    .article-scene-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+    .article-scene-tags button{border:1px solid #cddcf2;background:#edf3ff;color:#2859a6;border-radius:5px;padding:4px 7px;font-size:10px;cursor:pointer}
+  </style>
+  <script>
+    (() => {
+      const select=document.getElementById('articleApplication');if(!select)return;
+      const widget=document.createElement('div');widget.className='article-scene-picker';
+      select.after(widget);select.style.display='none';
+      widget.innerHTML='<div class="article-scene-columns">'+['一级应用','二级应用','三级应用'].map((n,i)=>'<section class="article-scene-column"><b>'+n+'</b><div class="article-scene-list" data-level="'+i+'"></div></section>').join('')+'</div><div class="article-scene-tags"></div>';
+      let first=0,second='',chosen=new Set();
+      const key=(a,b,c)=>JSON.stringify([a,b,c]);
+      function sync(){
+        const paths=[...chosen].map(k=>JSON.parse(k).join(' / '));
+        const value=paths.length?paths.join('；'):'全部应用';
+        let option=[...select.options].find(o=>o.value===value);
+        if(!option){option=new Option(value,value);select.add(option)}
+        select.value=value;
+        const tags=widget.querySelector('.article-scene-tags');tags.replaceChildren();
+        [...chosen].forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=JSON.parse(k).join(' / ')+' ×';b.onclick=()=>{chosen.delete(k);draw()};tags.append(b)});
+      }
+      function list(level,items){
+        const box=widget.querySelector('[data-level="'+level+'"]');box.replaceChildren();
+        if(!items.length){box.textContent='请先选择上级';return}
+        items.forEach((name,i)=>{
+          const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';
+          const a=applicationDetailModules[first],k=key(a,second,name);
+          check.checked=level===0?first===i:level===1?second===name:chosen.has(k);
+          label.classList.toggle('active',check.checked);label.append(check,document.createTextNode(name));box.append(label);
+          check.onchange=()=>{if(level===0){first=i;second=''}else if(level===1){second=name}else{check.checked?chosen.add(k):chosen.delete(k)}draw()};
+        });
+      }
+      function draw(){
+        list(0,applicationDetailModules);list(1,applicationDetailSecondaryModules[first]||[]);
+        list(2,second?(applicationDetailTertiaryModules[first]?.[second]||[]):[]);sync();
+      }
+      function reset(value=''){
+        chosen=new Set();first=0;second='';
+        String(value).split('；').forEach(path=>{
+          const parts=path.split(' / ');if(parts.length!==3)return;
+          const i=applicationDetailModules.indexOf(parts[0]);
+          if(i>=0&&(applicationDetailTertiaryModules[i]?.[parts[1]]||[]).includes(parts[2])){chosen.add(key(...parts));first=i;second=parts[1]}
+        });draw();
+      }
+      const open=openArticleModal,edit=editArticle,faqOpen=openFaqModal,faqEdit=editFaq;
+      openArticleModal=function(){open();widget.hidden=false;reset()};
+      editArticle=function(i){edit(i);widget.hidden=false;reset(newsArticles[i]?.application||'')};
+      openFaqModal=function(){faqOpen();widget.hidden=true;select.style.display=''};
+      editFaq=function(i){faqEdit(i);widget.hidden=true;select.style.display=''};
+      const articleOpen=openArticleModal;
+      openArticleModal=function(){articleOpen();if(articleFormMode==='article')select.style.display='none'};
+      reset();
     })();
   </script>
 </body>
