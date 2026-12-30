@@ -123,6 +123,31 @@
     .country-chart{position:relative}
     .country-tooltip{position:absolute;z-index:5;pointer-events:none;background:#20344c;color:#fff;border-radius:7px;padding:9px 12px;font-size:12px;line-height:1.6;box-shadow:0 4px 12px #20344c33;white-space:nowrap}
     .country-tooltip[hidden]{display:none}
+    .application-related{margin-top:18px;padding:18px;border:1px solid #dce5ef;border-radius:9px;background:#fbfcfe}
+    .application-related h4{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:13px;color:#30435d}
+    .application-related h4 span{font-size:11px;font-weight:400;color:#7488a2}
+    .application-related-list{overflow:hidden;background:#fff;border:1px solid #dce5ef;border-radius:7px}
+    .application-related-list button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:13px 16px;text-align:left;color:#243f60;background:#fff;border:0;font:inherit;cursor:pointer}
+    .application-related-list button+button{border-top:1px solid #e5ebf3}
+    .application-related-list button:hover,.application-related-list button:focus-visible{background:#f3f7ff;color:#285dd9}
+    .application-related-list button:focus-visible{outline:2px solid #3569e8;outline-offset:-2px}
+    .application-related-list small{display:flex;align-items:center;gap:9px;flex-wrap:wrap;color:#7588a1;font-size:11px}
+    .application-related-list b{padding:3px 7px;background:#edf3ff;border-radius:4px;color:#305ca7;font-weight:500}
+    .application-related-list b.faq{color:#157960;background:#e8f8f2}
+    .application-related-list b.draft{color:#986012;background:#fff4dc}
+    .application-related-list strong{display:block;margin-top:6px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+    .application-related-list .preview-arrow{color:#4875cb;font-size:18px}
+    .application-related-list p{margin:0;text-align:center;padding:24px 12px;color:#7488a2;font-size:12px}
+    .application-primary-tags{max-width:720px;margin-top:22px}
+    .application-primary-tags label{display:block;margin-bottom:7px;color:#30435d;font-size:12px;font-weight:600}
+    .application-primary-tags .tag-entry{display:flex;align-items:center;gap:10px}
+    .application-primary-tags input{flex:1;min-width:0;height:38px;padding:0 12px;border:1px solid #cbd9eb;border-radius:6px;background:#fff;color:#30435d;font:inherit;font-size:12px}
+    .application-primary-tags input:focus{outline:0;border-color:#3569e8;box-shadow:0 0 0 3px #3569e815}
+    .application-primary-tags button{height:38px;padding:0 16px;border:0;border-radius:6px;background:#3569e8;color:#fff;font-size:11px;cursor:pointer;white-space:nowrap}
+    .application-primary-tags button:hover{background:#285dd9}
+    .application-primary-tags output{display:block;margin-top:6px;color:#17835d;font-size:11px}
+    .application-primary-tags output[data-state="draft"]{color:#63748a}
+    .application-primary-tags output[data-state="error"]{color:#d54c55}
   </style>
 </head>
 <body>
@@ -332,7 +357,22 @@
   <div class="cross-modal" id="crossModal" onclick="if(event.target===this)closeCrossModal()"><div class="cross-dialog"><div class="maintenance-dialog-head"><div><h3>新增交叉参考</h3><p>添加可替代的同行产品信息。</p></div><button onclick="closeCrossModal()">×</button></div><div class="cross-form"><div class="maintenance-form-field full"><label>可替代同行产品料号</label><input id="crossModel" maxlength="80" placeholder="请输入同行产品料号"></div><div class="maintenance-form-field full"><label>同行产品图片（JPG/PNG）</label><label class="modal-file-btn"><span id="crossImageName">选择产品图片</span><input id="crossImage" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" onchange="setCrossImage(this)"></label></div><div class="maintenance-form-field"><label>电压</label><input id="crossVoltage" maxlength="30" placeholder="例如：35 V"></div><div class="maintenance-form-field"><label>容量</label><input id="crossCapacity" maxlength="30" placeholder="例如：100 μF"></div><div class="maintenance-form-field"><label>ESR</label><input id="crossEsr" maxlength="30" placeholder="例如：20 mΩ"></div><div class="maintenance-form-field"><label>纹波电流</label><input id="crossRipple" maxlength="30" placeholder="例如：2100 mArms"></div></div><div class="maintenance-modal-message" id="crossModalMessage"></div><div class="maintenance-dialog-actions"><button class="modal-cancel" onclick="closeCrossModal()">取消</button><button class="modal-submit" id="crossSubmitBtn" onclick="submitCrossReference()">确认新增</button></div></div></div>
   <div class="recommend-modal" id="recommendModal" onclick="if(event.target===this)closeRecommendModal()"><div class="recommend-dialog"><div class="maintenance-dialog-head"><div><h3>新增推荐应用</h3><p>上传图片、填写文字并设置点击跳转链接。</p></div><button onclick="closeRecommendModal()">×</button></div><div class="recommend-form"><div class="maintenance-form-field full"><label>应用图片（JPG/PNG）</label><label class="modal-file-btn"><span id="recommendImageName">选择应用图片</span><input id="recommendImage" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" onchange="setRecommendImage(this)"></label></div><div class="maintenance-form-field full"><label>展示文字</label><input id="recommendText" maxlength="60" placeholder="请输入推荐应用名称或说明"></div><div class="maintenance-form-field full"><label>点击跳转链接</label><input id="recommendLink" maxlength="300" placeholder="例如：https://www.example.com/application"></div></div><div class="maintenance-modal-message" id="recommendModalMessage"></div><div class="maintenance-dialog-actions"><button class="modal-cancel" onclick="closeRecommendModal()">取消</button><button class="modal-submit" id="recommendSubmitBtn" onclick="submitRecommendation()">确认新增</button></div></div></div>
   <section class="app-overview-manager" id="appOverviewManager"><article class="app-overview-panel"><div class="app-overview-head"><div><h3>应用中心概览</h3><p>维护应用中心页面的基础展示内容。</p></div><button class="product-save-btn" id="saveAppOverviewBtn" onclick="saveAppOverview()">保存设置</button></div><div class="overview-description-card"><label for="appOverviewDescription">概览描述</label><textarea id="appOverviewDescription" maxlength="1000" placeholder="请输入应用中心概览描述" oninput="updateAppOverviewCount()"></textarea><small><span id="appOverviewCount">0</span>/1000</small></div><section class="overview-domain-section"><div class="overview-domain-heading"><h4>应用领域</h4><span>图标、主标题、描述、标签及系列推荐均可修改</span></div><div class="overview-domain-grid" id="overviewDomainGrid"></div></section><section class="overview-domain-section"><div class="overview-domain-heading"><h4>热门终端应用</h4><span>图标、主标题、次标题及跳转链接均可修改</span></div><div class="hot-terminal-grid" id="hotTerminalGrid"></div></section><div class="app-overview-message" id="appOverviewMessage"></div></article></section>
-  <section class="application-detail-manager" id="applicationDetailManager"><article class="application-detail-panel application-detail-switch-panel"><div class="application-detail-primary-row"><div class="application-detail-tabs application-detail-only-tabs" id="applicationDetailTabs"></div><aside class="application-detail-image-box"><h4 id="applicationDetailImageTitle">汽车电子图片</h4><div class="application-detail-image-preview" id="applicationDetailImagePreview"><span>暂未上传图片</span><label>上传 JPG / PNG<input type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" onchange="selectApplicationDetailImage(event)"></label></div><div class="application-detail-image-actions"><span id="applicationDetailImageName">请选择图片</span><button id="saveApplicationDetailImageBtn" onclick="saveApplicationDetailImage()">保存图片</button></div><div class="application-detail-image-message" id="applicationDetailImageMessage"></div></aside></div><div class="application-detail-secondary" id="applicationDetailSecondaryTabs"></div><div class="application-detail-tertiary" id="applicationDetailTertiaryTabs"></div><section class="application-detail-content-editor"><div class="application-detail-content-head"><h4>应用要求，电容作用，YMIN产品优势</h4><button id="saveApplicationDetailContentBtn" onclick="saveApplicationDetailContent()">保存内容</button></div><textarea id="applicationDetailContent" maxlength="5000" placeholder="请输入当前子应用的应用要求、电容作用与YMIN产品优势" oninput="updateApplicationDetailContent(this.value)"></textarea><div class="application-detail-content-meta"><span class="application-detail-content-message" id="applicationDetailContentMessage"></span><span><b id="applicationDetailContentCount">0</b>/5000</span></div></section><section class="application-detail-series"><div class="application-detail-content-head"><div class="application-detail-series-title-row"><h4>推荐系列</h4><div class="application-detail-series-search"><input id="applicationDetailSeriesSearch" placeholder="搜索系列、料号或规格" onkeydown="if(event.key==='Enter')searchApplicationDetailSeries()"><button onclick="searchApplicationDetailSeries()">搜索</button><button class="search-reset" id="applicationDetailSeriesReset" onclick="resetApplicationDetailSeriesSearch()" style="display:none">返回</button></div><span class="application-detail-series-count" id="applicationDetailSeriesCount">0 条</span></div><div class="application-detail-series-head-actions"><button id="saveApplicationDetailSeriesBtn" onclick="saveApplicationDetailSeries()">保存表格</button></div></div><div class="application-detail-series-wrap"><table><thead><tr><th>系列</th><th>料号/规格</th><th>电压</th><th>容量</th><th>寿命</th><th>尺寸</th><th>ESR</th><th>纹波电流</th><th id="applicationDetailSeriesActionHead" style="display:none">操作</th></tr></thead><tbody id="applicationDetailSeriesBody"></tbody></table></div><div class="application-detail-content-meta"><span class="application-detail-content-message" id="applicationDetailSeriesMessage"></span></div></section><section class="application-detail-topology"><h4>拓扑图</h4><div class="application-detail-topology-placeholder">待定</div></section></article></section>
+  <section class="application-detail-manager" id="applicationDetailManager"><article class="application-detail-panel application-detail-switch-panel"><div class="application-detail-primary-row"><div>
+      <div class="application-detail-tabs application-detail-only-tabs" id="applicationDetailTabs"></div>
+      <form class="application-primary-tags" onsubmit="savePrimaryTags(event)">
+        <label for="applicationPrimaryTags">应用标签</label>
+        <div class="tag-entry">
+          <input id="applicationPrimaryTags" type="text" autocomplete="off" placeholder="请输入应用标签，多个标签用逗号分隔" oninput="editPrimaryTags(this.value)">
+          <button type="submit">保存标签</button>
+        </div>
+        <output id="applicationPrimaryTagsStatus" for="applicationPrimaryTags" aria-live="polite"></output>
+      </form>
+    </div><aside class="application-detail-image-box"><h4 id="applicationDetailImageTitle">汽车电子图片</h4><div class="application-detail-image-preview" id="applicationDetailImagePreview"><span>暂未上传图片</span><label>上传 JPG / PNG<input type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" onchange="selectApplicationDetailImage(event)"></label></div><div class="application-detail-image-actions"><span id="applicationDetailImageName">请选择图片</span><button id="saveApplicationDetailImageBtn" onclick="saveApplicationDetailImage()">保存图片</button></div><div class="application-detail-image-message" id="applicationDetailImageMessage"></div></aside></div><div class="application-detail-secondary" id="applicationDetailSecondaryTabs"></div><div class="application-detail-tertiary" id="applicationDetailTertiaryTabs"></div><section class="application-detail-content-editor"><div class="application-detail-content-head"><h4>应用要求，电容作用，YMIN产品优势</h4><button id="saveApplicationDetailContentBtn" onclick="saveApplicationDetailContent()">保存内容</button></div><textarea id="applicationDetailContent" maxlength="5000" placeholder="请输入当前子应用的应用要求、电容作用与YMIN产品优势" oninput="updateApplicationDetailContent(this.value)"></textarea><div class="application-detail-content-meta"><span class="application-detail-content-message" id="applicationDetailContentMessage"></span><span><b id="applicationDetailContentCount">0</b>/5000</span></div></section><section class="application-detail-series"><div class="application-detail-content-head"><div class="application-detail-series-title-row"><h4>推荐系列</h4><div class="application-detail-series-search"><input id="applicationDetailSeriesSearch" placeholder="搜索系列、料号或规格" onkeydown="if(event.key==='Enter')searchApplicationDetailSeries()"><button onclick="searchApplicationDetailSeries()">搜索</button><button class="search-reset" id="applicationDetailSeriesReset" onclick="resetApplicationDetailSeriesSearch()" style="display:none">返回</button></div><span class="application-detail-series-count" id="applicationDetailSeriesCount">0 条</span></div><div class="application-detail-series-head-actions"><button id="saveApplicationDetailSeriesBtn" onclick="saveApplicationDetailSeries()">保存表格</button></div></div><div class="application-detail-series-wrap"><table><thead><tr><th>系列</th><th>料号/规格</th><th>电压</th><th>容量</th><th>寿命</th><th>尺寸</th><th>ESR</th><th>纹波电流</th><th id="applicationDetailSeriesActionHead" style="display:none">操作</th></tr></thead><tbody id="applicationDetailSeriesBody"></tbody></table></div><div class="application-detail-content-meta"><span class="application-detail-content-message" id="applicationDetailSeriesMessage"></span></div></section>
+    <section class="application-related" aria-labelledby="applicationRelatedHeading">
+      <h4 id="applicationRelatedHeading">相关技术文章与设计指南<span id="applicationRelatedCount"></span></h4>
+      <div class="application-related-list" id="applicationRelatedList"></div>
+    </section>
+    <section class="application-detail-topology"><h4>拓扑图</h4><div class="application-detail-topology-placeholder">待定</div></section></article></section>
   <section class="selection-guide-manager" id="selectionGuideManager"><article class="selection-guide-panel"><div class="selection-guide-head"><div><h3>选型指南</h3><p>选择框数据来源：服务支持 / 下载中心。</p></div></div><div class="selection-guide-tabs" id="selectionGuideTabs"></div><section class="selection-guide-picker"><div class="selection-guide-section-title"><h4>选择添加</h4><span id="selectionGuideCurrentName">汽车电子</span></div><div class="selection-guide-add-row"><select id="selectionGuideProductSelect"><option value="">请选择下载中心资料</option></select><button onclick="addSelectionGuideItem()">＋ 添加到展示框</button></div></section><section class="selection-guide-display"><div class="selection-guide-section-title"><h4>展示框</h4><span id="selectionGuideCount">0 条资料</span></div><div class="selection-guide-display-grid" id="selectionGuideDisplay"></div></section><div class="selection-guide-message" id="selectionGuideMessage"></div></article></section>
   <section class="stat-subpage" id="visitorAnalysisPage"><div class="stat-kpis"><article class="stat-kpi"><span>今日访客量（IP）</span><strong>1,286<small>人</small></strong></article><article class="stat-kpi"><span>今日浏览量（PV）</span><strong>3,942<small>次</small></strong></article><article class="stat-kpi"><span>平均访问时长</span><strong>04:36<small>分钟</small></strong></article><article class="stat-kpi"><span>新访客占比</span><strong>63.8<small>%</small></strong></article></div><div class="stat-grid"><article class="stat-block"><h3>访客来源分析</h3><p>统计不同渠道带来的访客占比</p><div class="ratio-row"><span>自然搜索</span><div class="ratio-track"><i style="width:72%"></i></div><b>42.6%</b></div><div class="ratio-row"><span>直接访问</span><div class="ratio-track"><i style="width:53%"></i></div><b>31.4%</b></div><div class="ratio-row"><span>外部链接</span><div class="ratio-track"><i style="width:29%"></i></div><b>17.2%</b></div><div class="ratio-row"><span>社交媒体</span><div class="ratio-track"><i style="width:15%"></i></div><b>8.8%</b></div></article><article class="stat-block"><h3>访问设备分布</h3><p>访客使用设备类型</p><div class="ratio-row"><span>桌面端</span><div class="ratio-track"><i style="width:82%"></i></div><b>68.3%</b></div><div class="ratio-row"><span>移动端</span><div class="ratio-track"><i style="width:34%"></i></div><b>28.1%</b></div><div class="ratio-row"><span>平板设备</span><div class="ratio-track"><i style="width:8%"></i></div><b>3.6%</b></div></article><article class="stat-block"><h3>访客地域前十</h3><p>最近30天访客地域分布</p><div class="stat-table-wrap"><table class="stat-table"><thead><tr><th>排名</th><th>地区</th><th>访客数</th><th>占比</th></tr></thead><tbody><tr><td><span class="rank-index top">1</span></td><td><strong>上海</strong></td><td>18,642</td><td>24.8%</td></tr><tr><td><span class="rank-index">2</span></td><td><strong>广东</strong></td><td>15,307</td><td>20.4%</td></tr><tr><td><span class="rank-index">3</span></td><td><strong>江苏</strong></td><td>9,845</td><td>13.1%</td></tr><tr><td><span class="rank-index">4</span></td><td><strong>浙江</strong></td><td>7,926</td><td>10.5%</td></tr><tr><td><span class="rank-index">5</span></td><td><strong>北京</strong></td><td>5,418</td><td>7.2%</td></tr></tbody></table></div></article><article class="stat-block"><h3>访客活跃时段</h3><p>24小时访问趋势</p><div class="visitor-hours"><i style="--h:22%"><span>0时</span></i><i style="--h:13%"><span>3时</span></i><i style="--h:18%"><span>6时</span></i><i style="--h:62%"><span>9时</span></i><i style="--h:88%"><span>12时</span></i><i style="--h:75%"><span>15时</span></i><i style="--h:95%"><span>18时</span></i><i style="--h:54%"><span>21时</span></i></div></article></div></section>
   <section class="stat-subpage content-rank-page" id="contentRankingPage"><div class="stat-kpis"><article class="stat-kpi"><span>已收录页面</span><strong>368<small>个</small></strong></article><article class="stat-kpi"><span>产品内容</span><strong>114<small>条</small></strong></article><article class="stat-kpi"><span>文章内容</span><strong>367<small>篇</small></strong></article><article class="stat-kpi"><span>本月内容访问</span><strong>86,429<small>次</small></strong></article></div><div class="stat-grid"><article class="stat-block content-rank-card"><div class="content-rank-head"><h3>内容访问排行</h3><div class="content-tabs"><button class="active">全部内容</button><button>产品</button><button>文章</button></div></div><div class="stat-table-wrap"><table class="stat-table"><thead><tr><th>排名</th><th>内容名称</th><th>内容类型</th><th>浏览量</th><th>访客量</th><th>平均停留</th><th>趋势</th></tr></thead><tbody><tr><td><span class="rank-index top">1</span></td><td><strong>铝电解电容器产品中心</strong></td><td>产品页面</td><td>12,648</td><td>8,932</td><td>05:12</td><td class="trend-up">↑ 18.6%</td></tr><tr><td><span class="rank-index">2</span></td><td><strong>新能源汽车电容解决方案</strong></td><td>应用文章</td><td>10,236</td><td>7,481</td><td>06:37</td><td class="trend-up">↑ 14.2%</td></tr><tr><td><span class="rank-index">3</span></td><td><strong>VHT系列高温电容器</strong></td><td>产品页面</td><td>8,975</td><td>6,243</td><td>04:48</td><td class="trend-up">↑ 11.5%</td></tr><tr><td><span class="rank-index">4</span></td><td><strong>AI服务器电源应用方案</strong></td><td>应用文章</td><td>7,682</td><td>5,796</td><td>07:03</td><td class="trend-up">↑ 9.8%</td></tr><tr><td><span class="rank-index">5</span></td><td><strong>超级电容器选型指南</strong></td><td>技术文章</td><td>6,419</td><td>4,852</td><td>05:41</td><td class="trend-up">↑ 7.4%</td></tr><tr><td><span class="rank-index">6</span></td><td><strong>机器人关节模组电容方案</strong></td><td>应用文章</td><td>5,387</td><td>3,964</td><td>04:59</td><td class="trend-up">↑ 6.1%</td></tr></tbody></table></div></article></div></section>
@@ -350,7 +390,7 @@
       {name:'设计工具',icon:'✦',pages:['3D-CAD','3D-CAD申请','SPICE 模型','可靠性实验数据']},
       {name:'服务支持',icon:'♧',pages:['总览页面','新闻资讯','知识库','下载中心','合规证书','代理商网络','联系我们','线上销售平台','特殊电容需求','特殊应用配套']},
       {name:'关于永铭',icon:'◎',pages:['公司简介','企业荣誉','加入我们','供应商申请记录']},
-      {name:'邮箱管理',icon:'✉',pages:['邮箱管理']}
+      {name:'会员中心',icon:'✉',pages:['会员管理','邮件订阅','下载记录','工具使用记录','会员行为记录']}
     ];
     let activeModule=0,activePage=0,regionMode=false,rankMode='all';
     let cadItems=[{id:1,size:'Φ10×10.5',category:'铝电解电容器',package:'贴片 / 圆柱型',installation:'表面安装',series:'VHT、VHU、VHR系列',file:'YMIN-10105.step',format:'STEP',fileSize:'1.8 MB',date:'2026-08-13'},{id:2,size:'Φ8×10.5',category:'铝电解电容器',package:'贴片 / 圆柱型',installation:'表面安装',series:'VHT、VHM系列',file:'YMIN-08105.step',format:'STEP',fileSize:'1.4 MB',date:'2026-08-12'},{id:3,size:'7.3×4.3×1.9',category:'高分子固态电容器',package:'叠层 / 方形',installation:'表面安装',series:'MPX系列',file:'MPX-7343.step',format:'STEP',fileSize:'920 KB',date:'2026-08-11'}];
@@ -374,8 +414,27 @@
     function buildApplicationDetailContents(){const result={};applicationDetailData.forEach((sheet,sheetIndex)=>{let current='';sheet.rows.forEach(row=>{const first=String(row[0]??'').trim(),second=String(row[1]??'').trim(),content=String(row[3]??'').trim();if(first.includes('子应用')){current=normalizeApplicationTab(first);return}if(!current||!second||second==='61'||!content)return;const tertiary=second.replace(/（修改）/g,'').trim(),secondaryIndex=applicationDetailSecondaryModules[sheetIndex]?.indexOf(current),tertiaryIndex=applicationDetailTertiaryModules[sheetIndex]?.[current]?.indexOf(tertiary);if(secondaryIndex>=0&&tertiaryIndex>=0)result[applicationDetailContentKey(sheetIndex,secondaryIndex,tertiaryIndex)]=content})});result['无人机|||无人机电子调速器|||电子调速器']='滤波稳压：吸收逆变环节高频开关产生的纹波电流，平滑直流母线电压，为电机提供稳定的电能输入。\n\n浪涌与瞬态响应：凭借耐大电流冲击的特性，承受电机启动时的浪涌电流，同时提供瞬时大电流，快速响应电机功率突变的需求。\n\n储能缓冲：短时间储存电荷，在负载波动时维持电压稳定，避免电压尖峰损坏电调内部的功率器件。\n\n抑制干扰：消除电源与负载间的低频噪声耦合，减少电路间的干扰，提升电调整体运行稳定性。\n\n耐压裕量：耐压值需达到电路最大工作电压的1.2~2倍，应对方波驱动产生的电压尖峰，避免过压击穿。\n\n低等效串联电阻（ESR）：ESR需控制在20mΩ及以下，降低大电流下的发热损耗，保障滤波效率。\n\n高纹波电流能力：单体纹波电流需达到5500mA级别，可承载穿越机急加速等场景下的数百安培毫秒级瞬时峰值电流。';return result}
     let applicationDetailContents=buildApplicationDetailContents();
     function buildApplicationDetailSeries(){const result={};applicationDetailData.forEach((sheet,sheetIndex)=>{let current='',tertiary='';sheet.rows.forEach(row=>{const first=String(row[0]??'').trim(),second=String(row[1]??'').trim();if(first.includes('子应用')){current=normalizeApplicationTab(first);tertiary='';return}if(second&&second!=='61')tertiary=second.replace(/（修改）/g,'').trim();if(!current||!tertiary)return;const secondaryIndex=applicationDetailSecondaryModules[sheetIndex]?.indexOf(current),tertiaryIndex=applicationDetailTertiaryModules[sheetIndex]?.[current]?.indexOf(tertiary),series=String(row[4]??'').trim(),part=String(row[5]??'').trim();if(secondaryIndex<0||tertiaryIndex<0||(!series&&!part)||series==='61'||part==='61')return;const key=applicationDetailContentKey(sheetIndex,secondaryIndex,tertiaryIndex);if(!result[key])result[key]=[];result[key].push([series,part,String(row[6]??''),String(row[7]??''),String(row[11]??''),String(row[8]??''),String(row[9]??''),String(row[10]??'')])})});return result}
+    const mcuSeriesKey='汽车电子|||电机驱动|||电机控制器-MCU';
+    const mcuDemoRows=[
+      ['VHT','VHT-DEMO-001','35 V','330 μF','125℃ 4000h','10×10.5 mm','20 mΩ','2800 mA'],
+      ['VHU','VHU-DEMO-002','25 V','220 μF','125℃ 5000h','8×10.5 mm','25 mΩ','2100 mA'],
+      ['VHR','VHR-DEMO-003','50 V','100 μF','135℃ 2000h','8×10 mm','35 mΩ','1600 mA']
+    ];
     let applicationDetailSeries=buildApplicationDetailSeries();
-    const applicationProductDatabase=(()=>{const seen=new Set(),rows=[];applicationDetailData.forEach(sheet=>sheet.rows.forEach(row=>{const series=String(row[4]??'').trim(),part=String(row[5]??'').trim();if((!series&&!part)||series==='61'||part==='61')return;const product=[series,part,String(row[6]??''),String(row[7]??''),String(row[11]??''),String(row[8]??''),String(row[9]??''),String(row[10]??'')],signature=product.join('|||');if(!seen.has(signature)){seen.add(signature);rows.push(product)}}));return rows})();
+    const originalMcuRows=applicationDetailSeries[mcuSeriesKey]||[];
+    applicationDetailSeries[mcuSeriesKey]=mcuDemoRows.map(row=>[...row]);
+
+    // 只替换原始演示列表或截图中的旧样例，保留用户已编辑的表格。
+    function isLegacyMcuSample(rows){
+      const extra=rows.length-originalMcuRows.length;
+      if(extra!==0&&extra!==4)return false;
+      if(extra===4){
+        if(rows[0]?.[1]!=='VHTE1051V331MVCG'||!rows.slice(1,4).every(row=>row.every(value=>!value)))return false;
+        if(!applicationProductDatabase.some(row=>JSON.stringify(row)===JSON.stringify(rows[0])))return false;
+      }
+      return JSON.stringify(rows.slice(extra))===JSON.stringify(originalMcuRows);
+    }
+    const applicationProductDatabase=(()=>{const seen=new Set(),rows=[...mcuDemoRows];applicationDetailData.forEach(sheet=>sheet.rows.forEach(row=>{const series=String(row[4]??'').trim(),part=String(row[5]??'').trim();if((!series&&!part)||series==='61'||part==='61')return;const product=[series,part,String(row[6]??''),String(row[7]??''),String(row[11]??''),String(row[8]??''),String(row[9]??''),String(row[10]??'')],signature=product.join('|||');if(!seen.has(signature)){seen.add(signature);rows.push(product)}}));return rows})();
     const selectionGuideDomains=['汽车电子','AI服务器与数据中心','仪器仪表','新型电机驱动','第三代半导体电源（GaN&SiC）','机器人','无人机','光储充','消费类电子'];
     let selectionGuideActive=0,selectionGuideItems=Object.fromEntries(selectionGuideDomains.map(name=>[name,[]]));
     let applicationDetailSearchMode=false,applicationDetailSearchResults=[];
@@ -412,6 +471,23 @@
     let footerMedia=[{id:1,name:'扫码关注服务号',link:'',image:'',fileName:''},{id:2,name:'扫码关注抖音号',link:'',image:'',fileName:''}];
     let productMaintenance=['LK','LKM','LKE','KCXD','KOXD','KCXE','ES3','EW3','EW6','VHT','VHU','VHR','SLA','SLX','SDM','SDF','MDP','NHT','VPX'].map((series,index)=>({id:index+1,createdAt:Date.now()-index-1,series,image:'',imageName:'',specFile:'',specFileName:'',modelFile:'',modelFileName:'',aiKeywords:'',featureTags:''}));
     let pendingMaintenanceFiles={image:null,spec:null,model:null};
+    const publishedSpecs=[
+      ['esrFrequency','ESR测试频率 (kHz)'],['pinPitch','引脚间距 (mm)'],
+      ['minPackQty','最小包装数量'],['tolerance','容量公差 (%)'],
+      ['dissipationFactor','损耗角正切'],['weight','产品重量 (g)'],
+      ['rippleTestCondition','纹波电流测试条件'],['width','宽度 (mm)'],['thickness','厚度 (mm)'],
+      ['rohs','RoHS认证'],['reach','REACH认证']
+    ];
+    function publishedSpecValue(value){
+      if(typeof value==='boolean')return value?'是':'否';
+      return value==null||value===''?'—':String(value);
+    }
+    const publishPdfHeader=document.querySelector('.publish-table thead th:nth-last-child(2)');
+    for(const [,label] of publishedSpecs){
+      const th=document.createElement('th');
+      th.textContent=label;
+      publishPdfHeader.before(th);
+    }
     let publishedProducts=[
       {audit:'已通过',image:'',line:'液态铝电解电容器',series:'LK',life:'量产品',model:'LK32V820MNNZS01S2',package:'基板自立型',temperature:'-40 ~ 85',voltage:'350 V',capacity:'82 μF',diameter:'22',height:'20',leakage:'508 / 20℃ 5min',ripple:'697 mArms',esr:'1,940 mΩ',hours:'2,000',aec:'—',pdf:true,cad:true},
       {audit:'待审核',image:'',line:'液态铝电解电容器',series:'LKM',life:'量产品',model:'LKM25V470MNNZS',package:'引线型',temperature:'-40 ~ 105',voltage:'250 V',capacity:'47 μF',diameter:'16',height:'25',leakage:'235 / 20℃ 5min',ripple:'510 mArms',esr:'2,100 mΩ',hours:'5,000',aec:'通过',pdf:true,cad:false},
@@ -707,7 +783,7 @@
     function readFileAsDataURL(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(file)})}
     async function submitNewMaintenance(){const series=$('newMaintenanceSeries').value.trim(),aiKeywords=$('newMaintenanceKeywords').value.trim(),featureTags=$('newMaintenanceTags').value.trim();if(!series||!aiKeywords||!featureTags||!pendingMaintenanceFiles.image||!pendingMaintenanceFiles.spec){showMaintenanceModalMessage('所有字段、产品图片和规格书均为必填，请完整填写后再新增。');return}const button=$('addMaintenanceSubmit');button.disabled=true;button.textContent='处理中…';try{const [image,specFile]=await Promise.all([readFileAsDataURL(pendingMaintenanceFiles.image),readFileAsDataURL(pendingMaintenanceFiles.spec)]);productMaintenance.unshift({id:Date.now(),createdAt:Date.now(),series,image,imageName:pendingMaintenanceFiles.image.name,specFile,specFileName:pendingMaintenanceFiles.spec.name,aiKeywords,featureTags});renderProductMaintenance();closeMaintenanceModal();showMaintenanceMessage(`${series} 已新增，并按最新时间排在表格顶部。`,'success')}catch(error){showMaintenanceModalMessage('文件读取失败，请重新选择文件。')}finally{button.disabled=false;button.textContent='确认新增'}}
     function getFilteredPublishedProducts(){return publishedProducts.map((item,index)=>({item,index})).filter(({item})=>publishAuditFilter==='全部'||item.audit===publishAuditFilter)}
-    function renderPublishedProducts(){const filtered=getFilteredPublishedProducts();$('publishCount').textContent=filtered.length;$('publishRows').innerHTML=filtered.map(({item,index})=>`<tr data-product-index="${index}"><td><span class="audit-badge ${item.audit==='已通过'?'approved':item.audit==='待审核'?'pending':'rejected'}">${item.audit}</span></td><td>${item.image?`<img class="publish-product-img" src="${item.image}" alt="${escapeHtml(item.model)}">`:`<div class="publish-img-placeholder">产品图</div>`}</td><td>${escapeHtml(item.line)}</td><td><strong>${escapeHtml(item.series)}</strong></td><td><span class="lifecycle-badge">${escapeHtml(item.life)}</span></td><td><span class="publish-model">${escapeHtml(item.model)}</span></td><td>${escapeHtml(item.package)}</td><td>${escapeHtml(item.temperature)}</td><td>${escapeHtml(item.voltage)}</td><td>${escapeHtml(item.capacity)}</td><td>${escapeHtml(item.diameter)}</td><td>${escapeHtml(item.height)}</td><td>${escapeHtml(item.leakage)}</td><td>${escapeHtml(item.ripple)}</td><td>${escapeHtml(item.esr)}</td><td>${escapeHtml(item.hours)}</td><td>${escapeHtml(item.aec)}</td><td><a class="publish-link ${item.pdf?'':'missing'}" href="#" onclick="return false">${item.pdf?'PDF':'—'}</a></td><td><a class="publish-link ${item.cad?'':'missing'}" href="#" onclick="return false">${item.cad?'3D-CAD':'—'}</a></td></tr>`).join('')}
+    function renderPublishedProducts(){const filtered=getFilteredPublishedProducts();$('publishCount').textContent=filtered.length;$('publishRows').innerHTML=filtered.map(({item,index})=>`<tr data-product-index="${index}"><td><span class="audit-badge ${item.audit==='已通过'?'approved':item.audit==='待审核'?'pending':'rejected'}">${item.audit}</span></td><td>${item.image?`<img class="publish-product-img" src="${item.image}" alt="${escapeHtml(item.model)}">`:`<div class="publish-img-placeholder">产品图</div>`}</td><td>${escapeHtml(item.line)}</td><td><strong>${escapeHtml(item.series)}</strong></td><td><span class="lifecycle-badge">${escapeHtml(item.life)}</span></td><td><span class="publish-model">${escapeHtml(item.model)}</span></td><td>${escapeHtml(item.package)}</td><td>${escapeHtml(item.temperature)}</td><td>${escapeHtml(item.voltage)}</td><td>${escapeHtml(item.capacity)}</td><td>${escapeHtml(item.diameter)}</td><td>${escapeHtml(item.height)}</td><td>${escapeHtml(item.leakage)}</td><td>${escapeHtml(item.ripple)}</td><td>${escapeHtml(item.esr)}</td><td>${escapeHtml(item.hours)}</td><td>${escapeHtml(item.aec)}</td>${publishedSpecs.map(([key])=>`<td>${escapeHtml(publishedSpecValue(item[key]))}</td>`).join('')}<td><a class="publish-link ${item.pdf?'':'missing'}" href="#" onclick="return false">${item.pdf?'PDF':'—'}</a></td><td><a class="publish-link ${item.cad?'':'missing'}" href="#" onclick="return false">${item.cad?'3D-CAD':'—'}</a></td></tr>`).join('')}
     function renderProductDetails(){$('detailRows').innerHTML=productDetails.map(item=>`<tr><td><span class="detail-series">${escapeHtml(item.series)}</span></td><td><div class="detail-image-upload">${item.sizeImage?`<img src="${item.sizeImage}" alt="${escapeHtml(item.series)}尺寸图">`:`<span>上传产品尺寸图片<br>JPG / PNG</span>`}<label>${item.sizeImage?'更换尺寸图':'上传尺寸图'}<input type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" onchange="uploadDetailImage(event,${item.id})"></label></div></td><td><input maxlength="300" value="${escapeHtml(item.storeLink)}" placeholder="请输入商城链接 https://..." oninput="updateProductDetail(${item.id},'storeLink',this.value)"></td><td><input maxlength="300" value="${escapeHtml(item.crossReference)}" placeholder="请输入交叉参考链接或说明" oninput="updateProductDetail(${item.id},'crossReference',this.value)"></td></tr>`).join('')}
     function enhanceCrossReferenceCells(){[...$('detailRows').rows].forEach((row,index)=>{const item=productDetails[index],cell=row.cells[3];if(!item||!cell)return;if(!Array.isArray(item.crossReferences))item.crossReferences=[];cell.innerHTML=`<div class="cross-reference-box"><div class="cross-reference-head"><span>可替代同行产品</span><button class="cross-add-btn" onclick="openCrossModal(${item.id})">＋ 新增</button></div><div class="cross-cards">${item.crossReferences.length?item.crossReferences.map((cross,crossIndex)=>`<div class="cross-card"><img src="${cross.image}" alt="${escapeHtml(cross.model)}"><div><strong>${escapeHtml(cross.model)}</strong><small>同行产品料号</small></div><div class="cross-card-data"><span>电压 ${escapeHtml(cross.voltage)}</span><span>容量 ${escapeHtml(cross.capacity)}</span><span>ESR ${escapeHtml(cross.esr)}</span><span>纹波 ${escapeHtml(cross.ripple)}</span></div><button class="cross-delete" onclick="removeCrossReference(${item.id},${crossIndex})">×</button></div>`).join(''):`<div class="cross-empty">暂无交叉参考，点击右上角新增</div>`}</div></div>`})}
     function openCrossModal(productId){activeCrossProductId=productId;pendingCrossImage=null;['crossModel','crossVoltage','crossCapacity','crossEsr','crossRipple'].forEach(id=>$(id).value='');$('crossImage').value='';$('crossImageName').textContent='选择产品图片';$('crossModalMessage').className='maintenance-modal-message';$('crossModal').classList.add('show');document.body.style.overflow='hidden'}
@@ -737,7 +813,7 @@
     function toggleAllProducts(checked){const filteredIndexes=getFilteredPublishedProducts().map(entry=>entry.index);filteredIndexes.forEach(index=>checked?selectedPublishedProducts.add(index):selectedPublishedProducts.delete(index));document.querySelectorAll('#publishRows input[type="checkbox"]').forEach(box=>box.checked=checked);updateProductSelectionUI()}
     function updateProductSelectionUI(){$('selectedProductCount').textContent=selectedPublishedProducts.size;const all=$('selectAllProducts'),filteredIndexes=getFilteredPublishedProducts().map(entry=>entry.index),selectedVisible=filteredIndexes.filter(index=>selectedPublishedProducts.has(index)).length;if(all){all.checked=filteredIndexes.length>0&&selectedVisible===filteredIndexes.length;all.indeterminate=selectedVisible>0&&selectedVisible<filteredIndexes.length}}
     function changePublishAuditFilter(value){publishAuditFilter=value;publishPage=1;selectedPublishedProducts.clear();renderPublishedProducts();enhancePublishedSelection();showPublishMessage(value==='全部'?'已显示全部审核状态。':`已筛选：${value}`,'success')}
-    function downloadAllPublishedProducts(){const headers=['审核状态','产品线','系列','全生命周期状态','产品料号','封装形式','工作温度 (℃)','额定电压','标称容量','直径 D (MM)','高度 L (MM)','漏电流','额定纹波电流 (MARMS)','ESR / 阻抗','寿命 (HRS)','AEC-Q200','PDF','3D-CAD'],keys=['audit','line','series','life','model','package','temperature','voltage','capacity','diameter','height','leakage','ripple','esr','hours','aec','pdf','cad'],cell=value=>`"${String(value??'').replace(/"/g,'""')}"`,rows=publishedProducts.map(item=>keys.map(key=>cell(key==='pdf'?(item.pdf?'有':'无'):key==='cad'?(item.cad?'有':'无'):item[key])).join(',')),csv='\uFEFF'+[headers.map(cell).join(','),...rows].join('\r\n'),blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),link=document.createElement('a'),date=new Date().toISOString().slice(0,10);link.href=URL.createObjectURL(blob);link.download=`产品发布全部数据_${date}.csv`;document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(link.href);showPublishMessage(`已下载全部 ${publishedProducts.length} 条产品数据。`,'success')}
+    function downloadAllPublishedProducts(){const headers=['审核状态','产品线','系列','全生命周期状态','产品料号','封装形式','工作温度 (℃)','额定电压','标称容量','直径 D (MM)','高度 L (MM)','漏电流','额定纹波电流 (MARMS)','ESR / 阻抗','寿命 (HRS)','AEC-Q200',...publishedSpecs.map(([,label])=>label),'PDF','3D-CAD'],keys=['audit','line','series','life','model','package','temperature','voltage','capacity','diameter','height','leakage','ripple','esr','hours','aec',...publishedSpecs.map(([key])=>key),'pdf','cad'],cell=value=>`"${String(value??'').replace(/"/g,'""')}"`,rows=publishedProducts.map(item=>keys.map(key=>cell(key==='pdf'?(item.pdf?'有':'无'):key==='cad'?(item.cad?'有':'无'):publishedSpecValue(item[key]))).join(',')),csv='\uFEFF'+[headers.map(cell).join(','),...rows].join('\r\n'),blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),link=document.createElement('a'),date=new Date().toISOString().slice(0,10);link.href=URL.createObjectURL(blob);link.download=`产品发布全部数据_${date}.csv`;document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(link.href);showPublishMessage(`已下载全部 ${publishedProducts.length} 条产品数据。`,'success')}
     function showPublishMessage(text,type){const box=$('publishMessage');box.textContent=text;box.className=`publish-message show ${type}`;clearTimeout(showPublishMessage.timer);showPublishMessage.timer=setTimeout(()=>box.className='publish-message',3000)}
     function submitSelectedProducts(){if(!selectedPublishedProducts.size){showPublishMessage('请先勾选至少一个产品。','error');return}selectedPublishedProducts.forEach(index=>publishedProducts[index].audit='待审核');const count=selectedPublishedProducts.size;selectedPublishedProducts.clear();renderPublishedProducts();enhancePublishedSelection();showPublishMessage(`已提交${count}个产品进入审核。`,'success')}
     function enhanceRecommendedApplicationCells(){[...$('detailRows').rows].forEach((row,index)=>{const item=productDetails[index],cell=row.cells[4];if(!item||!cell)return;if(!Array.isArray(item.recommendedApplications))item.recommendedApplications=[];const selected=new Set(item.recommendedApplications),options=productRecommendations.filter(app=>!selected.has(app.id)).map(app=>`<option value="${app.id}">${escapeHtml(app.text)}</option>`).join('');cell.innerHTML=`<div class="recommended-app-box"><div class="recommended-app-picker"><select id="recommendSelect${item.id}"><option value="">${productRecommendations.length?'请选择推荐应用':'请新增关联模块'}</option>${options}</select><button onclick="addRecommendedApplication(${item.id})" ${productRecommendations.length?'':'disabled'}>新增</button></div><div class="recommended-app-tags">${item.recommendedApplications.length?item.recommendedApplications.map(appId=>{const app=productRecommendations.find(entry=>entry.id===appId);return app?`<div class="recommended-app-tag">${app.image?`<img src="${app.image}" alt="${escapeHtml(app.text)}">`:''}<span>${escapeHtml(app.text)}</span><button onclick="removeRecommendedApplication(${item.id},${appId})">×</button></div>`:''}).join(''):`<div class="recommended-app-empty">尚未添加推荐应用场景</div>`}</div></div>`})}
@@ -771,10 +847,96 @@
     function resetApplicationDetailSeriesSearch(){applicationDetailSearchMode=false;applicationDetailSearchResults=[];renderApplicationDetails()}
     function addApplicationDetailSeriesResult(index){const row=applicationDetailSearchResults[index],key=applicationDetailContentKey();if(!row)return;if(!applicationDetailSeries[key])applicationDetailSeries[key]=[];const signature=row.join('|||');if(applicationDetailSeries[key].some(item=>item.join('|||')===signature)){showApplicationDetailSeriesMessage('该产品已在当前推荐系列中。',true);return}applicationDetailSeries[key].unshift([...row]);renderApplicationDetails();$('applicationDetailSeriesSearch').value='';showApplicationDetailSeriesMessage('产品已新增到推荐系列首行，请点击“保存表格”。',false)}
     function showApplicationDetailSeriesMessage(text,error){const box=$('applicationDetailSeriesMessage');box.textContent=text;box.className=`application-detail-content-message ${error?'error':'success'}`}
-    async function loadApplicationDetailSeries(){try{const db=await openBannerDB(),saved=await new Promise((resolve,reject)=>{const tx=db.transaction('settings','readonly'),request=tx.objectStore('settings').get('applicationDetailSeries');request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)});db.close();if(saved&&typeof saved==='object'){applicationDetailSeries={...applicationDetailSeries,...saved};renderApplicationDetails()}}catch(error){console.warn('推荐系列读取失败',error)}}
+    async function loadApplicationDetailSeries(){try{const db=await openBannerDB(),saved=await new Promise((resolve,reject)=>{const tx=db.transaction('settings','readonly'),request=tx.objectStore('settings').get('applicationDetailSeries');request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)});db.close();if(saved&&typeof saved==='object'){
+      const previous=saved[mcuSeriesKey];
+      if(Array.isArray(previous)&&isLegacyMcuSample(previous))delete saved[mcuSeriesKey];
+      applicationDetailSeries={...applicationDetailSeries,...saved};
+      renderApplicationDetails()
+    }}catch(error){console.warn('推荐系列读取失败',error)}}
     function wrapApplicationDetailNavigationItems(container,level){if(!container)return;[...container.children].forEach((button,index)=>{if(button.classList.contains('application-detail-nav-add')||button.classList.contains('application-detail-nav-item'))return;const name=button.textContent.trim(),wrapper=document.createElement('span'),deleteButton=document.createElement('button');wrapper.className='application-detail-nav-item';button.classList.add('application-detail-nav-select');button.before(wrapper);wrapper.appendChild(button);deleteButton.type='button';deleteButton.className='application-detail-nav-delete';deleteButton.textContent='×';deleteButton.title=`删除${name}`;deleteButton.setAttribute('aria-label',`删除${name}`);deleteButton.onclick=event=>{event.stopPropagation();openApplicationDetailDeleteModal(level,index,name)};wrapper.appendChild(deleteButton)})}
     function enhanceApplicationDetailNavigation(){const primary=$('applicationDetailTabs'),secondary=$('applicationDetailSecondaryTabs'),tertiary=$('applicationDetailTertiaryTabs'),seriesActions=document.querySelector('.application-detail-series-head-actions');wrapApplicationDetailNavigationItems(primary,1);wrapApplicationDetailNavigationItems(secondary,2);wrapApplicationDetailNavigationItems(tertiary,3);if(primary&&!primary.querySelector('.application-detail-nav-add'))primary.insertAdjacentHTML('beforeend','<button class="application-detail-nav-add" onclick="openApplicationDetailNavModal(1)">＋ 新增一级</button>');if(secondary&&!secondary.querySelector('.application-detail-nav-add'))secondary.insertAdjacentHTML('beforeend','<button class="application-detail-nav-add" onclick="openApplicationDetailNavModal(2)">＋ 新增二级</button>');if(tertiary){tertiary.style.display='flex';if(!tertiary.querySelector('.application-detail-nav-add'))tertiary.insertAdjacentHTML('beforeend','<button class="application-detail-nav-add" onclick="openApplicationDetailNavModal(3)">＋ 新增三级</button>')}if(seriesActions&&!$('addApplicationDetailSeriesRowBtn'))seriesActions.insertAdjacentHTML('afterbegin','<button class="application-detail-series-new-row" id="addApplicationDetailSeriesRowBtn" onclick="addApplicationDetailSeriesRow()">＋ 新增一行</button>')}
-    const renderApplicationDetailsBase=renderApplicationDetails;renderApplicationDetails=function(){renderApplicationDetailsBase();enhanceApplicationDetailNavigation()};
+    const primaryTagDrafts=new Map();
+    const primaryTagKey=name=>'applicationDetailTags:'+name;
+    function primaryTagStatus(message,state=''){
+      const status=$('applicationPrimaryTagsStatus');
+      status.dataset.state=state;
+      status.textContent=message;
+    }
+    function renderPrimaryTags(){
+      const name=applicationDetailModules[applicationDetailSheet],input=$('applicationPrimaryTags');
+      if(input.dataset.application===name)return;
+      input.dataset.application=name;
+      if(primaryTagDrafts.has(name)){
+        input.value=primaryTagDrafts.get(name);
+        primaryTagStatus('标签尚未保存','draft');
+        return;
+      }
+      try{
+        input.value=localStorage.getItem(primaryTagKey(name))||'';
+        primaryTagStatus('');
+      }catch{
+        input.value='';
+        primaryTagStatus('无法读取已保存的标签，请检查浏览器存储设置。','error');
+      }
+    }
+    function editPrimaryTags(value){
+      primaryTagDrafts.set(applicationDetailModules[applicationDetailSheet],value);
+      primaryTagStatus('标签尚未保存','draft');
+    }
+    function savePrimaryTags(event){
+      event.preventDefault();
+      const name=applicationDetailModules[applicationDetailSheet],input=$('applicationPrimaryTags');
+      const value=input.value.trim();
+      try{
+        if(value)localStorage.setItem(primaryTagKey(name),value);
+        else localStorage.removeItem(primaryTagKey(name));
+        primaryTagDrafts.delete(name);
+        input.value=value;
+        primaryTagStatus(value?'标签已保存':'标签已清空');
+      }catch{
+        primaryTagStatus('保存失败，请检查浏览器存储设置后重试。','error');
+      }
+    }
+    function removePrimaryTags(name){
+      primaryTagDrafts.delete(name);
+      try{localStorage.removeItem(primaryTagKey(name))}catch(error){console.warn('应用标签清理失败',error)}
+    }
+    const renderApplicationDetailsBase=renderApplicationDetails;
+    renderApplicationDetails=function(){
+      renderApplicationDetailsBase();
+      enhanceApplicationDetailNavigation();
+      renderPrimaryTags();
+      renderApplicationRelated();
+    };
+    function boundApplicationPaths(value){
+      return String(value||'').split(/[；;]/).map(path=>path.trim().split(' / ')).filter(parts=>parts.length===3&&parts.every(Boolean));
+    }
+    function renderApplicationRelated(){
+      const list=$('applicationRelatedList');
+      const primary=applicationDetailModules[applicationDetailSheet];
+      const secondary=applicationDetailSecondaryModules[applicationDetailSheet]?.[applicationDetailSecondary];
+      const tertiary=applicationDetailTertiaryModules[applicationDetailSheet]?.[secondary]?.[applicationDetailTertiary];
+      const matches=[];
+      if(tertiary){
+        for(const [items,faq] of [[newsArticles,false],[faqItems,true]]){
+          items.forEach((item,index)=>{
+            if(boundApplicationPaths(item.application).some(([a,b,c])=>a===primary&&b===secondary&&c===tertiary)){
+              matches.push({item,index,faq});
+            }
+          });
+        }
+      }
+      matches.sort((a,b)=>String(b.item.date||'').localeCompare(String(a.item.date||'')));
+      $('applicationRelatedCount').textContent='共 '+matches.length+' 条';
+      list.innerHTML=matches.map(({item,index,faq})=>{
+        const type=faq?'FAQ':item.contentType||'技术文章';
+        const draft=item.status==='draft'?'<b class="draft">草稿</b>':'';
+        return `<button type="button" onclick="${faq?'previewFaq':'previewArticle'}(${index})" title="预览">
+          <span><small><b class="${faq?'faq':''}">${escapeHtml(type)}</b>${escapeHtml(item.date||'')}${draft}</small>
+          <strong>${escapeHtml(item.title||'未命名')}</strong></span><span class="preview-arrow" aria-hidden="true">→</span>
+        </button>`;
+      }).join('')||'<p>'+(tertiary?'暂无关联内容。请在文章或 FAQ 的「应用领域」中勾选此三级应用。':'请选择三级应用查看关联内容。')+'</p>';
+    }
     async function persistApplicationDetailNavigation(){const db=await openBannerDB();await new Promise((resolve,reject)=>{const tx=db.transaction('settings','readwrite');tx.objectStore('settings').put({modules:applicationDetailModules,secondary:applicationDetailSecondaryModules,tertiary:applicationDetailTertiaryModules},'applicationDetailNavigation');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close()}
     async function addApplicationDetailNavigation(level){const labels={1:'一级切换栏',2:'二级切换栏',3:'三级切换栏'},name=prompt(`请输入新的${labels[level]}名称`,'')?.trim();if(!name)return;if(level===1){if(applicationDetailModules.includes(name)){alert('该一级切换栏已存在。');return}applicationDetailModules.push(name);applicationDetailSecondaryModules.push([]);applicationDetailTertiaryModules.push({});applicationDetailImages.push({name,image:'',fileName:''});applicationDetailSheet=applicationDetailModules.length-1;applicationDetailSecondary=0;applicationDetailTertiary=0}else if(level===2){const list=applicationDetailSecondaryModules[applicationDetailSheet];if(list.includes(name)){alert('当前一级栏目中已存在该二级切换栏。');return}list.push(name);applicationDetailTertiaryModules[applicationDetailSheet]??={};applicationDetailTertiaryModules[applicationDetailSheet][name]=[];applicationDetailSecondary=list.length-1;applicationDetailTertiary=0}else{const secondaryName=applicationDetailSecondaryModules[applicationDetailSheet]?.[applicationDetailSecondary];if(!secondaryName){alert('请先新增并选择一个二级切换栏。');return}applicationDetailTertiaryModules[applicationDetailSheet]??={};const list=applicationDetailTertiaryModules[applicationDetailSheet][secondaryName]??=[];if(list.includes(name)){alert('当前二级栏目中已存在该三级切换栏。');return}list.push(name);applicationDetailTertiaryModules[applicationDetailSheet][secondaryName]=list;applicationDetailTertiary=list.length-1}applicationDetailSearchMode=false;await persistApplicationDetailNavigation();renderApplicationDetails()}
     let pendingApplicationDetailNavLevel=1;
@@ -786,7 +948,7 @@
     function closeApplicationDetailDeleteModal(){$('applicationDetailDeleteModal').classList.remove('show');document.body.style.overflow='';pendingApplicationDetailDelete=null}
     function removeApplicationDetailDataByPrefix(prefix){const matches=key=>prefix.endsWith('|||')?key.startsWith(prefix):key===prefix;Object.keys(applicationDetailContents).forEach(key=>{if(matches(key))delete applicationDetailContents[key]});Object.keys(applicationDetailSeries).forEach(key=>{if(matches(key))delete applicationDetailSeries[key]})}
     async function persistApplicationDetailDeletion(){const db=await openBannerDB();await new Promise((resolve,reject)=>{const tx=db.transaction('settings','readwrite'),store=tx.objectStore('settings');store.put({modules:applicationDetailModules,secondary:applicationDetailSecondaryModules,tertiary:applicationDetailTertiaryModules},'applicationDetailNavigation');store.put(applicationDetailContents,'applicationDetailContents');store.put(applicationDetailSeries,'applicationDetailSeries');store.put(applicationDetailImages,'applicationDetailImages');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close()}
-    async function confirmApplicationDetailDelete(){if(!pendingApplicationDetailDelete)return;const {level,index,name}=pendingApplicationDetailDelete,message=$('applicationDetailDeleteMessage'),button=$('applicationDetailDeleteConfirm');if(level===1&&applicationDetailModules.length<=1){message.textContent='至少需要保留一个一级切换栏。';return}const snapshot={modules:[...applicationDetailModules],secondary:applicationDetailSecondaryModules.map(list=>[...list]),tertiary:applicationDetailTertiaryModules.map(group=>Object.fromEntries(Object.entries(group||{}).map(([key,list])=>[key,[...list]]))),images:applicationDetailImages.map(item=>({...item})),contents:{...applicationDetailContents},series:Object.fromEntries(Object.entries(applicationDetailSeries).map(([key,rows])=>[key,rows.map(row=>[...row])]))},oldSheet=applicationDetailSheet,oldSecondary=applicationDetailSecondary,oldTertiary=applicationDetailTertiary;button.disabled=true;button.textContent='删除中…';try{if(level===1){removeApplicationDetailDataByPrefix(`${name}|||`);applicationDetailModules.splice(index,1);applicationDetailSecondaryModules.splice(index,1);applicationDetailTertiaryModules.splice(index,1);applicationDetailImages.splice(index,1);applicationDetailSheet=index<oldSheet?oldSheet-1:index===oldSheet?Math.min(index,applicationDetailModules.length-1):oldSheet;applicationDetailSecondary=0;applicationDetailTertiary=0}else if(level===2){const moduleName=applicationDetailModules[applicationDetailSheet],list=applicationDetailSecondaryModules[applicationDetailSheet]||[];removeApplicationDetailDataByPrefix(`${moduleName}|||${name}|||`);list.splice(index,1);delete (applicationDetailTertiaryModules[applicationDetailSheet]||{})[name];applicationDetailSecondary=index<oldSecondary?oldSecondary-1:index===oldSecondary?Math.min(index,Math.max(0,list.length-1)):oldSecondary;applicationDetailTertiary=0}else{const moduleName=applicationDetailModules[applicationDetailSheet],secondaryName=applicationDetailSecondaryModules[applicationDetailSheet]?.[applicationDetailSecondary],list=applicationDetailTertiaryModules[applicationDetailSheet]?.[secondaryName]||[];removeApplicationDetailDataByPrefix(`${moduleName}|||${secondaryName}|||${name}`);list.splice(index,1);applicationDetailTertiary=index<oldTertiary?oldTertiary-1:index===oldTertiary?Math.min(index,Math.max(0,list.length-1)):oldTertiary}applicationDetailSearchMode=false;await persistApplicationDetailDeletion();closeApplicationDetailDeleteModal();renderApplicationDetails()}catch(error){applicationDetailModules=snapshot.modules;applicationDetailSecondaryModules=snapshot.secondary;applicationDetailTertiaryModules=snapshot.tertiary;applicationDetailImages=snapshot.images;applicationDetailContents=snapshot.contents;applicationDetailSeries=snapshot.series;applicationDetailSheet=oldSheet;applicationDetailSecondary=oldSecondary;applicationDetailTertiary=oldTertiary;message.textContent='删除失败，请重试。'}finally{button.disabled=false;button.textContent='确认删除'}}
+    async function confirmApplicationDetailDelete(){if(!pendingApplicationDetailDelete)return;const {level,index,name}=pendingApplicationDetailDelete,message=$('applicationDetailDeleteMessage'),button=$('applicationDetailDeleteConfirm');if(level===1&&applicationDetailModules.length<=1){message.textContent='至少需要保留一个一级切换栏。';return}const snapshot={modules:[...applicationDetailModules],secondary:applicationDetailSecondaryModules.map(list=>[...list]),tertiary:applicationDetailTertiaryModules.map(group=>Object.fromEntries(Object.entries(group||{}).map(([key,list])=>[key,[...list]]))),images:applicationDetailImages.map(item=>({...item})),contents:{...applicationDetailContents},series:Object.fromEntries(Object.entries(applicationDetailSeries).map(([key,rows])=>[key,rows.map(row=>[...row])]))},oldSheet=applicationDetailSheet,oldSecondary=applicationDetailSecondary,oldTertiary=applicationDetailTertiary;button.disabled=true;button.textContent='删除中…';try{if(level===1){removeApplicationDetailDataByPrefix(`${name}|||`);applicationDetailModules.splice(index,1);applicationDetailSecondaryModules.splice(index,1);applicationDetailTertiaryModules.splice(index,1);applicationDetailImages.splice(index,1);applicationDetailSheet=index<oldSheet?oldSheet-1:index===oldSheet?Math.min(index,applicationDetailModules.length-1):oldSheet;applicationDetailSecondary=0;applicationDetailTertiary=0}else if(level===2){const moduleName=applicationDetailModules[applicationDetailSheet],list=applicationDetailSecondaryModules[applicationDetailSheet]||[];removeApplicationDetailDataByPrefix(`${moduleName}|||${name}|||`);list.splice(index,1);delete (applicationDetailTertiaryModules[applicationDetailSheet]||{})[name];applicationDetailSecondary=index<oldSecondary?oldSecondary-1:index===oldSecondary?Math.min(index,Math.max(0,list.length-1)):oldSecondary;applicationDetailTertiary=0}else{const moduleName=applicationDetailModules[applicationDetailSheet],secondaryName=applicationDetailSecondaryModules[applicationDetailSheet]?.[applicationDetailSecondary],list=applicationDetailTertiaryModules[applicationDetailSheet]?.[secondaryName]||[];removeApplicationDetailDataByPrefix(`${moduleName}|||${secondaryName}|||${name}`);list.splice(index,1);applicationDetailTertiary=index<oldTertiary?oldTertiary-1:index===oldTertiary?Math.min(index,Math.max(0,list.length-1)):oldTertiary}applicationDetailSearchMode=false;await persistApplicationDetailDeletion();if(level===1)removePrimaryTags(name);closeApplicationDetailDeleteModal();renderApplicationDetails()}catch(error){applicationDetailModules=snapshot.modules;applicationDetailSecondaryModules=snapshot.secondary;applicationDetailTertiaryModules=snapshot.tertiary;applicationDetailImages=snapshot.images;applicationDetailContents=snapshot.contents;applicationDetailSeries=snapshot.series;applicationDetailSheet=oldSheet;applicationDetailSecondary=oldSecondary;applicationDetailTertiary=oldTertiary;message.textContent='删除失败，请重试。'}finally{button.disabled=false;button.textContent='确认删除'}}
     async function loadApplicationDetailNavigation(){try{const db=await openBannerDB(),saved=await new Promise((resolve,reject)=>{const tx=db.transaction('settings','readonly'),request=tx.objectStore('settings').get('applicationDetailNavigation');request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)});db.close();if(saved&&Array.isArray(saved.modules)&&Array.isArray(saved.secondary)&&Array.isArray(saved.tertiary)){applicationDetailModules=saved.modules;applicationDetailSecondaryModules=saved.secondary;applicationDetailTertiaryModules=saved.tertiary;applicationDetailImages=applicationDetailModules.map((name,index)=>applicationDetailImages[index]?{...applicationDetailImages[index],name}:{name,image:'',fileName:''});applicationDetailSheet=Math.min(applicationDetailSheet,applicationDetailModules.length-1);applicationDetailSecondary=0;applicationDetailTertiary=0}}catch(error){console.warn('应用详情切换栏读取失败',error)}renderApplicationDetails()}
     function addApplicationDetailSeriesRow(){const key=applicationDetailContentKey();if(!applicationDetailSeries[key])applicationDetailSeries[key]=[];applicationDetailSeries[key].unshift(['','','','','','','','']);applicationDetailSearchMode=false;renderApplicationDetails();showApplicationDetailSeriesMessage('已新增空白行，请填写后点击“保存表格”。',false)}
     async function saveApplicationDetailSeries(){const button=$('saveApplicationDetailSeriesBtn'),oldText=button.textContent;button.disabled=true;button.textContent='保存中…';try{const db=await openBannerDB();await new Promise((resolve,reject)=>{const tx=db.transaction('settings','readwrite');tx.objectStore('settings').put(applicationDetailSeries,'applicationDetailSeries');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close();button.textContent='✓ 已保存';showApplicationDetailSeriesMessage('保存成功，正在刷新页面…',false);setTimeout(()=>window.location.reload(),500)}catch(error){button.textContent=oldText;showApplicationDetailSeriesMessage('保存失败，请重试。',true);button.disabled=false}}
@@ -1010,13 +1172,15 @@
     ];
     const newsArticles=[
       {title:'永铭电容亮相上海电子展：面向AI服务器的电容解决方案',status:'published',date:'2026-08-11',views:3682},
-      {title:'汽车级电容与国产替代：永铭展示重点领域电容解决方案',status:'published',date:'2026-08-08',views:2956},
-      {title:'发动机舱高温振动环境下，车规电容如何保持长期稳定',status:'published',date:'2026-08-06',views:2418},
+      {title:'电机控制器 MCU 电源设计指南（示例）',productSeries:'VHT',contentType:'设计指南',application:mcuSeriesKey.split('|||').join(' / '),status:'published',date:'2026-08-08',views:2956},
+      {title:'电机控制器 MCU 的电容滤波方案（示例）',productSeries:'VHU',contentType:'技术文章',application:mcuSeriesKey.split('|||').join(' / '),status:'published',date:'2026-08-06',views:2418},
       {title:'永铭电子关于保障电容供应链稳定的公开声明',status:'published',date:'2026-08-06',views:1865},
       {title:'小体积中的稳定表现：永铭电容赋能高速电吹风',status:'published',date:'2026-08-01',views:1539},
       {title:'关节电机的“心脏”：电容如何承受瞬时过载',status:'draft',date:'2026-07-31',views:0}
     ];let newsStatusFilter='all';
-    function renderNewsArticles(keyword=''){const rows=$('newsRows');if(!rows)return;const text=String(keyword).trim().toLowerCase(),items=newsArticles.map((item,index)=>({...item,index})).filter(item=>(newsStatusFilter==='all'||item.status===newsStatusFilter)&&(!text||item.title.toLowerCase().includes(text)));rows.innerHTML=items.map(item=>`<tr><td><input type="checkbox"></td><td><span class="news-title">${escapeHtml(item.title)}</span></td><td><span class="news-status ${item.status}">${item.status==='published'?'已发布':'草稿'}</span></td><td>${Number(item.views||0).toLocaleString('zh-CN')}</td><td>${item.date}</td><td><div class="news-actions"><button onclick="editArticle(${item.index})">编辑</button><button onclick="previewArticle(${item.index})">预览</button><button class="danger" onclick="trashNewsArticle(${item.index})">删除</button></div></td></tr>`).join('')||'<tr><td colspan="6" style="text-align:center;padding:35px">没有找到相关文章</td></tr>'}
+    function renderNewsArticles(keyword=''){
+      renderApplicationRelated();
+      const rows=$('newsRows');if(!rows)return;const text=String(keyword).trim().toLowerCase(),items=newsArticles.map((item,index)=>({...item,index})).filter(item=>(newsStatusFilter==='all'||item.status===newsStatusFilter)&&(!text||item.title.toLowerCase().includes(text)));rows.innerHTML=items.map(item=>`<tr><td><input type="checkbox"></td><td><span class="news-title">${escapeHtml(item.title)}</span></td><td><span class="news-status ${item.status}">${item.status==='published'?'已发布':'草稿'}</span></td><td>${Number(item.views||0).toLocaleString('zh-CN')}</td><td>${item.date}</td><td><div class="news-actions"><button onclick="editArticle(${item.index})">编辑</button><button onclick="previewArticle(${item.index})">预览</button><button class="danger" onclick="trashNewsArticle(${item.index})">删除</button></div></td></tr>`).join('')||'<tr><td colspan="6" style="text-align:center;padding:35px">没有找到相关文章</td></tr>'}
     function filterNewsStatus(status,button){newsStatusFilter=status;document.querySelectorAll('.news-tabs button').forEach(item=>item.classList.remove('active'));button.classList.add('active');renderNewsArticles($('newsSearchInput').value)}
     function searchNews(){renderNewsArticles($('newsSearchInput').value)}
     let articleAnalysisRange=7;
@@ -1025,7 +1189,7 @@
     function switchFaqSubmodule(index,button){document.querySelectorAll('.faq-subtabs button').forEach(item=>item.classList.remove('active'));button.classList.add('active');const panel=$('faqManager')?.querySelector('.faq-panel');if(panel)panel.classList.toggle('faq-analysis-active',index===1);$('faqPublishing').style.display=index===0?'block':'none';$('faqAnalysis').style.display=index===1?'block':'none';sessionStorage.setItem('faqSubmodule',String(index));if(index===1)setTimeout(()=>renderFaqAnalysis(7),30)}
     function restoreFaqSubmodule(){const index=Number(sessionStorage.getItem('faqSubmodule'))||0,buttons=document.querySelectorAll('.faq-subtabs button');if(buttons[index])switchFaqSubmodule(index,buttons[index])}
     function buildFaqAnalysis(){const source=$('newsAnalysis'),target=$('faqAnalysis');if(!source||!target)return;let html=source.innerHTML;const replacements=[['总文章数','FAQ 文章总数'],['统计文章发布、阅读和用户访问表现','统计FAQ文章发布、阅读和用户访问表现'],['文章流量明细','FAQ 文章流量明细'],['每篇文章','每篇FAQ文章'],['文章标题','FAQ 文章标题'],['统计文章：','统计FAQ文章：'],['文章访问量','FAQ文章访问量'],['articleAnalysisCanvas','faqAnalysisCanvas'],['analysisArticleCount','faqAnalysisCount'],['analysisTotalPv','faqAnalysisPv'],['analysisTotalUv','faqAnalysisUv'],['analysisChartTitle','faqAnalysisChartTitle'],['articleFlowCount','faqFlowCount'],['articleFlowPv','faqFlowPv'],['articleFlowIp','faqFlowIp'],['articleFlowRows','faqFlowRows'],['trafficRegionSubtitle','faqRegionSubtitle'],['trafficRegionRows','faqRegionRows'],['setArticleAnalysisRange','setFaqAnalysisRange'],['switchArticleFlowRange','switchFaqFlowRange'],['switchTrafficRange','switchFaqTrafficRange'],['switchTrafficRegion','switchFaqTrafficRegion'],['analysis-range','analysis-range faq-analysis-range'],['article-flow-range','faq-flow-range'],['region-mode-switch','region-mode-switch faq-region-mode']];replacements.forEach(([from,to])=>html=html.split(from).join(to));target.innerHTML=html}
-    const faqItems=[{title:'如何选择适合AI服务器电源的电容器？',status:'published',views:2684,date:'2026-08-12'},{title:'车规级电容需要满足哪些可靠性要求？',status:'published',views:2156,date:'2026-08-10'},{title:'固态电容与液态铝电解电容有什么区别？',status:'published',views:1879,date:'2026-08-08'},{title:'电容 ESR 参数对电路有什么影响？',status:'published',views:1536,date:'2026-08-05'},{title:'如何查询永铭产品规格书和3D模型？',status:'published',views:1218,date:'2026-08-02'},{title:'超级电容在储能系统中的应用注意事项',status:'draft',views:0,date:'2026-07-30'}];let faqStatusFilter='all';
+    const faqItems=[{title:'如何选择适合AI服务器电源的电容器？',status:'published',views:2684,date:'2026-08-12'},{title:'MCU 电源如何选择低 ESR 电容？（示例）',productSeries:'VHR',contentType:'故障与可靠性',application:mcuSeriesKey.split('|||').join(' / '),status:'published',views:2156,date:'2026-08-10'},{title:'固态电容与液态铝电解电容有什么区别？',status:'published',views:1879,date:'2026-08-08'},{title:'电容 ESR 参数对电路有什么影响？',status:'published',views:1536,date:'2026-08-05'},{title:'如何查询永铭产品规格书和3D模型？',status:'published',views:1218,date:'2026-08-02'},{title:'超级电容在储能系统中的应用注意事项',status:'draft',views:0,date:'2026-07-30'}];let faqStatusFilter='all';
     const downloadItems=[{name:'永铭铝电解电容器产品目录',type:'产品目录册',category:'铝电解电容器',package:'贴片型 SMD / 引线型 Radial',pdf:'YMIN-Aluminum-Capacitor-Catalog.pdf'},{name:'高分子固态电容选型手册',type:'选型手册',category:'高分子固态铝电解电容器',package:'贴片型 SMD',pdf:'YMIN-Polymer-Capacitor-Guide.pdf'},{name:'超级电容器综合目录',type:'综合目录册',category:'双电层超级电容器',package:'牛角型 Snap-in / 引线型',pdf:'YMIN-Supercapacitor-Catalog.pdf'},{name:'车规级电容应用技术资料',type:'应用手册',category:'混合型铝电解电容器',package:'贴片型 SMD',pdf:'YMIN-Automotive-Application.pdf'}];
     function renderDownloadItems(){const rows=$('downloadRows');if(!rows)return;rows.innerHTML=downloadItems.map((item,index)=>`<tr><td><input class="download-row-check" type="checkbox" data-index="${index}" onchange="updateDownloadSelection()"></td><td><span class="download-name">${escapeHtml(item.name)}</span></td><td><div class="download-cover">${item.image?`<img src="${item.image}" alt="资料图片">`:'暂无图片'}</div></td><td><span class="download-type">${escapeHtml(item.type)}</span></td><td>${escapeHtml(item.category)}</td><td>${escapeHtml(item.package)}</td><td><a class="download-pdf" href="${item.data||'#'}" ${item.data?`download="${escapeHtml(item.pdf)}"`:'onclick="event.preventDefault()"'}>▣ ${escapeHtml(item.pdf)}</a></td><td><div class="download-operations"><button onclick="editDownloadItem(${index})">编辑</button><button class="danger" onclick="deleteDownloadItem(${index})">删除</button></div></td></tr>`).join('');updateDownloadSelection()}
     let editingDownloadIndex=null,pendingDownloadPdf=null;
@@ -1061,10 +1225,12 @@
     function toggleAllCompliance(checked){document.querySelectorAll('.compliance-row-check').forEach(item=>item.checked=checked);updateComplianceSelection()}
     async function deleteSelectedCompliance(){const indexes=Array.from(document.querySelectorAll('.compliance-row-check:checked')).map(item=>Number(item.dataset.index)).sort((a,b)=>b-a);if(!indexes.length)return;if(!confirm(`确定删除选中的 ${indexes.length} 条合规证书吗？`))return;indexes.forEach(index=>complianceItems.splice(index,1));await persistComplianceItems();renderComplianceItems()}
     async function loadComplianceItems(){try{const db=await openBannerDB(),saved=await new Promise((resolve,reject)=>{const tx=db.transaction('settings','readonly'),request=tx.objectStore('settings').get('complianceItems');request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)});db.close();if(Array.isArray(saved)&&saved.length){complianceItems.splice(0,complianceItems.length,...saved);renderComplianceItems()}}catch(error){console.warn('合规证书读取失败',error)}}
-    function renderFaqItems(keyword=''){const rows=$('faqRows');if(!rows)return;const text=String(keyword).trim().toLowerCase(),items=faqItems.map((item,index)=>({...item,index})).filter(item=>(faqStatusFilter==='all'||item.status===faqStatusFilter)&&(!text||item.title.toLowerCase().includes(text)));rows.innerHTML=items.map(item=>`<tr><td><input class="faq-row-check" type="checkbox" data-index="${item.index}" onchange="updateFaqSelection()"></td><td><span class="news-title">${escapeHtml(item.title)}</span></td><td><span class="news-status ${item.status}">${item.status==='published'?'已发布':'草稿'}</span></td><td>${Number(item.views||0).toLocaleString('zh-CN')}</td><td>${item.date}</td><td><div class="news-actions"><button onclick="editFaq(${item.index})">编辑</button><button onclick="previewFaq(${item.index})">预览</button><button class="danger" onclick="deleteFaq(${item.index})">删除</button></div></td></tr>`).join('')||'<tr><td colspan="6" style="text-align:center;padding:35px">没有找到相关FAQ</td></tr>';updateFaqSelection()}
+    function renderFaqItems(keyword=''){
+      renderApplicationRelated();
+      const rows=$('faqRows');if(!rows)return;const text=String(keyword).trim().toLowerCase(),items=faqItems.map((item,index)=>({...item,index})).filter(item=>(faqStatusFilter==='all'||item.status===faqStatusFilter)&&(!text||item.title.toLowerCase().includes(text)));rows.innerHTML=items.map(item=>`<tr><td><input class="faq-row-check" type="checkbox" data-index="${item.index}" onchange="updateFaqSelection()"></td><td><span class="news-title">${escapeHtml(item.title)}</span></td><td><span class="news-status ${item.status}">${item.status==='published'?'已发布':'草稿'}</span></td><td>${Number(item.views||0).toLocaleString('zh-CN')}</td><td>${item.date}</td><td><div class="news-actions"><button onclick="editFaq(${item.index})">编辑</button><button onclick="previewFaq(${item.index})">预览</button><button class="danger" onclick="deleteFaq(${item.index})">删除</button></div></td></tr>`).join('')||'<tr><td colspan="6" style="text-align:center;padding:35px">没有找到相关FAQ</td></tr>';updateFaqSelection()}
     function filterFaqStatus(status,button){faqStatusFilter=status;document.querySelectorAll('.faq-status-tabs button').forEach(item=>item.classList.remove('active'));button.classList.add('active');renderFaqItems($('faqSearchInput').value)}
     function searchFaq(){renderFaqItems($('faqSearchInput').value)}
-    function configureFaqForm(){const type=$('articleContentType'),typeLabel=type?.previousElementSibling,application=$('articleApplication'),applicationLabel=application?.previousElementSibling,productField=$('articleProductSeries')?.closest('.article-field'),coverField=$('articleCoverInput')?.closest('.article-field'),relatedTitleField=$('faqRelatedArticleTitle')?.closest('.article-field'),relatedLinkField=$('faqRelatedArticleLink')?.closest('.article-field');if(typeLabel)typeLabel.textContent='问题类型';if(type)type.innerHTML='<option value="全部">全部</option><option value="故障与可靠性">故障与可靠性</option><option value="认证与供应">认证与供应</option><option value="安装与工艺">安装与工艺</option><option value="参数与性能">参数与性能</option><option value="选型与替代">选型与替代</option><option value="应用设计">应用设计</option>';if(applicationLabel)applicationLabel.textContent='应用领域';if(application)application.innerHTML='<option value="全部应用">全部应用</option><option>汽车电子</option><option>AI服务器与数据中心</option><option>仪器仪表</option><option>新型电机驱动</option><option>第三代半导体电源（GaN&amp;SiC）</option><option>机器人</option><option>无人机</option><option>光储充（光伏储能充电）</option><option>消费类电子</option>';if(productField)productField.style.cssText='grid-column:1;grid-row:4';if(relatedTitleField)relatedTitleField.style.cssText='display:block;grid-column:1;grid-row:5';if(relatedLinkField)relatedLinkField.style.cssText='display:block;grid-column:1;grid-row:6';if(coverField)coverField.style.cssText='grid-column:2;grid-row:4 / span 3'}
+    function configureFaqForm(){const type=$('articleContentType'),typeLabel=type?.previousElementSibling,application=$('articleApplication'),applicationLabel=application?.previousElementSibling,productField=$('articleProductSeries')?.closest('.article-field'),coverField=$('articleCoverInput')?.closest('.article-field'),relatedTitleField=$('faqRelatedArticleTitle')?.closest('.article-field'),relatedLinkField=$('faqRelatedArticleLink')?.closest('.article-field');if(typeLabel)typeLabel.textContent='问题类型';if(type)type.innerHTML='<option value="全部">全部</option><option value="故障与可靠性">故障与可靠性</option><option value="认证与供应">认证与供应</option><option value="安装与工艺">安装与工艺</option><option value="参数与性能">参数与性能</option><option value="选型与替代">选型与替代</option><option value="应用设计">应用设计</option>';if(applicationLabel)applicationLabel.textContent='应用领域';if(application)application.innerHTML='<option value="全部应用">全部应用</option><option>汽车电子</option><option>AI服务器与数据中心</option><option>仪器仪表</option><option>新型电机驱动</option><option>第三代半导体电源（GaN&amp;SiC）</option><option>机器人</option><option>无人机</option><option>光储充（光伏储能充电）</option><option>消费类电子</option>';if(productField)productField.style.cssText='grid-column:1;grid-row:5';if(relatedTitleField)relatedTitleField.style.cssText='display:block;grid-column:1;grid-row:6';if(relatedLinkField)relatedLinkField.style.cssText='display:block;grid-column:1;grid-row:7';if(coverField)coverField.style.cssText='grid-column:2;grid-row:5 / span 3'}
     let editingFaqIndex=null;
     function openFaqModal(){openArticleModal();articleFormMode='faq';editingFaqIndex=null;configureFaqForm();$('articleModal').querySelector('.article-dialog-head h3').textContent='FAQ 发布';$('articleModal').querySelector('.article-dialog-head p').textContent='填写FAQ信息并编辑解答内容';$('articleSubmitBtn').textContent='FAQ 发布'}
     function editFaq(index){const item=faqItems[index];if(!item)return;openFaqModal();editingFaqIndex=index;articleCoverData=item.cover||'';$('articleTitle').value=item.title||'';$('articleSummary').value=item.summary||'';$('articleKeywords').value=item.keywords||'';$('articleContentType').value=item.contentType||'全部';$('articleApplication').value=item.application||'全部应用';$('articleProductSeries').value=item.productSeries||'';$('faqRelatedArticleTitle').value=item.relatedArticleTitle||'';$('faqRelatedArticleLink').value=item.relatedArticleLink||'';$('articleEditor').innerHTML=item.content||`<p>${escapeHtml(item.summary||'')}</p>`;renderArticleCover();$('articleModal').querySelector('.article-dialog-head h3').textContent='编辑 FAQ';$('articleSubmitBtn').textContent='保存修改'}
@@ -1074,7 +1240,7 @@
     function updateFaqSelection(){const checks=Array.from(document.querySelectorAll('.faq-row-check')),selected=checks.filter(item=>item.checked).length,all=$('faqSelectAll');if(all){all.checked=checks.length>0&&selected===checks.length;all.indeterminate=selected>0&&selected<checks.length}}
     function toggleAllFaq(checked){document.querySelectorAll('.faq-row-check').forEach(item=>item.checked=checked);updateFaqSelection()}
     async function applyFaqBatch(){const action=$('faqBatchAction').value,indexes=Array.from(document.querySelectorAll('.faq-row-check:checked')).map(item=>Number(item.dataset.index)).sort((a,b)=>b-a);if(!indexes.length){alert('请先选择需要操作的 FAQ。');return}if(action==='publish'){indexes.forEach(index=>faqItems[index].status='published')}else if(action==='delete'){if(!confirm(`确定批量删除选中的 ${indexes.length} 条 FAQ 吗？`))return;indexes.forEach(index=>faqItems.splice(index,1))}else{alert('请选择批量操作。');return}await persistFaqItems();renderFaqItems($('faqSearchInput').value)}
-    async function loadFaqItems(){try{const db=await openBannerDB(),saved=await new Promise((resolve,reject)=>{const tx=db.transaction('settings','readonly'),request=tx.objectStore('settings').get('faqItems');request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)});db.close();if(Array.isArray(saved)&&saved.length){faqItems.splice(0,faqItems.length,...saved);renderFaqItems()}}catch(error){console.warn('FAQ数据读取失败',error)}}
+    async function loadFaqItems(){try{const db=await openBannerDB(),saved=await new Promise((resolve,reject)=>{const tx=db.transaction('settings','readonly'),request=tx.objectStore('settings').get('faqItems');request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)});db.close();if(Array.isArray(saved)){faqItems.splice(0,faqItems.length,...saved);renderFaqItems()}}catch(error){console.warn('FAQ数据读取失败',error)}}
     function setArticleAnalysisRange(days,button){articleAnalysisRange=days;document.querySelectorAll('.analysis-range button').forEach(item=>item.classList.remove('active'));button.classList.add('active');renderArticleAnalysis()}
     const trafficRegionData={cn:[['上海',24.6],['广东',19.2],['江苏',15.5],['浙江',11.8],['北京',9.6]],global:[['美国',24.5],['俄罗斯',13.8],['印度',12.6],['德国',9.4],['韩国',7.8],['日本',6.5],['英国',5.9]]};
     function renderTrafficRegions(mode){const rows=$('trafficRegionRows'),subtitle=$('trafficRegionSubtitle');if(!rows)return;const data=trafficRegionData[mode],max=Math.max(...data.map(item=>item[1]));if(subtitle)subtitle.textContent=mode==='cn'?'访客数量排名前五地区':'访客数量排名前七国家';rows.innerHTML=data.map(([name,value])=>`<div class="region-row"><span>${name}</span><div class="region-row-track"><i style="width:${value/max*100}%"></i></div><strong>${value.toFixed(1)}%</strong></div>`).join('')}
@@ -1098,7 +1264,7 @@
     let editingArticleIndex=null,articleCoverData='',articleFormMode='article';
     function renderArticleCover(){const image=$('articleCoverPreview'),text=$('articleCoverText');if(!image)return;if(articleCoverData){image.src=articleCoverData;image.style.display='block';text.style.display='none'}else{image.removeAttribute('src');image.style.display='none';text.style.display='block'}}
     function setArticleCover(input){const file=input.files&&input.files[0];if(!file)return;if(!['image/jpeg','image/png'].includes(file.type)){alert('请上传 JPG 或 PNG 格式封面图。');input.value='';return}const reader=new FileReader();reader.onload=()=>{articleCoverData=reader.result;renderArticleCover()};reader.readAsDataURL(file)}
-    function configureArticleForm(){const type=$('articleContentType'),typeLabel=type?.previousElementSibling,application=$('articleApplication'),applicationLabel=application?.previousElementSibling,productField=$('articleProductSeries')?.closest('.article-field'),coverField=$('articleCoverInput')?.closest('.article-field'),relatedTitleField=$('faqRelatedArticleTitle')?.closest('.article-field'),relatedLinkField=$('faqRelatedArticleLink')?.closest('.article-field');if(typeLabel)typeLabel.textContent='文章类型';if(type)type.innerHTML='<option>公司新闻</option><option>技术文章</option><option>应用指南</option><option>白皮书</option><option>产品新闻</option>';if(applicationLabel)applicationLabel.textContent='应用领域';if(application)application.innerHTML='<option value="全部应用">全部应用</option><option>汽车电子</option><option>AI服务器与数据中心</option><option>仪器仪表</option><option>新型电机驱动</option><option>第三代半导体电源（GaN&amp;SiC）</option><option>机器人</option><option>无人机</option><option>光储充（光伏储能充电）</option><option>消费类电子</option>';if(productField)productField.style.cssText='';if(coverField)coverField.style.cssText='';if(relatedTitleField)relatedTitleField.style.cssText='display:none';if(relatedLinkField)relatedLinkField.style.cssText='display:none'}
+    function configureArticleForm(){const type=$('articleContentType'),typeLabel=type?.previousElementSibling,application=$('articleApplication'),applicationLabel=application?.previousElementSibling,productField=$('articleProductSeries')?.closest('.article-field'),coverField=$('articleCoverInput')?.closest('.article-field'),relatedTitleField=$('faqRelatedArticleTitle')?.closest('.article-field'),relatedLinkField=$('faqRelatedArticleLink')?.closest('.article-field');if(typeLabel)typeLabel.textContent='文章类型';if(type)type.innerHTML='<option>公司新闻</option><option>技术文章</option><option>应用指南</option><option>设计指南</option><option>白皮书</option><option>产品新闻</option>';if(applicationLabel)applicationLabel.textContent='应用领域';if(application)application.innerHTML='<option value="全部应用">全部应用</option><option>汽车电子</option><option>AI服务器与数据中心</option><option>仪器仪表</option><option>新型电机驱动</option><option>第三代半导体电源（GaN&amp;SiC）</option><option>机器人</option><option>无人机</option><option>光储充（光伏储能充电）</option><option>消费类电子</option>';if(productField)productField.style.cssText='';if(coverField)coverField.style.cssText='';if(relatedTitleField)relatedTitleField.style.cssText='display:none';if(relatedLinkField)relatedLinkField.style.cssText='display:none'}
     function openArticleModal(){articleFormMode='article';configureArticleForm();editingArticleIndex=null;articleCoverData='';['articleTitle','articleSummary','articleKeywords','articleProductSeries','faqRelatedArticleTitle','faqRelatedArticleLink'].forEach(id=>{if($(id))$(id).value=''});$('articleContentType').value='技术文章';$('articleApplication').value='全部应用';$('articleEditor').innerHTML='';$('articleFormMessage').textContent='';renderArticleCover();$('articleModal').querySelector('.article-dialog-head h3').textContent='发布文章';$('articleModal').querySelector('.article-dialog-head p').textContent='填写文章信息并编辑正文内容';$('articleSubmitBtn').textContent='发布文章';$('articleModal').classList.add('show');document.body.style.overflow='hidden';setTimeout(()=>$('articleTitle').focus(),50)}
     function editArticle(index){const item=newsArticles[index];if(!item)return;openArticleModal();editingArticleIndex=index;articleCoverData=item.cover||'';$('articleTitle').value=item.title||'';$('articleSummary').value=item.summary||'';$('articleKeywords').value=item.keywords||'';$('articleContentType').value=item.contentType||'技术文章';$('articleApplication').value=item.application||'全部应用';$('articleProductSeries').value=item.productSeries||'';$('articleEditor').innerHTML=item.content||`<p>${escapeHtml(item.summary||'')}</p>`;renderArticleCover();$('articleModal').querySelector('.article-dialog-head h3').textContent='编辑文章';$('articleSubmitBtn').textContent='保存修改'}
     function previewArticle(index){const item=newsArticles[index];if(!item)return;$('articlePreviewTitle').textContent=item.title;$('articlePreviewDate').textContent=`发布日期：${item.date}　内容类型：${item.contentType||'技术文章'}　应用领域：${item.application||'全部应用'}　产品系列：${item.productSeries||'暂无'}`;$('articlePreviewStatus').textContent=`状态：${item.status==='published'?'已发布':'草稿'}`;const cover=item.cover?`<img class="article-preview-cover" src="${item.cover}" alt="文章封面">`:'';$('articlePreviewContent').innerHTML=cover+(item.content||'<p>该文章暂无正文内容。</p>');$('articlePreviewModal').classList.add('show');document.body.style.overflow='hidden'}
@@ -1107,7 +1273,7 @@
     function articleCommand(command,value=null){$('articleEditor').focus();document.execCommand(command,false,value)}
     function insertArticleImage(input){const file=input.files&&input.files[0];if(!file)return;if(!['image/jpeg','image/png'].includes(file.type)){alert('请上传 JPG 或 PNG 格式图片。');input.value='';return}const reader=new FileReader();reader.onload=()=>{$('articleEditor').focus();document.execCommand('insertImage',false,reader.result)};reader.readAsDataURL(file);input.value=''}
     function insertArticleTable(){const rows=Math.min(10,Math.max(1,Number(prompt('请输入表格行数','3'))||0)),cols=Math.min(8,Math.max(1,Number(prompt('请输入表格列数','3'))||0));if(!rows||!cols)return;let html='<table><tbody>';for(let r=0;r<rows;r++){html+='<tr>';for(let c=0;c<cols;c++)html+=`<td>${r===0?'表头':'内容'}</td>`;html+='</tr>'}html+='</tbody></table><p><br></p>';$('articleEditor').focus();document.execCommand('insertHTML',false,html)}
-    async function publishArticle(){const title=$('articleTitle').value.trim(),summary=$('articleSummary').value.trim(),keywords=$('articleKeywords').value.trim(),contentType=$('articleContentType').value,application=$('articleApplication').value,productSeries=$('articleProductSeries').value.trim(),relatedArticleTitle=$('faqRelatedArticleTitle')?.value.trim()||'',relatedArticleLink=$('faqRelatedArticleLink')?.value.trim()||'',content=$('articleEditor').innerHTML.trim();if(!title||!summary||!keywords||!contentType||!application||!productSeries||!articleCoverData||!$('articleEditor').textContent.trim()){const box=$('articleFormMessage');box.textContent=`请完整填写${articleFormMode==='faq'?'FAQ':'文章'}标题、SEO信息、内容类型、应用领域、产品系列、封面图和内容。`;return}if(articleFormMode==='faq'&&Boolean(relatedArticleTitle)!==Boolean(relatedArticleLink)){$('articleFormMessage').textContent='关联文章标题和关联文章链接需要同时填写。';return}const button=$('articleSubmitBtn');if(articleFormMode==='faq'){const previousFaq=faqItems.map(item=>({...item})),isFaqEditing=editingFaqIndex!==null;button.disabled=true;button.textContent=isFaqEditing?'保存中…':'发布中…';const faqItem={title,status:isFaqEditing?faqItems[editingFaqIndex].status:'published',date:isFaqEditing?faqItems[editingFaqIndex].date:new Date().toISOString().slice(0,10),views:isFaqEditing?Number(faqItems[editingFaqIndex].views||0):0,summary,keywords,contentType,application,productSeries,relatedArticleTitle,relatedArticleLink,cover:articleCoverData,content};if(isFaqEditing)faqItems[editingFaqIndex]=faqItem;else faqItems.unshift(faqItem);try{const db=await openBannerDB();await new Promise((resolve,reject)=>{const tx=db.transaction('settings','readwrite');tx.objectStore('settings').put(faqItems,'faqItems');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close();faqStatusFilter='all';renderFaqItems();closeArticleModal()}catch(error){faqItems.splice(0,faqItems.length,...previousFaq);$('articleFormMessage').textContent='FAQ 发布失败，请重试。'}finally{button.disabled=false;button.textContent=editingFaqIndex!==null?'保存修改':'FAQ 发布'}return}const isEditing=editingArticleIndex!==null,previousArticles=newsArticles.map(item=>({...item}));button.disabled=true;button.textContent=isEditing?'保存中…':'发布中…';const article={title,status:isEditing?newsArticles[editingArticleIndex].status:'published',date:isEditing?newsArticles[editingArticleIndex].date:new Date().toISOString().slice(0,10),views:isEditing?Number(newsArticles[editingArticleIndex].views||0):0,summary,keywords,contentType,application,productSeries,cover:articleCoverData,content};if(isEditing)newsArticles[editingArticleIndex]=article;else newsArticles.unshift(article);try{const db=await openBannerDB();await new Promise((resolve,reject)=>{const tx=db.transaction('settings','readwrite');tx.objectStore('settings').put(newsArticles,'newsArticles');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close();newsStatusFilter='all';renderNewsArticles();closeArticleModal()}catch(error){newsArticles.splice(0,newsArticles.length,...previousArticles);$('articleFormMessage').textContent=isEditing?'保存修改失败，请重试。':'发布失败，请重试。'}finally{button.disabled=false;button.textContent=isEditing?'保存修改':'发布文章'}}
+    async function publishArticle(){const title=$('articleTitle').value.trim(),summary=$('articleSummary').value.trim(),keywords=$('articleKeywords').value.trim(),contentType=$('articleContentType').value,application=$('articleApplication').value,productSeries=$('articleProductSeries').value.trim(),relatedArticleTitle=$('faqRelatedArticleTitle')?.value.trim()||'',relatedArticleLink=$('faqRelatedArticleLink')?.value.trim()||'',content=$('articleEditor').innerHTML.trim();if(!title||!summary||!keywords||!contentType||!application||!productSeries||!articleCoverData||!$('articleEditor').textContent.trim()){const box=$('articleFormMessage');box.textContent=`请完整填写${articleFormMode==='faq'?'FAQ':'文章'}标题、SEO信息、内容类型、应用领域、产品系列、封面图和内容。`;return}if(articleFormMode==='faq'&&Boolean(relatedArticleTitle)!==Boolean(relatedArticleLink)){$('articleFormMessage').textContent='关联文章标题和关联文章链接需要同时填写。';return}const button=$('articleSubmitBtn');if(articleFormMode==='faq'){const previousFaq=faqItems.map(item=>({...item})),isFaqEditing=editingFaqIndex!==null;button.disabled=true;button.textContent=isFaqEditing?'保存中…':'发布中…';const faqItem={title,status:isFaqEditing?faqItems[editingFaqIndex].status:'published',date:isFaqEditing?faqItems[editingFaqIndex].date:new Date().toISOString().slice(0,10),views:isFaqEditing?Number(faqItems[editingFaqIndex].views||0):0,summary,keywords,contentType,application,productSeries,relatedArticleTitle,relatedArticleLink,cover:articleCoverData,content};if(isFaqEditing)faqItems[editingFaqIndex]=faqItem;else faqItems.unshift(faqItem);try{const db=await openBannerDB();await new Promise((resolve,reject)=>{const tx=db.transaction('settings','readwrite');tx.objectStore('settings').put(faqItems,'faqItems');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close();faqStatusFilter='all';renderFaqItems();closeArticleModal()}catch(error){faqItems.splice(0,faqItems.length,...previousFaq);$('articleFormMessage').textContent='FAQ 发布失败，请重试。'}finally{button.disabled=false;button.textContent=editingFaqIndex!==null?'保存修改':'FAQ 发布'}return}const isEditing=editingArticleIndex!==null,previousArticles=newsArticles.map(item=>({...item}));button.disabled=true;button.textContent=isEditing?'保存中…':'发布中…';const article={title,status:'published',date:isEditing?newsArticles[editingArticleIndex].date:new Date().toISOString().slice(0,10),views:isEditing?Number(newsArticles[editingArticleIndex].views||0):0,summary,keywords,contentType,application,productSeries,cover:articleCoverData,content};if(isEditing)newsArticles[editingArticleIndex]=article;else newsArticles.unshift(article);try{const db=await openBannerDB();await new Promise((resolve,reject)=>{const tx=db.transaction('settings','readwrite');tx.objectStore('settings').put(newsArticles,'newsArticles');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close();newsStatusFilter='all';renderNewsArticles();closeArticleModal()}catch(error){newsArticles.splice(0,newsArticles.length,...previousArticles);$('articleFormMessage').textContent=isEditing?'保存修改失败，请重试。':'发布失败，请重试。'}finally{button.disabled=false;button.textContent=isEditing?'保存修改':'发布文章'}}
     async function loadNewsArticles(){try{const db=await openBannerDB(),saved=await new Promise((resolve,reject)=>{const tx=db.transaction('settings','readonly'),request=tx.objectStore('settings').get('newsArticles');request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)});db.close();if(Array.isArray(saved)){newsArticles.splice(0,newsArticles.length,...saved);renderNewsArticles()}}catch(error){console.warn('新闻文章读取失败',error)}}
     function renderServiceEntries(){const grid=$('serviceEntryGrid');if(!grid)return;grid.innerHTML=serviceEntries.map((item,index)=>`<section class="service-entry-card"><div class="service-entry-card-head"><strong>模块 ${index+1}</strong><span class="service-entry-index">${index+1}</span></div><div class="service-material-field"><label>标题</label><input maxlength="60" value="${escapeHtml(item.title)}" oninput="serviceEntries[${index}].title=this.value"></div><div class="service-material-field"><label>描述</label><textarea maxlength="300" oninput="serviceEntries[${index}].description=this.value">${escapeHtml(item.description)}</textarea></div><div class="service-entry-assets"><div class="service-material-field"><label>左上角 Logo</label><label class="service-entry-upload">${item.logo?`<img src="${item.logo}" alt="Logo">`:'<span>上传 Logo<br>JPG / PNG</span>'}<input type="file" accept="image/jpeg,image/png" onchange="setServiceEntryImage(${index},\'logo\',this)"></label></div><div class="service-material-field"><label>背景图</label><label class="service-entry-upload">${item.background?`<img src="${item.background}" alt="背景图">`:'<span>上传背景图 JPG / PNG</span>'}<input type="file" accept="image/jpeg,image/png" onchange="setServiceEntryImage(${index},\'background\',this)"></label></div></div></section>`).join('')}
     function setServiceEntryImage(index,key,input){const file=input.files&&input.files[0];if(!file)return;if(!['image/jpeg','image/png'].includes(file.type)){alert('请上传 JPG 或 PNG 格式图片。');return}const reader=new FileReader();reader.onload=()=>{serviceEntries[index][key]=reader.result;renderServiceEntries()};reader.readAsDataURL(file)}
@@ -1854,15 +2020,20 @@
       const widget=document.createElement('div');widget.className='article-scene-picker';
       select.after(widget);select.style.display='none';
       widget.innerHTML='<div class="article-scene-columns">'+['一级应用','二级应用','三级应用'].map((n,i)=>'<section class="article-scene-column"><b>'+n+'</b><div class="article-scene-list" data-level="'+i+'"></div></section>').join('')+'</div><div class="article-scene-tags"></div>';
-      let first=0,second='',chosen=new Set();
+      let first=0,second='',chosen=new Set(),legacyDomain='';
       const key=(a,b,c)=>JSON.stringify([a,b,c]);
       function sync(){
         const paths=[...chosen].map(k=>JSON.parse(k).join(' / '));
-        const value=paths.length?paths.join('；'):'全部应用';
+        if(paths.length)legacyDomain='';
+        const value=paths.length?paths.join('；'):legacyDomain||'全部应用';
         let option=[...select.options].find(o=>o.value===value);
         if(!option){option=new Option(value,value);select.add(option)}
         select.value=value;
         const tags=widget.querySelector('.article-scene-tags');tags.replaceChildren();
+        if(legacyDomain){
+          const tag=document.createElement('button');tag.type='button';tag.textContent=legacyDomain+' ×';
+          tag.onclick=()=>{legacyDomain='';draw()};tags.append(tag);
+        }
         [...chosen].forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=JSON.parse(k).join(' / ')+' ×';b.onclick=()=>{chosen.delete(k);draw()};tags.append(b)});
       }
       function list(level,items){
@@ -1882,19 +2053,19 @@
       }
       function reset(value=''){
         chosen=new Set();first=0;second='';
-        String(value).split('；').forEach(path=>{
-          const parts=path.split(' / ');if(parts.length!==3)return;
+        select.style.display='none';
+        const paths=boundApplicationPaths(value);
+        legacyDomain=!paths.length&&value&&value!=='全部应用'?value:'';
+        paths.forEach(parts=>{
           const i=applicationDetailModules.indexOf(parts[0]);
           if(i>=0&&(applicationDetailTertiaryModules[i]?.[parts[1]]||[]).includes(parts[2])){chosen.add(key(...parts));first=i;second=parts[1]}
         });draw();
       }
       const open=openArticleModal,edit=editArticle,faqOpen=openFaqModal,faqEdit=editFaq;
-      openArticleModal=function(){open();widget.hidden=false;reset()};
-      editArticle=function(i){edit(i);widget.hidden=false;reset(newsArticles[i]?.application||'')};
-      openFaqModal=function(){faqOpen();widget.hidden=true;select.style.display=''};
-      editFaq=function(i){faqEdit(i);widget.hidden=true;select.style.display=''};
-      const articleOpen=openArticleModal;
-      openArticleModal=function(){articleOpen();if(articleFormMode==='article')select.style.display='none'};
+      openArticleModal=function(){open();reset()};
+      editArticle=function(i){edit(i);reset(newsArticles[i]?.application)};
+      openFaqModal=function(){faqOpen();reset()};
+      editFaq=function(i){faqEdit(i);reset(faqItems[i]?.application)};
       reset();
     })();
   </script>
@@ -2472,6 +2643,7 @@ th.application-first{background:#edf2f8;z-index:2}
  const close=document.createElement('button');close.textContent='×';close.onclick=()=>d.close();header.append(close);d.append(header);
  const grid=document.createElement('div');grid.className='application-detail-body';
  const groups=[['基本信息',{系列:item.series,产品线:item.line,产品料号:item.model,审核状态:item.audit,生命周期:item.life,封装形式:item.package}],['电气参数',{工作温度:item.temperature,额定电压:item.voltage,标称容量:item.capacity,漏电流:item.leakage,纹波电流:item.ripple,'ESR / 阻抗':item.esr,寿命:item.hours,'AEC-Q200':item.aec}],['尺寸与特性',{直径:item.diameter,高度:item.height,极性:maintenance?.polarity,端子电镀材质:maintenance?.terminalPlating,特性标签:maintenance?.featureTags,备注:maintenance?.notes}],['资料与关联',{规格书:maintenance?.specFileName||(item.pdf?'有':'无'),CAD:maintenance?.modelFileName||(item.cad?'有':'无'),推荐应用场景:(extra?.recommendedApplications||[]).map(id=>productRecommendations.find(a=>a.id===id)?.text).filter(Boolean).join('、')}]];
+ groups.push(['补充参数与认证',Object.fromEntries(publishedSpecs.map(([key,label])=>[label,publishedSpecValue(item[key])]))]);
  groups.forEach(([name,values])=>{const card=document.createElement('section');card.className='application-detail-card';const title=document.createElement('h4');title.textContent=name;card.append(title);const dl=document.createElement('dl');Object.entries(values).forEach(([k,v])=>{const line=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v||'—';line.append(dt,dd);dl.append(line)});card.append(dl);grid.append(card)});d.append(grid);
  document.body.append(d);d.onclose=()=>d.remove();d.showModal()
  }
@@ -2679,6 +2851,13 @@ th.application-first{background:#edf2f8;z-index:2}
 .publish-table .series-first{left:44px}
 .publish-table .series-view{left:114px}
 .publish-table th.publish-check-first{z-index:7}
+.publish-table .publish-check-first,.publish-table .series-first,.publish-table .series-view{box-sizing:border-box;padding-left:4px;padding-right:4px;border-right:1px solid #e5eaf0}
+.publish-table .publish-check-first{width:40px;min-width:40px;max-width:40px;left:0}
+.publish-table .series-first{width:56px;min-width:56px;max-width:56px;left:40px}
+.publish-table .series-view{width:60px;min-width:60px;max-width:60px;left:96px}
+.publish-table th.series-first,.publish-table td.series-first{left:40px}
+.publish-table th.series-view,.publish-table td.series-view{left:96px}
+.publish-table th.publish-check-first,.publish-table th.series-first,.publish-table th.series-view{border-right-color:#35547c}
 </style>
 <script>
 (()=>{
@@ -3021,18 +3200,244 @@ th.application-first{background:#edf2f8;z-index:2}
 <script>
 (()=>{
  const root=document.createElement('section');root.id='memberManager';root.style.display='none';document.querySelector('.panel').append(root);
- const headers=['公司名称','部门','姓名','邮箱','联系电话','国家/地区','首选语言','订阅','会员状态','创建时间'];
+ const headers=['公司名称','部门','姓名','邮箱','联系电话','国家/地区','首选语言','订阅','会员状态','创建时间','最近登录时间'];
  const data=[
- ['上海启明电子有限公司','研发部','陈晨','chenchen@example.com','138-0000-1001','中国','zh',true,'正常','2026-08-11 09:10'],
- ['ABC Power','Hardware','Michael Lee','lee@example.com','+1 000 000 0188','美国','en',false,'正常','2026-08-10 16:08'],
- ['苏州智驱科技有限公司','采购部','王明','wangming@example.com','139-0000-1002','中国','zh',true,'正常','2026-08-09 10:25']
+ ['上海启明电子有限公司','研发部','陈晨','chenchen@example.com','138-0000-1001','中国','zh',true,'正常','2026-08-11 09:10','2026-08-12 09:35'],
+ ['ABC Power','Hardware','Michael Lee','lee@example.com','+1 000 000 0188','美国','en',false,'正常','2026-08-10 16:08','2026-08-11 18:20'],
+ ['苏州智驱科技有限公司','采购部','王明','wangming@example.com','139-0000-1002','中国','zh',true,'正常','2026-08-09 10:25','2026-08-10 14:06']
  ];
  root.innerHTML='<article class="member-panel"><h3>会员信息</h3><p>查看会员注册资料及订阅状态 · 演示数据</p><div class="member-tools"><input type="search" aria-label="搜索会员" placeholder="搜索公司、姓名、邮箱或电话"><select aria-label="会员状态"><option>全部状态</option><option>正常</option><option>停用</option></select><button type="button">重置</button><span role="status"></span></div><div class="member-table-wrap"><table class="member-table"><thead></thead><tbody></tbody></table></div></article>';
  const table=root.querySelector('table'),head=table.tHead||table.createTHead(),body=table.tBodies[0]||table.createTBody(),input=root.querySelector('input'),status=root.querySelector('select');
  const hr=head.insertRow();headers.forEach(h=>{const th=document.createElement('th');th.textContent=h;hr.append(th)});
  function update(){const q=input.value.trim().toLowerCase(),list=data.filter(r=>r.join(' ').toLowerCase().includes(q)&&(status.value==='全部状态'||r[8]===status.value));body.replaceChildren();list.forEach(r=>{const tr=body.insertRow();r.forEach((v,i)=>{const cell=tr.insertCell();if(i===8){const badge=document.createElement('span');badge.className='member-status';badge.textContent=v;cell.append(badge)}else cell.textContent=i===7?(v?'✓ 已订阅':'未订阅'):v})});root.querySelector('[role=status]').textContent='共 '+list.length+' 条'}
  input.oninput=update;status.onchange=update;root.querySelector('button').onclick=()=>{input.value='';status.selectedIndex=0;update()};update();
- const original=render;render=function(){original();root.style.display=modules[activeModule]?.name==='邮箱管理'?'block':'none'};render();
+ const original=render;render=function(){original();root.style.display=modules[activeModule]?.name==='会员中心'?'block':'none'};render();
+})();
+</script>
+<style>
+.article-seo-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.article-seo-row{grid-template-columns:1fr}}
+</style>
+<script>
+(()=>{
+ const modal=document.getElementById('articleModal'),summary=document.getElementById('articleSummary'),keywords=document.getElementById('articleKeywords');if(!modal||!summary||!keywords)return;
+ const sf=summary.closest('.article-field'),kf=keywords.closest('.article-field'),row=document.createElement('div');row.className='article-seo-row';sf.before(row);
+ const tf=document.createElement('div');tf.className='article-field';tf.innerHTML='<label for="articleSeoTitle">SEO 标题</label><input id="articleSeoTitle" maxlength="150" placeholder="请输入SEO标题">';
+ row.append(tf,sf,kf);sf.querySelector('label').textContent='SEO 描述';summary.placeholder='请输入SEO描述';kf.querySelector('label').textContent='关键词';
+ const seo=document.getElementById('articleSeoTitle');
+ const open=openArticleModal;openArticleModal=function(){open();seo.value=''};
+ const edit=editArticle;editArticle=function(index){edit(index);seo.value=newsArticles[index]?.seoTitle||''};
+ const publish=publishArticle;publishArticle=async function(){
+   const title=seo.value.trim(),articleTitle=document.getElementById('articleTitle').value.trim(),index=editingArticleIndex,mode=articleFormMode;
+   await publish();
+   if(modal.classList.contains('show'))return;
+   const list=mode==='faq'?faqItems:newsArticles,item=index!==null&&index!==undefined?list[index]:list.find(x=>x.title===articleTitle);
+   if(!item)return;item.seoTitle=title;
+   try{const db=await openBannerDB();await new Promise((resolve,reject)=>{const tx=db.transaction('settings','readwrite');tx.objectStore('settings').put(list,mode==='faq'?'faqItems':'newsArticles');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close()}catch(e){console.warn('SEO标题保存失败',e)}
+ };
+})();
+</script>
+<style>
+.application-related-list{overflow:auto}
+.application-related-table{width:100%;border-collapse:collapse;font-size:12px;color:#405674}
+.application-related-table th,.application-related-table td{padding:10px 12px;border:1px solid #dce5ef;text-align:center;vertical-align:middle}
+.application-related-table th{background:#e9eff6;color:#304967;white-space:nowrap}
+.application-related-table td:first-child,.application-related-table th:first-child{text-align:left}
+.application-related-table button{border:0;background:transparent;color:#285da9;cursor:pointer;font:inherit;text-align:left}
+.application-related-table button:hover{text-decoration:underline}
+.application-related-table img,.related-no-image{width:72px;height:44px;border-radius:4px;object-fit:cover}
+.related-no-image{display:inline-grid;place-items:center;background:#edf2f7;color:#8292a5;font-size:10px}
+.application-related-table .related-empty{text-align:center;color:#7488a2;padding:22px}
+</style>
+<script>
+(()=>{
+ const base=renderApplicationRelated;
+ renderApplicationRelated=function(){
+   base();
+   const primary=applicationDetailModules[applicationDetailSheet];
+   const secondary=applicationDetailSecondaryModules[applicationDetailSheet]?.[applicationDetailSecondary];
+   const tertiary=applicationDetailTertiaryModules[applicationDetailSheet]?.[secondary]?.[applicationDetailTertiary];
+   const matches=[];
+   if(tertiary)for(const [items,faq] of [[newsArticles,false],[faqItems,true]]){
+     items.forEach((item,index)=>{
+       if(boundApplicationPaths(item.application).some(([a,b,c])=>a===primary&&b===secondary&&c===tertiary))matches.push({item,index,faq});
+     });
+   }
+   matches.sort((a,b)=>String(b.item.date||'').localeCompare(String(a.item.date||'')));
+   const rows=matches.map(({item,index,faq})=>{
+     const image=typeof item.cover==='string'&&/^data:image\/(png|jpeg|webp);base64,/i.test(item.cover)?`<img src="${escapeHtml(item.cover)}" alt="文章封面">`:'<span class="related-no-image">暂无图片</span>';
+     return `<tr><td><button type="button" onclick="${faq?'previewFaq':'previewArticle'}(${index})">${escapeHtml(item.title||'未命名')}</button></td><td>${image}</td><td>${escapeHtml(item.date||'—')}</td><td>${faq?'FAQ':escapeHtml(item.contentType||'技术文章')}${item.status==='draft'?'（草稿）':''}</td><td>${escapeHtml(item.productSeries||'—')}</td></tr>`;
+   }).join('');
+   $('applicationRelatedList').innerHTML='<table class="application-related-table"><thead><tr><th>文章标题</th><th>图片</th><th>发布时间</th><th>文章类别</th><th>产品系列</th></tr></thead><tbody>'+(rows||'<tr><td colspan="5" class="related-empty">暂无绑定此三级应用的内容</td></tr>')+'</tbody></table>';
+ };
+ renderApplicationRelated();
+})();
+</script>
+<script>
+// BMS 演示文章：仅在尚无绑定内容时使用，不覆盖已有文章。
+(()=>{
+ const path='汽车电子 / 电机驱动 / 电池管理系统-BMS';
+ const samples=[
+   ['BMS 电源滤波电容选型指南','设计指南','2026-08-15','VHT'],
+   ['车载电池管理系统中的电容应用','技术文章','2026-08-12','VHU'],
+   ['如何评估 BMS 电容的 ESR？','FAQ','2026-08-10','VHR']
+ ];
+ if(![...newsArticles,...faqItems].some(x=>boundApplicationPaths(x.application).some(parts=>parts.join(' / ')===path))){
+   for(const [title,contentType,date,productSeries] of samples){
+     const item={title,contentType,date,productSeries,application:path,status:'draft',views:0};
+     (contentType==='FAQ'?faqItems:newsArticles).push(item);
+   }
+   renderApplicationRelated();
+ }
+})();
+</script>
+<script>
+(()=>{
+  const samples=[
+    ['电机控制器 MCU 电源设计指南（示例）','设计指南','2026-08-15','VHT'],
+    ['电机控制器 MCU 的电容滤波方案（示例）','技术文章','2026-08-12','VHU'],
+    ['MCU 电源如何选择低 ESR 电容？（示例）','FAQ','2026-08-10','VHR']
+  ];
+  const path='汽车电子 / 电机驱动 / 电机控制器-MCU';
+  function ensureMcuSamples(){
+    if([...newsArticles,...faqItems].some(item=>boundApplicationPaths(item.application).some(parts=>parts.join(' / ')===path)))return;
+    for(const [title,contentType,date,productSeries] of samples){
+      const item={title,contentType,date,productSeries,application:path,status:'draft',views:0,summary:'MCU 关联内容演示'};
+      (contentType==='FAQ'?faqItems:newsArticles).push(item);
+    }
+  }
+  const render=renderApplicationRelated;
+  renderApplicationRelated=function(){ensureMcuSamples();render()};
+  renderApplicationRelated();
+})();
+</script>
+<style>
+.member-records .member-table{min-width:700px}
+</style>
+<script>
+(()=>{
+ const configs=[
+  {name:'邮件订阅',headers:['姓名','邮箱','订阅状态','订阅时间','取消订阅时间'],rows:[['陈晨','chenchen@example.com','已订阅','2026-08-11 09:10','—'],['Michael Lee','lee@example.com','未订阅','2026-08-10 16:08','2026-08-12 10:20'],['王明','wangming@example.com','已订阅','2026-08-09 10:25','—']]},
+  {name:'下载记录',headers:['姓名','邮箱','资料名称','下载类型','下载时间'],rows:[['陈晨','chenchen@example.com','VHT 规格书','PDF','2026-08-11 10:30'],['Michael Lee','lee@example.com','VHU 3D 模型','CAD','2026-08-10 16:20'],['王明','wangming@example.com','电容选型手册','选型手册','2026-08-09 11:05']]},
+  {name:'工具使用记录',headers:['姓名','邮箱','工具名称','使用内容','使用时间'],rows:[['陈晨','chenchen@example.com','寿命计算','VHT 预计寿命 8 年','2026-08-11 10:40'],['Michael Lee','lee@example.com','3D-CAD','VHU 模型申请','2026-08-10 16:30'],['王明','wangming@example.com','寿命计算','VHR 预计寿命 10 年','2026-08-09 11:15']]},
+  {name:'会员行为记录',headers:['姓名','邮箱','行为类型','关联内容','行为时间'],rows:[['陈晨','chenchen@example.com','浏览产品','VHT 系列','2026-08-11 10:15'],['Michael Lee','lee@example.com','搜索料号','VHU-DEMO-002','2026-08-10 16:10'],['王明','wangming@example.com','查看文章','电容选型指南','2026-08-09 11:00']]}
+ ];
+ const root=document.createElement('section');root.className='member-records';root.style.display='none';document.querySelector('.panel').append(root);
+ const panel=document.createElement('article');panel.className='member-panel';root.append(panel);
+ let current=-1;
+ function draw(){
+   const page=modules[activeModule]?.pages[activePage],i=configs.findIndex(c=>c.name===page);
+   const visible=modules[activeModule]?.name==='会员中心'&&i>=0;
+   root.style.display=visible?'block':'none';
+   if(!visible)return;
+   document.getElementById('memberManager').style.display='none';
+   if(i===current)return;current=i;
+   const c=configs[i];
+   panel.innerHTML='<h3>'+c.name+'</h3><p>查看'+c.name+' · 演示数据</p><div class="member-tools"><input type="search" aria-label="搜索记录" placeholder="搜索姓名、邮箱或记录内容"><button type="button">重置</button><span role="status"></span></div><div class="member-table-wrap"><table class="member-table"><thead></thead><tbody></tbody></table></div>';
+   const table=panel.querySelector('table'),hr=table.tHead.insertRow(),input=panel.querySelector('input');
+   c.headers.forEach(h=>{const th=document.createElement('th');th.textContent=h;hr.append(th)});
+   function update(){
+     const q=input.value.trim().toLowerCase(),rows=c.rows.filter(r=>r.join(' ').toLowerCase().includes(q));
+     table.tBodies[0].replaceChildren();
+     rows.forEach(r=>{const tr=table.tBodies[0].insertRow();r.forEach(v=>tr.insertCell().textContent=v)});
+     if(!rows.length){const cell=table.tBodies[0].insertRow().insertCell();cell.colSpan=c.headers.length;cell.textContent='暂无匹配记录'}
+     panel.querySelector('[role=status]').textContent='共 '+rows.length+' 条';
+   }
+   input.oninput=update;panel.querySelector('button').onclick=()=>{input.value='';update()};update();
+ }
+ const previous=render;render=function(){previous();draw()};draw();
+})();
+</script>
+<style>
+.article-linked-faq{grid-column:1/-1;border:1px solid #d5e1ee;border-radius:8px;padding:16px;background:#f8fafc}
+.article-linked-faq h4{margin:0;color:#304967;font-size:15px}
+.article-linked-faq button{border:1px solid #cbd9e9;background:#fff;color:#315aa0;border-radius:6px;padding:7px 12px;cursor:pointer}
+.linked-faq-card{margin-top:12px;padding:14px;background:white;border:1px solid #d5e1ee;border-radius:7px;display:grid;gap:12px}
+.linked-faq-card summary{cursor:pointer;font-weight:600;color:#304967}
+.linked-faq-card label{display:grid;gap:5px;font-size:12px;color:#405674}
+.linked-faq-card input,.linked-faq-card select{width:100%;box-sizing:border-box;padding:9px;border:1px solid #cbd9e9;border-radius:5px;background:white}
+.linked-faq-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.linked-faq-answer{min-height:100px;border:1px solid #cbd9e9;border-radius:5px;padding:10px;background:white}
+.linked-faq-toolbar{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:5px}
+</style>
+<script>
+(()=>{
+ const editor=document.getElementById('articleEditor'),modal=document.getElementById('articleModal');
+ const section=document.createElement('section');section.className='article-linked-faq';
+ section.innerHTML='<h4>FAQ 关联</h4><p>为本文添加问答</p><div class="linked-faq-items"></div><button type="button">＋ 添加问答</button>';
+ editor.closest('.article-field').after(section);
+ const list=section.querySelector('.linked-faq-items');
+ const types=['应用设计','参数与性能','选型与替代','故障与可靠性','安装与工艺','认证与供应'];
+ function add(item={}){
+   const card=document.createElement('details');card.className='linked-faq-card';card.open=true;
+   card.innerHTML='<summary>问答</summary><label>问题 *<input data-field="question" placeholder="请输入问题"></label><label>答案</label><div><div class="linked-faq-toolbar"></div><div class="linked-faq-answer" contenteditable="true" role="textbox" aria-label="答案"></div></div><div class="linked-faq-fields"><label>问题类型<select data-field="type"></select></label><label>展示顺序<input data-field="order" type="number" min="0"></label><label>是否启用<select data-field="enabled"><option value="yes">启用</option><option value="no">禁用</option></select></label><label>发布时间<input data-field="date" type="datetime-local"></label></div><button type="button" data-remove>删除问答</button>';
+   const field=k=>card.querySelector('[data-field="'+k+'"]');
+   types.forEach(t=>field('type').add(new Option(t,t)));
+   field('question').value=item.question||'';field('type').value=item.type||types[0];
+   field('order').value=item.order??(list.children.length+1)*10;
+   field('enabled').value=item.enabled===false?'no':'yes';field('date').value=item.date||'';
+   const answer=card.querySelector('.linked-faq-answer');
+   if(item.answerText)answer.textContent=item.answerText;
+   const toolbar=card.querySelector('.linked-faq-toolbar');
+   for(const [label,command] of [['加粗','bold'],['斜体','italic'],['下划线','underline'],['列表','insertUnorderedList']]){
+     const b=document.createElement('button');b.type='button';b.textContent=label;
+     b.onmousedown=e=>e.preventDefault();b.onclick=()=>{answer.focus();document.execCommand(command,false,null)};toolbar.append(b);
+   }
+   card.querySelector('[data-remove]').onclick=()=>card.remove();list.append(card);
+ }
+ section.querySelector('button').onclick=()=>add();
+ function reset(items=[]){list.replaceChildren();items.forEach(add)}
+ function sync(){section.hidden=articleFormMode!=='article';section.style.display=section.hidden?'none':''}
+ const open=openArticleModal,edit=editArticle;
+ openArticleModal=function(...args){const r=open(...args);reset();sync();return r};
+ editArticle=function(i){const r=edit(i);reset(newsArticles[i]?.linkedFaqs||[]);sync();return r};
+ const publish=publishArticle;
+ publishArticle=async function(...args){
+   if(articleFormMode!=='article')return publish(...args);
+   const items=[...list.children].map(card=>{
+     const val=k=>card.querySelector('[data-field="'+k+'"]').value;
+     return {question:val('question').trim(),answerText:card.querySelector('.linked-faq-answer').innerText.trim(),type:val('type'),order:Number(val('order')),enabled:val('enabled')==='yes',date:val('date')};
+   });
+   if(items.some(x=>!x.question||!x.answerText)){$('articleFormMessage').textContent='请填写每条 FAQ 的问题和答案，或删除空白问答。';return}
+   const index=editingArticleIndex,title=$('articleTitle').value.trim();
+   await publish(...args);
+   if(modal.classList.contains('show'))return;
+   const item=index!=null?newsArticles[index]:newsArticles.find(x=>x.title===title);
+   if(!item)return;
+   item.linkedFaqs=items;
+   try{const db=await openBannerDB();try{await new Promise((resolve,reject)=>{const tx=db.transaction('settings','readwrite');tx.objectStore('settings').put(newsArticles,'newsArticles');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})}finally{db.close()}}catch(e){alert('FAQ 关联保存失败，请重新编辑文章重试。')}
+ };
+ sync();
+})();
+</script>
+<script>
+(()=>{
+ const modal=$('articleModal'),publish=$('articleSubmitBtn'),button=document.createElement('button');
+ button.type='button';button.className='article-cancel';button.textContent='保存为草稿';publish.after(button);
+ const sync=()=>{button.style.display=articleFormMode==='article'?'':'none'};
+ const open=openArticleModal,edit=editArticle,faqOpen=openFaqModal,faqEdit=editFaq;
+ openArticleModal=function(...a){const r=open(...a);sync();return r};
+ editArticle=function(...a){const r=edit(...a);sync();return r};
+ openFaqModal=function(...a){const r=faqOpen(...a);sync();return r};
+ editFaq=function(...a){const r=faqEdit(...a);sync();return r};
+ button.onclick=async()=>{
+   const index=editingArticleIndex,old=index==null?null:newsArticles[index];
+   const title=$('articleTitle').value.trim()||old?.title||'未命名草稿';
+   const value=id=>$(id)?.value||'';
+   const linkedFaqs=[...document.querySelectorAll('.article-linked-faq .linked-faq-card')].map(card=>{
+     const field=k=>card.querySelector('[data-field="'+k+'"]').value;
+     return {question:field('question'),answerText:card.querySelector('.linked-faq-answer').innerText,type:field('type'),order:Number(field('order')),enabled:field('enabled')==='yes',date:field('date')};
+   });
+   const item={...old,title,status:'draft',date:old?.date||new Date().toISOString().slice(0,10),views:old?.views||0,summary:value('articleSummary'),seoTitle:value('articleSeoTitle'),keywords:value('articleKeywords'),contentType:value('articleContentType'),application:value('articleApplication'),productSeries:value('articleProductSeries'),cover:articleCoverData,content:$('articleEditor').innerHTML,linkedFaqs};
+   const snapshot=newsArticles.slice();button.disabled=true;
+   if(index==null)newsArticles.unshift(item);else newsArticles[index]=item;
+   try{
+     const db=await openBannerDB();
+     try{await new Promise((resolve,reject)=>{const tx=db.transaction('settings','readwrite');tx.objectStore('settings').put(newsArticles,'newsArticles');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})}finally{db.close()}
+     newsStatusFilter='all';renderNewsArticles();closeArticleModal();
+   }catch(e){newsArticles.splice(0,newsArticles.length,...snapshot);$('articleFormMessage').textContent='草稿保存失败，请重试。'}finally{button.disabled=false}
+ };
+ sync();
 })();
 </script>
 </body>
